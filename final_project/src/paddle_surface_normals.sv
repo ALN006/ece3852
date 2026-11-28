@@ -26,14 +26,14 @@ module paddle_surface_normals
                 phi:    center_phi[i]
             });
         paddle_radial_center[i] = '{
-            radius: paddles[i].radius,
+            radius: paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET,
             theta:  center_theta[i],
             phi:    center_phi[i]
         };
         paddle_radial_center_cart[i] = polar_to_cart(paddle_radial_center[i]);
         side_normals[i][0] = trunc_sub(
             polar_to_cart('{
-                    radius: paddles[i].radius,
+                    radius: paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET,
                     theta:  center_theta_incr_offset[i],
                     phi:    center_phi[i]
                 }),
@@ -41,7 +41,7 @@ module paddle_surface_normals
         );
         side_normals[i][1] = trunc_sub(
             polar_to_cart('{
-                    radius: paddles[i].radius,
+                    radius: paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET,
                     theta:  center_theta[i],
                     phi:    center_phi_decr_offset[i]
                 }),
@@ -49,7 +49,7 @@ module paddle_surface_normals
         );
         side_normals[i][2] = trunc_sub(
             polar_to_cart('{
-                    radius: paddles[i].radius,
+                    radius: paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET,
                     theta:  center_theta_decr_offset[i],
                     phi:    center_phi[i]
                 }),
@@ -57,7 +57,7 @@ module paddle_surface_normals
         );
         side_normals[i][3] = trunc_sub(
             polar_to_cart('{
-                    radius: paddles[i].radius,
+                    radius: paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET,
                     theta:  center_theta[i],
                     phi:    center_phi_incr_offset[i]
                 }),
