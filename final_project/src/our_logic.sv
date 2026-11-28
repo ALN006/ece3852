@@ -26,15 +26,19 @@ module our_logic
         .pix_clk,
         .ball,
         .paddles,
+        .paddles_surface_normals,
         .drawX, .drawY,
         .frame_tick,
         .reset,
 
         .red, .green, .blue 
     ); 
+    cart_coord_t    paddles_inward_normal_vector    [ 0 : PADDLE_COUNT - 1 ];
+    // TODO: instantiate paddle_surface_normals_module here
+
     logic           frame_tick; // TODO: drive based on drawX drawY
     sphere_t        ball;
-    polar_coord_t   paddles [ 0 : PADDLE_COUNT - 1 ];
+    polar_coord_t   paddles                         [ 0 : PADDLE_COUNT - 1 ];
     physics_engine # (
         .KEYCODES_PER_PADDLE(KEYCODES_PER_PADDLE),
         .KEYCODE_WIDTH(KEYCODE_WIDTH),
@@ -47,6 +51,7 @@ module our_logic
         .frame_tick,
         .reset,
         .keycodes,
+        .paddles_inward_normal_vector,
         
         .ball,
         .paddles

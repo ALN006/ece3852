@@ -1,4 +1,4 @@
-// TODO: module probably has major timing problems, go ahead and fix that
+// TODO: This is not workable, need to drive erverythin on pix_clk otherwise we will end up coloring every fourth pixel
 module ball_surface_brightness
     import geometry_pkg::*;
     #(  parameter   int                     LOG_EYE_DISTANCE                        = 10,

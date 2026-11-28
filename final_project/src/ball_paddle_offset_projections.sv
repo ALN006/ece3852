@@ -20,7 +20,7 @@ module ball_paddle_offset_projections
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
         paddles_in_cart[i]      = polar_to_cart(paddles[i]);
         inward_normal_vector[i] = polar_to_cart('{
-                radius: dist_t'(1 << (DIST_WIDTH - 1)),
+                radius: dist_t'(1 << UNIT_SHIFT),
                 theta:  paddles[i].theta    + PADDLE_HALF_THETA_OFFSET,
                 phi:    paddles[i].phi      + PADDLE_HALF_PHI_OFFSET
             });

@@ -3,18 +3,19 @@
 // TODO: confirm that this module meets timing and consider what to do when a module such as this doesnt meet timing (pipeline or slower clock or other)
 module collision_handler
     import our_logic_pkg::*;
-    #(  parameter   int             PADDLE_COUNT                                        = 2 )(
-        input       polar_coord_t   paddles                 [ 0 : PADDLE_COUNT - 1 ],
+    #(  parameter   int             PADDLE_COUNT                                                = 2 )(
+        input       polar_coord_t   paddles                         [ 0 : PADDLE_COUNT - 1 ],
         input       sphere_t        ball,
         input       cart_coord_t    current_ball_velocity,
         output      cart_coord_t    next_ball_velocity,
-        output      cart_coord_t    inward_normal_vector    [ 0 : PADDLE_COUNT - 1 ]   //TODO: make sure switching this an output was a good idea
+        output      cart_coord_t    paddles_inward_normal_vector    [ 0 : PADDLE_COUNT - 1 ]
     );
     dot_t           in_theta_dir                        [ 0 : PADDLE_COUNT - 1 ];
     dot_t           upper_bound_in_theta_dir            [ 0 : PADDLE_COUNT - 1 ];
     dot_t           in_phi_dir                          [ 0 : PADDLE_COUNT - 1 ];
     dot_t           upper_bound_in_phi_dir              [ 0 : PADDLE_COUNT - 1 ];
     dist_t          ball_distance_from_paddle_center    [ 0 : PADDLE_COUNT - 1 ];
+    cart_coord_t    inward_normal_vector                [ 0 : PADDLE_COUNT - 1 ];
     ball_paddle_offset_projections #(
         .PADDLE_COUNT(PADDLE_COUNT)
     ) projections (
@@ -28,6 +29,8 @@ module collision_handler
         .ball_distance_from_paddle_center,
         .inward_normal_vector
     );
+    assign paddles_inward_normal_vector = inward_normal_vector;
+
     logic [ PADDLE_COUNT - 1 : 0 ]   hit;
     logic found [ 0 : PADDLE_COUNT - 1 ]; 
     always_comb begin
