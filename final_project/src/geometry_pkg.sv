@@ -38,6 +38,11 @@ package geometry_pkg;
     function automatic dot_t dot(cart_coord_t a, cart_coord_t b);
         return a.x * b.x + a.y * b.y + a.z * b.z;
     endfunction
+    function automatic dist_t udot(cart_coord_t a, cart_coord_t b);
+        dot_t dot_product;
+        dot_product = a.x * b.x + a.y * b.y + a.z * b.z;
+        return dist_t'(dot_product >>> UNIT_SHIFT);
+    endfunction
 
     function automatic det_t det_2d(cart_coord_2d_t a, cart_coord_2d_t b);
         return a.x * b.y - a.y * b.x;

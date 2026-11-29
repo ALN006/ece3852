@@ -35,13 +35,16 @@ module our_logic
     ); 
     cart_coord_t    paddles_inward_normal_vector    [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddles_side_normal_vector      [ 0 : PADDLE_COUNT - 1 ][ 0 : 4 - 1 ];
-    paddle_surface_normals #( // TODO: make this a submodule of the module paddle_attributes (to be created)
+    paddle_vectors #( // TODO: make this a submodule of the module paddle_attributes (to be created)
         .PADDLE_COUNT(PADDLE_COUNT)
     ) normal_vector_gen (
         .paddles,
         
         .inward_normals(paddles_inward_normal_vector),
-        .side_normals(paddles_side_normal_vector)
+        .side_normals(paddles_side_normal_vector).
+        .paddle_center,
+        .span_in_theta_dir,
+        .span_in_phi_dir,
     );
 
     logic           frame_tick; // TODO: drive based on drawX drawY
