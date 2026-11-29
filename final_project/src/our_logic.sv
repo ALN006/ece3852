@@ -63,6 +63,9 @@ module our_logic
         .reset,
         .keycodes,
         .paddles_inward_normal_vector,
+        .paddle_center,
+        .span_in_theta_dir,
+        .span_in_phi_dir,
         
         .ball,
         .paddles

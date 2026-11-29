@@ -1,9 +1,9 @@
 module paddle_surface_normals // TODO: testing
     import geometry_pkg::*;
-    #(  parameter   int             PADDLE_COUNT                                            = 2  ) (
-        input       polar_coord_t   paddles         [ 0 : PADDLE_COUNT - 1 ],
-        output      cart_coord_t    inward_normals  [ 0 : PADDLE_COUNT - 1 ],
-        output      cart_coord_t    side_normals    [ 0 : PADDLE_COUNT - 1 ][ 0 : 4 - 1 ] // radially left, up, right, down
+    #(  parameter   int             PADDLE_COUNT                                                = 2  ) (
+        input       polar_coord_t   paddle_top_right    [ 0 : PADDLE_COUNT - 1 ],
+        output      cart_coord_t    inward_normals      [ 0 : PADDLE_COUNT - 1 ],
+        output      cart_coord_t    side_normals        [ 0 : PADDLE_COUNT - 1 ][ 0 : 4 - 1 ] // radially left, up, right, down
     );
     angle_t right_theta     [ 0 : PADDLE_COUNT - 1 ];
     angle_t center_theta    [ 0 : PADDLE_COUNT - 1 ];
@@ -12,12 +12,12 @@ module paddle_surface_normals // TODO: testing
     angle_t center_phi      [ 0 : PADDLE_COUNT - 1 ];
     angle_t down_phi        [ 0 : PADDLE_COUNT - 1 ];
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
-        right_theta[i]      = paddles[i].theta;
-        center_theta[i]     = paddles[i].theta  + PADDLE_HALF_THETA_OFFSET;
-        left_theta[i]       = paddles[i].theta  + PADDLE_THETA_OFFSET;
-        up_phi[i]           = paddles[i].phi;
-        center_phi[i]       = paddles[i].phi    + PADDLE_HALF_PHI_OFFSET;
-        down_phi[i]         = paddles[i].phi    + PADDLE_PHI_OFFSET;
+        right_theta[i]      = paddle_top_right[i].theta;
+        center_theta[i]     = paddle_top_right[i].theta  + PADDLE_HALF_THETA_OFFSET;
+        left_theta[i]       = paddle_top_right[i].theta  + PADDLE_THETA_OFFSET;
+        up_phi[i]           = paddle_top_right[i].phi;
+        center_phi[i]       = paddle_top_right[i].phi    + PADDLE_HALF_PHI_OFFSET;
+        down_phi[i]         = paddle_top_right[i].phi    + PADDLE_PHI_OFFSET;
         inward_normals[i]   = polar_to_cart('{
                 radius: -dist_t'(1 << UNIT_SHIFT),
                 theta:  center_theta[i],
