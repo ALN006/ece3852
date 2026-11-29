@@ -1,4 +1,4 @@
-// TODO: HIGH PRIORITY: check if this module meets timing
+// TODO: HIGH PRIORITY: check if this module meets timing, but like does it even matter if this "meets timing"
 // TODO: HIGH PRIORITY: check if this module works correctly
 // TODO: LOW PRIORITY: consider work efficiency of this module
 module ball_paddle_offset_projections

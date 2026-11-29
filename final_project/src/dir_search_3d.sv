@@ -27,8 +27,7 @@ module dir_search_3d
     end
     dir_search_2d #(
         .LOWER_BOUND_ANGLE(THETA_LOWER_BOUND),
-        .UPPER_BOUND_ANGLE(THETA_UPPER_BOUND)       
-    ) search_theta (
+        .UPPER_BOUND_ANGLE(THETA_UPPER_BOUND)       ) search_theta (
         .clk, .restart,
         .target(point_offset_origin_xy),
 
@@ -36,8 +35,7 @@ module dir_search_3d
     );
     dir_search_2d #(
         .LOWER_BOUND_ANGLE(PHI_LOWER_BOUND),
-        .UPPER_BOUND_ANGLE(PHI_UPPER_BOUND)        
-    ) search_phi (
+        .UPPER_BOUND_ANGLE(PHI_UPPER_BOUND)        ) search_phi (
         .clk, .restart,
         .target(point_offset_origin_zx),
 

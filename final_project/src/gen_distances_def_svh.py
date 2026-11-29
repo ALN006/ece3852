@@ -1,14 +1,15 @@
 """
   DESCRIPTION:
-    This file is used to generate a system verilog header file which 
-    defines a distance to in polar coordintes and provides SIN_LUT as a
-    rom storing sin(theta) * MAX_POSSITIVE_POWER_OF_2_DISTANCE (for easy "division" via bitshifts)
+    This file is used for the 3D Polar Pong Game on the Spartan 7 to generate a system 
+    verilog header file which defines distance types and provides SIN_LUT as a rom storing 
+    sin(theta) * MAX_POSSITIVE_POWER_OF_2_DISTANCE (for easy "division" via bitshifts)
 """ """
   USAGE: gen_distances_def_svh.py [DIST_WIDTH] [ANGLE_WIDTH] > [distances_def_svh_file]
     DIST_WIDTH:   number of bits in a distance (current default 12)
     ANGLE_WIDTH:  number of bits in an angle (current default 8)
 """
 import math, sys
+
 DIST_WIDTH                        = int(sys.argv[1]) if len(sys.argv) > 1 else 12
 ANGLE_WIDTH                       = int(sys.argv[2]) if len(sys.argv) > 2 else 8
 N_ANGLES                          = 1 << ANGLE_WIDTH
@@ -40,6 +41,7 @@ print("};")
 print(f"function automatic dist_t sin(angle_t angle);")
 print(f"  return SIN_LUT[ angle ];")
 print(f"endfunction")
+print("")
 print(f"function automatic dist_t cos(angle_t angle);")
 print(f"  return SIN_LUT[ angle + HALF_PI ];")
 print(f"endfunction")

@@ -1,5 +1,5 @@
 module forward_index_2d // NOTE: doesnt currently support lookups more than one line ahead
-    #(  parameter   type        INDEX_1D    = logic[11:0],
+    #(  parameter   type        INDEX_1D    = logic[11:0],  // TODO: confirm that the type parameter works
         parameter   int         LOOKAHEAD   = 1,
         parameter   INDEX_1D    BOUND1      = 12'd1024,
         parameter   INDEX_1D    BOUND2      = 12'd1024    )(

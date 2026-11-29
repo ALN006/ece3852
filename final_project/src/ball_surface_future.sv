@@ -26,7 +26,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
         surface_wrt_eye = '{
             x: dist_t'((surface_wrt_eye.z * draw_wrt_eye.x) >> LOG_EYE_DISTANCE),
             y: dist_t'((surface_wrt_eye.z * draw_wrt_eye.y) >> LOG_EYE_DISTANCE),
-            z: dist_t'((ball.center.z + dist_t'(240) + dist_t'(1 << LOG_EYE_DISTANCE) - dist_t'(ball.radius >> 1))) // TODO: that 240 there is lookin random af, make a constant for it in geometry_pkg
+            z: dist_t'((ball.center.z - TOP_LEFT.z + dist_t'(1 << LOG_EYE_DISTANCE) - dist_t'(ball.radius >> 1))) // TODO: that 240 there is lookin random af, make a constant for it in geometry_pkg
         };
         future_surface_wrt_eye = '{
             x: dist_t'((future_surface_wrt_eye.z * future_draw_wrt_eye.x) >>> LOG_EYE_DISTANCE),

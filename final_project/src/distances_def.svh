@@ -271,6 +271,7 @@ localparam  dist_t SIN_LUT [0:255] = '{ 12'sd0
 function automatic dist_t sin(angle_t angle);
   return SIN_LUT[ angle ];
 endfunction
+
 function automatic dist_t cos(angle_t angle);
   return SIN_LUT[ angle + HALF_PI ];
 endfunction

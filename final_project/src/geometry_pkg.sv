@@ -1,7 +1,7 @@
 /* verilator lint_off UNUSEDPARAM */
-// ASSUMPTION: let (240, 240, 240) from the top left of the screen be the origin
 package geometry_pkg;
     `include "distances_def.svh"
+
     typedef struct packed { // TODO: go ask prof cheng what packed means anyway
         dist_t  x;
         dist_t  y;
@@ -11,6 +11,12 @@ package geometry_pkg;
         dist_t   y;
         dist_t   z;
     } cart_coord_t;
+
+    localparam  cart_coord_t TOP_LEFT = '{
+        x: dist_t'(-240),
+        y: dist_t'(-320),
+        z: dist_t'(-240)
+    };
 
     function automatic cart_coord_t trunc_add(cart_coord_t a, cart_coord_t b);
         return '{x: DIST_WIDTH'(a.x + b.x), y: DIST_WIDTH'(a.y + b.y), z: DIST_WIDTH'(a.z + b.z) };

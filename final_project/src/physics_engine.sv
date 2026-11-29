@@ -1,6 +1,6 @@
-/* verilator lint_off UNUSEDSIGNAL */
 /* verilator lint_off UNUSEDPARAM */   
 // TODO: There is a lot of documentation/diagrams that can and perhaps should accompany this code, figure out how to go about that 
+// TODO: need to handle ball wall collisions
 
 // ASSUMPTION: paddles cant collide with each other, if they are meant to then they will pass through each other
 module physics_engine 
@@ -28,7 +28,7 @@ module physics_engine
             for (int i = 0; i < PADDLE_COUNT; i++) paddles[i] <= PADDLE_AT_RESTART;
         end else begin
             if (frame_tick == 1'b1) begin 
-                ball.center <= trunc_add(ball.center, ball_velocity);
+                ball.center <= trunc_add(ball.center, next_ball_velocity); // using next ball velocity should prevent the inifinate speed up glitch
                 ball_velocity <= next_ball_velocity;
                 // TODO: strongly consider making this part its own module, i dont imagine this will work rn, go to OH about what to do for this
                 // I'm afraid I don't understand the intended behavior of the keycode passing...may re-write this, clarify tomorrow

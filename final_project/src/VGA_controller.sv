@@ -34,7 +34,7 @@ module  vga_controller (
         end else begin 
             hs <= ~( ( ( drawX + 1 ) >= 10'd656 ) & ( ( drawX + 1 ) <  10'd752 ) );
             vs <= ~( ( ( drawY + 1 ) == 10'd490 ) | ( ( drawY + 1 ) == 10'd491 ) );
-            if ( drawX == hpixels ) begin //If drawX has reached the end of pixel count
+            if ( drawX == hpixels ) begin 
                 drawX <= '0;
                 drawY <= (drawY == vlines) ? '0 : drawY + 1;
             end else begin

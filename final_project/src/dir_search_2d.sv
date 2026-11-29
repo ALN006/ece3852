@@ -8,7 +8,7 @@ module dir_search_2d
         output      angle_t             direction
     );
     angle_t upper, lower;
-    assign direction = ((lower + upper) >> 1);
+    assign direction = ( (lower + upper) >> 1 );
     always_ff @(posedge clk) begin 
         if (restart == 1'b1) begin 
             lower <= LOWER_BOUND_ANGLE;

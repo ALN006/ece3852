@@ -1,4 +1,4 @@
-// TODO: HIGH PRIORTY, INVESTIGATE: it seems to me based on physics_engine.sv that this code will yield an inifinate speed up glitch, not good
+// TODO: HIGH PRIORTY, INVESTIGATE: it seems to me based on physics_engine.sv that this code will yield an inifinate speed up glitch, not good -> solved in physics engine
 // TODO: better collision logic
 // TODO: confirm that this module meets timing and consider what to do when a module such as this doesnt meet timing (pipeline or slower clock or other)
 module collision_handler
