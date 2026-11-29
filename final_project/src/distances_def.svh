@@ -4,7 +4,7 @@
 // cos(i) == SIN_LUT[(i + 64) % 256]
 localparam  int ANGLE_WIDTH  = 8;
 localparam  int DIST_WIDTH   = 12;
-localparam  int UNIT_SHIFT   = 10; // corresponds to max possitive power of 2
+localparam  int UNIT_SHIFT   = 10; // corresponds to max possitive power of 2, which is used as the magnitude of 'unit' vectors
 typedef     logic signed    [ DIST_WIDTH    - 1 : 0 ]   dist_t;
 typedef     logic signed    [ 2*DIST_WIDTH  + 1 : 0 ]   dot_t;
 typedef     logic signed    [ 2*DIST_WIDTH      : 0 ]   det_t;

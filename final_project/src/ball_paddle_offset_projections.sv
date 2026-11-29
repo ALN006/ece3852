@@ -49,7 +49,7 @@ module ball_paddle_offset_projections
                             phi:    paddles[i].phi      + PADDLE_HALF_PHI_OFFSET
                         })),
                 inward_normal_vector[i]
-            ) >> (DIST_WIDTH -1)
+            ) >>> UNIT_SHIFT
         );
         ball_offset_vector[i]       = trunc_sub(ball_center,        paddles_in_cart[i]);
         in_theta_dir[i]             = dot(theta_offset_vector[i],   ball_offset_vector[i]);

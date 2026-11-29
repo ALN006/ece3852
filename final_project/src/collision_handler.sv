@@ -55,9 +55,9 @@ module collision_handler
         // TODO: INVESTIGATE: what does the bellow code synthesize too, is it a chain of muxes ?
         // given that each is independent of the others, I'd imagine it'd synthesize as parallel muxes? Will look into this
         for (int i = 0; i < PADDLE_COUNT; i++) if (hit[i] == 1'b1) next_ball_velocity = trunc_add(current_ball_velocity, '{
-                x: dist_t'((-2 * (paddles_inward_normal_vector[i].x ) * dot( paddles_inward_normal_vector[i] , current_ball_velocity )) >> ( 2*DIST_WIDTH - 2)),
-                y: dist_t'((-2 * (paddles_inward_normal_vector[i].y ) * dot( paddles_inward_normal_vector[i] , current_ball_velocity )) >> ( 2*DIST_WIDTH - 2)),
-                z: dist_t'((-2 * (paddles_inward_normal_vector[i].z ) * dot( paddles_inward_normal_vector[i] , current_ball_velocity )) >> ( 2*DIST_WIDTH - 2))
+                x: dist_t'((-2 * (paddles_inward_normal_vector[i].x ) * dot( paddles_inward_normal_vector[i] , current_ball_velocity )) >>> ( 2*UNIT_SHIFT )),
+                y: dist_t'((-2 * (paddles_inward_normal_vector[i].y ) * dot( paddles_inward_normal_vector[i] , current_ball_velocity )) >>> ( 2*UNIT_SHIFT )),
+                z: dist_t'((-2 * (paddles_inward_normal_vector[i].z ) * dot( paddles_inward_normal_vector[i] , current_ball_velocity )) >>> ( 2*UNIT_SHIFT ))
             });
     end
 endmodule

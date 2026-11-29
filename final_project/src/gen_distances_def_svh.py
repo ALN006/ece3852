@@ -24,7 +24,7 @@ print(f"// {N_ANGLES} entries = one full turn, value = round(sin(2*pi*i/{N_ANGLE
 print(f"// cos(i) == SIN_LUT[(i + {N_ANGLES // 4}) % {N_ANGLES}]")
 print(f"localparam  int ANGLE_WIDTH  = {ANGLE_WIDTH};")
 print(f"localparam  int DIST_WIDTH   = {DIST_WIDTH};")
-print(f"localparam  int UNIT_SHIFT   = {DIST_WIDTH - 2}; // corresponds to max possitive power of 2")
+print(f"localparam  int UNIT_SHIFT   = {DIST_WIDTH - 2}; // corresponds to max possitive power of 2, which is used as the magnitude of 'unit' vectors")
 print(f"typedef     logic signed    [ DIST_WIDTH    - 1 : 0 ]   dist_t;")
 print(f"typedef     logic signed    [ 2*DIST_WIDTH  + 1 : 0 ]   dot_t;")
 print(f"typedef     logic signed    [ 2*DIST_WIDTH      : 0 ]   det_t;")
