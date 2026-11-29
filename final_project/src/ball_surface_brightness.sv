@@ -7,7 +7,7 @@ module ball_surface_brightness
         parameter   cart_coord_t            LIGHT_ORIGIN                            = '{ default: '1 },
         localparam  angle_t                 UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = '0,
         localparam  angle_t                 UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI,
-        localparam  int                     LATENCY                                 = 2 * $clog2(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)  + 4,
+        localparam  int                     LATENCY                                 =$clog2(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)  + 3,
         localparam  int                     LANE_SEL_VAR_WIDTH                      = (LATENCY > 1) ? $clog2(LATENCY) : 1                    )( 
         input       logic                   pix_clk,                                // TODO: make sure this slow clock is ok    
         input       sphere_t                ball,  
