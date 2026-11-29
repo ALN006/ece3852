@@ -4,7 +4,7 @@
 
 // ASSUMPTION: paddles cant collide with each other, if they are meant to then they will pass through each other
 module physics_engine 
-    import our_logic_pkg::*; // abandon the * import as soon as more than 1 package is ever used because it is a slipery slop
+    import geometry_pkg::*; // abandon the * import as soon as more than 1 package is ever used because it is a slipery slop
     #(  parameter   int                                         KEYCODES_PER_PADDLE                                                             = 3, 
         parameter   int                                         KEYCODE_WIDTH                                                                   = 8,   
         parameter   int                                         PADDLE_COUNT                                                                    = 2,
@@ -16,9 +16,9 @@ module physics_engine
         input       logic                                       frame_tick,
         input       logic                                       reset,
         input       logic signed [ KEYCODE_WIDTH   - 1 : 0 ]    keycodes                        [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE  - 1 ],
+        input       cart_coord_t                                paddles_inward_normal_vector    [ 0 : PADDLE_COUNT                      - 1 ],
         output      sphere_t                                    ball,
         output      polar_coord_t                               paddles                         [ 0 : PADDLE_COUNT                      - 1 ]
-        output      cart_coord_t                                paddles_inward_normal_vector    [ 0 : PADDLE_COUNT - 1 ]
     );
     cart_coord_t ball_velocity;
     always @( posedge clk ) begin 
@@ -59,10 +59,10 @@ module physics_engine
         .PADDLE_COUNT(PADDLE_COUNT)
     ) ball_paddle_collision_handler (
         .paddles,
+        .paddles_inward_normal_vector,
         .ball,
         .current_ball_velocity(ball_velocity),
 
         .next_ball_velocity
-        .paddles_inward_normal_vector
     );
 endmodule

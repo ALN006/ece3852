@@ -34,7 +34,15 @@ module our_logic
         .red, .green, .blue 
     ); 
     cart_coord_t    paddles_inward_normal_vector    [ 0 : PADDLE_COUNT - 1 ];
-    // TODO: instantiate paddle_surface_normals_module here
+    cart_coord_t    paddles_side_normal_vector      [ 0 : PADDLE_COUNT - 1 ][ 0 : 4 - 1 ];
+    paddle_surface_normals #( 
+        .PADDLE_COUNT(PADDLE_COUNT)
+    ) normal_vector_gen (
+        .paddles,
+        
+        .inward_normals(paddles_inward_normal_vector),
+        .side_normals(paddles_side_normal_vector)
+    );
 
     logic           frame_tick; // TODO: drive based on drawX drawY
     sphere_t        ball;
