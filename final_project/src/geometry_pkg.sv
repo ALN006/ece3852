@@ -43,7 +43,7 @@ package geometry_pkg;
         return a.x * b.y - a.y * b.x;
     endfunction
     
-    typedef struct {
+    typedef struct packed {
         dist_t  radius;
         angle_t phi; 
         angle_t theta;   
