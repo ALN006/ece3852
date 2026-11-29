@@ -44,12 +44,12 @@ module collision_handler
         end
         for (int i = 0; i < PADDLE_COUNT; i++) begin 
             ball_distance_from_paddle_center[i] = udot( trunc_sub( ball.center, paddle_center[i] ), paddle_inward_normal_vector[i] );
-            ball_offset_vector[i]       = trunc_sub(ball.center,        paddle_in_cart[i]);
-            in_theta_dir[i]             = dot(paddle_span_in_theta_dir[i],   ball_offset_vector[i]);
-            upper_bound_in_theta_dir[i] = dot(paddle_span_in_theta_dir[i],   paddle_span_in_theta_dir[i]);
-            in_phi_dir[i]               = dot(paddle_span_in_phi_dir[i],     ball_offset_vector[i]);
-            upper_bound_in_phi_dir[i]   = dot(paddle_span_in_phi_dir[i],     paddle_span_in_phi_dir[i]);
-            ball_velocity_dot_paddle_normal[i] = dot( paddle_inward_normal_vector[i] , current_ball_velocity );
+            ball_offset_vector[i]               = trunc_sub(ball.center,        paddle_in_cart[i]);
+            in_theta_dir[i]                     = dot(paddle_span_in_theta_dir[i],   ball_offset_vector[i]);
+            upper_bound_in_theta_dir[i]         = dot(paddle_span_in_theta_dir[i],   paddle_span_in_theta_dir[i]);
+            in_phi_dir[i]                       = dot(paddle_span_in_phi_dir[i],     ball_offset_vector[i]);
+            upper_bound_in_phi_dir[i]           = dot(paddle_span_in_phi_dir[i],     paddle_span_in_phi_dir[i]);
+            ball_velocity_dot_paddle_normal[i]  = dot( paddle_inward_normal_vector[i] , current_ball_velocity );
             if (hit[i] == 1'b1 && ball_velocity_dot_paddle_normal[i] < dot_t'(0)) next_ball_velocity = trunc_add(current_ball_velocity, '{
                     x: dist_t'((-2 * paddle_inward_normal_vector[i].x * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT )),
                     y: dist_t'((-2 * paddle_inward_normal_vector[i].y * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT )),

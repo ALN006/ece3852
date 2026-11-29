@@ -15,7 +15,11 @@ module physics_engine
         input       logic                                       frame_tick,
         input       logic                                       reset,
         input       logic signed [ KEYCODE_WIDTH   - 1 : 0 ]    keycodes                        [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE  - 1 ],
-        input       cart_coord_t                                paddles_inward_normal_vector    [ 0 : PADDLE_COUNT                      - 1 ],
+        input       cart_coord_t                                paddle_inward_normal_vector    [ 0 : PADDLE_COUNT                      - 1 ],
+        input       cart_coord_t                                paddle_in_cart                  [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                                paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                                paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                                paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],
         output      sphere_t                                    ball,
         output      polar_coord_t                               paddles                         [ 0 : PADDLE_COUNT                      - 1 ]
     );
@@ -57,8 +61,11 @@ module physics_engine
     collision_handler #(
         .PADDLE_COUNT(PADDLE_COUNT)
     ) ball_paddle_collision_handler (
-        .paddles,
-        .paddles_inward_normal_vector,
+        .paddle_inward_normal_vector,
+        .paddle_center,
+        .paddle_span_in_phi_dir,
+        .paddle_in_cart,
+        .paddle_span_in_theta_dir,
         .ball,
         .current_ball_velocity(ball_velocity),
 
