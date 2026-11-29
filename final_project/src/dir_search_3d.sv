@@ -7,7 +7,7 @@ module dir_search_3d
         input       logic               clk,
         input       cart_coord_t        origin,
         input       cart_coord_t        destination,
-        input       logic               restart,
+        input       logic               restart,                    // TODO: DECIDE: have this asserted 2 times per search ?
         output      angle_t             theta,
         output      angle_t             phi
     );
