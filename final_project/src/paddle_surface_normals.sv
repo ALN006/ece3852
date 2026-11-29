@@ -17,9 +17,9 @@ module paddle_surface_normals
         left_theta[i]       = paddles[i].theta  + PADDLE_THETA_OFFSET;
         up_phi[i]           = paddles[i].phi;
         center_phi[i]       = paddles[i].phi    + PADDLE_HALF_PHI_OFFSET;
-        down_phi[i]         = center_phi[i]     + PADDLE_PHI_OFFSET;
+        down_phi[i]         = paddles[i].phi    + PADDLE_PHI_OFFSET;
         inward_normals[i]   = polar_to_cart('{
-                radius: dist_t'(1 << (UNIT_SHIFT + 1)) | dist_t'(1 << UNIT_SHIFT),
+                radius: -dist_t'(1 << UNIT_SHIFT),
                 theta:  center_theta[i],
                 phi:    center_phi[i]
             });
