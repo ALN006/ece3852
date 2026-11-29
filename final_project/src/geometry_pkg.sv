@@ -1,6 +1,6 @@
 /* verilator lint_off UNUSEDPARAM */
 package geometry_pkg;
-    `include "distances_def.svh"
+    `include "geometry_foundations.svh"
 
     typedef struct packed { // TODO: go ask prof cheng what packed means anyway
         dist_t  x;

@@ -1,4 +1,4 @@
-module dir_search_2d
+module dir_search_2d    // NOTE: it is neccessary to call restart once per angle searched
     import geometry_pkg::*;
     #(  parameter   angle_t             LOWER_BOUND_ANGLE   = '0,
         parameter   angle_t             UPPER_BOUND_ANGLE   = PI    )(

@@ -1,3 +1,4 @@
+// TODO: need to do some timing analysis on this module
 module ball_surface_brightness
     import geometry_pkg::*;
     #(  parameter   int                     LOG_EYE_DISTANCE                        = 10,

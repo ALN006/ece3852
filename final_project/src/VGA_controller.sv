@@ -19,7 +19,7 @@ module  vga_controller (
 	output  logic [9:0] drawX, drawY        // coordinates // horizontal pixel and vertical line counters
 );
     //only display pixels between horizontal 0-639 and vertical 0-479 (640x480)
-    //(This signal is registered within the DAC chip, so we can leave it as pure combinational logic here)   //TODO: figure out what the DAC chip is 
+    //(This signal is registered within the DAC chip, so we can leave it as pure combinational logic here) 
     assign active_nblank = ~( (drawX >= 10'd640) | (drawY >= 10'd480) );
     assign sync = 1'b0; //Disable Composite Sync
 

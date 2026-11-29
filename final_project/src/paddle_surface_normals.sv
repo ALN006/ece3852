@@ -1,4 +1,4 @@
-module paddle_surface_normals 
+module paddle_surface_normals // TODO: testing
     import geometry_pkg::*;
     #(  parameter   int             PADDLE_COUNT                                            = 2  ) (
         input       polar_coord_t   paddles         [ 0 : PADDLE_COUNT - 1 ],

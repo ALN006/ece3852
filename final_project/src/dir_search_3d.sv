@@ -28,7 +28,6 @@ module dir_search_3d
             y: cosp(.distance(point_offset_origin.x), .angle(theta)) + sinp(.distance(point_offset_origin.y), .angle(theta))
         };
     end
-
     logic [ PIPELINED_LATENCY - 1 : 0 ] restart_shift_reg;
     always_ff @( posedge clk ) restart_shift_reg <= (restart == 1'b1) ? (1 << (PIPELINED_LATENCY - 1)) : { 1'b0, restart_shift_reg[ PIPELINED_LATENCY - 1 : 1]};
 
@@ -42,7 +41,7 @@ module dir_search_3d
     );
     dir_search_2d #(
         .LOWER_BOUND_ANGLE(PHI_LOWER_BOUND),
-        .UPPER_BOUND_ANGLE(PHI_UPPER_BOUND)        ) search_phi (
+        .UPPER_BOUND_ANGLE(PHI_UPPER_BOUND)         ) search_phi (
         .clk, .restart(restart_shift_reg[0]),
         .target(point_offset_origin_zx),
 

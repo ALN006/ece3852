@@ -20,18 +20,20 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
     );
     cart_coord_2d_t draw_wrt_eye, future_draw_wrt_eye;
     cart_coord_t    surface_wrt_eye, future_surface_wrt_eye;
+    dist_t          intersecting_plane_dist_wrt_eye;
     always_comb begin 
         draw_wrt_eye        = trunc_sub_2d(draw, '{ x: ball.center.x, y: ball.center.y });
         future_draw_wrt_eye = trunc_sub_2d(future_draw, '{ x: ball.center.x, y: ball.center.y });
+        intersecting_plane_dist_wrt_eye = dist_t'((ball.center.z - TOP_LEFT.z + dist_t'(1 << LOG_EYE_DISTANCE) - dist_t'(ball.radius >> 1)));
         surface_wrt_eye = '{
-            x: dist_t'((surface_wrt_eye.z * draw_wrt_eye.x) >> LOG_EYE_DISTANCE),
-            y: dist_t'((surface_wrt_eye.z * draw_wrt_eye.y) >> LOG_EYE_DISTANCE),
-            z: dist_t'((ball.center.z - TOP_LEFT.z + dist_t'(1 << LOG_EYE_DISTANCE) - dist_t'(ball.radius >> 1))) // TODO: that 240 there is lookin random af, make a constant for it in geometry_pkg
+            x: dist_t'((intersecting_plane_dist_wrt_eye * draw_wrt_eye.x) >> LOG_EYE_DISTANCE),
+            y: dist_t'((intersecting_plane_dist_wrt_eye * draw_wrt_eye.y) >> LOG_EYE_DISTANCE),
+            z: intersecting_plane_dist_wrt_eye
         };
         future_surface_wrt_eye = '{
-            x: dist_t'((future_surface_wrt_eye.z * future_draw_wrt_eye.x) >>> LOG_EYE_DISTANCE),
-            y: dist_t'((future_surface_wrt_eye.z * future_draw_wrt_eye.y) >>> LOG_EYE_DISTANCE),
-            z: surface_wrt_eye.z
+            x: dist_t'((intersecting_plane_dist_wrt_eye * future_draw_wrt_eye.x) >>> LOG_EYE_DISTANCE),
+            y: dist_t'((intersecting_plane_dist_wrt_eye * future_draw_wrt_eye.y) >>> LOG_EYE_DISTANCE),
+            z: intersecting_plane_dist_wrt_eye
         };
         future_surface = '{
             x: future_surface_wrt_eye.x + ball.center.x,

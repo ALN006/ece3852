@@ -5,7 +5,7 @@ module occlusion_handling_color_mapper
         parameter   cart_coord_t                                LIGHT_ORIGIN        = '{ default: '1},
         parameter   int                                         LOG_EYE_DISTANCE    = 10   )( // ASSUPTION: the xy possition is the same as that of the ball
         input       logic                                       clk,
-        input       logic                                       pix_clk,    // TODO: determine what this is neccesary for
+        input       logic                                       pix_clk,    // probably all logic here should run on pix_clk
         input       dist_t                                      drawX, drawY,
         input       sphere_t                                    ball,
         input       polar_coord_t                               paddles             [ 0 : PADDLE_COUNT - 1 ],

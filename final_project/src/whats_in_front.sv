@@ -19,5 +19,4 @@ module whats_in_front #(
             consider_ball = 1'b0;
         end
     end
-
 endmodule

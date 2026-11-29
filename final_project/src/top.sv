@@ -78,5 +78,4 @@ module top (
 
         .red, .green, .blue
     );
-
 endmodule

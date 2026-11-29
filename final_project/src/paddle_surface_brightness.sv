@@ -1,5 +1,5 @@
 // TODO: get to work nick, you got this
-
+module paddle_surface_brightness ();
     cart_coord_t origin;
     cart_coord_t surface_point [(PADDLE_COUNT*6)-1:0];
     polar_coord_t polar_normal_inward_unit_vector [(PADDLE_COUNT*6)-1:0];
@@ -83,3 +83,4 @@
             );
         end 
     endgenerate
+endmodule

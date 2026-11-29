@@ -1,4 +1,4 @@
-module shading_calc // diabolical how simple this is, nice job nick
+module shading_calc
     import geometry_pkg::*;
     #(  parameter   int                         COLOR_WIDTH         = 4,
         parameter   int                         LOG_MAX_BRIGHTNESS  = 2*UNIT_SHIFT )(

@@ -32,5 +32,4 @@ module paddle_projections // TODO: actualy get a 2d projection out of this
             );
         end
     endgenerate
-
 endmodule

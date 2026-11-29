@@ -1,4 +1,4 @@
-// TODO: HIGH PRIORITY: check if this module meets timing, but like does it even matter if this "meets timing"
+// TODO: HIGH PRIORITY: check if this module meets timing, but like does it even matter if this "meets timing" i.e. all paths have 1 cycle latency or less
 // TODO: HIGH PRIORITY: check if this module works correctly
 // TODO: LOW PRIORITY: consider work efficiency of this module
 module ball_paddle_offset_projections
@@ -37,7 +37,7 @@ module ball_paddle_offset_projections
             dot(
                 trunc_sub(
                     ball_center,
-                    polar_to_cart('{ 
+                    polar_to_cart('{    // TODO : consider making this an output or having it come in as an input, relocating this and the phi/theta offset vectors may be a good call
                             radius: cosp(
                                 .angle(PADDLE_HALF_THETA_OFFSET), 
                                 .distance(cosp( 

@@ -1,8 +1,7 @@
 /* verilator lint_off UNUSEDPARAM */   
 // TODO: There is a lot of documentation/diagrams that can and perhaps should accompany this code, figure out how to go about that 
-// TODO: need to handle ball wall collisions
+// TODO: need to handle ball wall collisions, probably with clamping which we need to do for paddles as well
 
-// ASSUMPTION: paddles cant collide with each other, if they are meant to then they will pass through each other
 module physics_engine 
     import geometry_pkg::*; // abandon the * import as soon as more than 1 package is ever used because it is a slipery slop
     #(  parameter   int                                         KEYCODES_PER_PADDLE                                                             = 3, 
