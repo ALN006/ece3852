@@ -13,8 +13,8 @@ package geometry_pkg;
     } cart_coord_t;
 
     localparam  cart_coord_t TOP_LEFT = '{
-        x: dist_t'(-240),
-        y: dist_t'(-320),
+        x: dist_t'(-320),
+        y: dist_t'(-240),
         z: dist_t'(-240)
     };
 
@@ -45,8 +45,8 @@ package geometry_pkg;
     
     typedef struct packed {
         dist_t  radius;
-        angle_t phi; 
-        angle_t theta;   
+        angle_t theta;
+        angle_t phi;    
     } polar_coord_t;
 
     function automatic cart_coord_t polar_to_cart(polar_coord_t a);
