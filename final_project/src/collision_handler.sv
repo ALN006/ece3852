@@ -44,10 +44,10 @@ module collision_handler
         for (int i = 1; i < PADDLE_COUNT; i++) begin
             hit[i] = (( '0              < in_theta_dir[i])                                                                          
                 &&  (   in_theta_dir[i] < upper_bound_in_theta_dir[i])                                                              
-                &&  (   '0              < in_phi_dir[0])                                                                            
-                &&  (   in_phi_dir[0]   < upper_bound_in_phi_dir[0])                                                                
-                &&  (-(ball.radius + PADDLE_HALF_RADIUS_OFFSET) < ball_distance_from_paddle_center[0])  
-                &&  ( ball_distance_from_paddle_center[0] < (ball.radius + PADDLE_HALF_RADIUS_OFFSET))
+                &&  (   '0              < in_phi_dir[i])                                                                            
+                &&  (   in_phi_dir[i]   < upper_bound_in_phi_dir[i])                                                                
+                &&  (-(ball.radius + PADDLE_HALF_RADIUS_OFFSET) < ball_distance_from_paddle_center[i])  
+                &&  ( ball_distance_from_paddle_center[i] < (ball.radius + PADDLE_HALF_RADIUS_OFFSET))
                 &&  ~found[i-1] // TODO: this collision resolution may not meet timing, maybe think of another way
             );
             found[i] = hit[i] | found[i-1]; // TODO: check if this meets timing
