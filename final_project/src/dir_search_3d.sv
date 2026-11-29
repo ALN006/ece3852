@@ -22,7 +22,7 @@ module dir_search_3d
         };
         point_offset_origin_zx = '{
             x: point_offset_origin.z,
-            y: point_offset_origin.x
+            y: cosp(.distance(point_offset_origin.x) .angle(theta)) + sinp(.distance(point_offset_origin.y) .angle(theta))
         };
     end
     dir_search_2d #(
