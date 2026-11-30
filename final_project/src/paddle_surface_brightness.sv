@@ -1,6 +1,9 @@
 // TODO: get to work nick, you got this
-module paddle_surface_brightness ();
-    cart_coord_t origin;
+module paddle_surface_brightness #(
+        parameter cart_coord_t LIGHT_ORIGIN
+    )(
+
+    );
     cart_coord_t surface_point [(PADDLE_COUNT*6)-1:0];
     polar_coord_t polar_normal_inward_unit_vector [(PADDLE_COUNT*6)-1:0];
     cart_coord_t cart_normal_inward_unit_vector [(PADDLE_COUNT*6)-1:0];
@@ -11,11 +14,6 @@ module paddle_surface_brightness ();
     polar_coord_t polar_light_unit_vector [0:(PADDLE_COUNT*6)-1];
 
     always_comb begin
-        origin = '{ // TODO: check that this indeed fixes the syntax, decide if we want the light origin to be assignable elsewhere
-            x:  0, 
-            y:  0, 
-            z:  20
-        };   // TODO: FIX: at minimum this is a sysntax error
         // comment names for each surface point derived from the vertices which enclose it
         for (int i = 0; i < PADDLE_COUNT; i++) begin
             surface_point[0 + i*6] = polar_to_cart({paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET, paddles[i].phi + PADDLE_HALF_PHI_OFFSET, paddles[i].theta}); // for face 1357
@@ -58,13 +56,13 @@ module paddle_surface_brightness ();
             );
             
         end
-        for (genvar i = 0; i < (6 << $clog2(PADDLE_COUNT)); i++) begin : face_vector_calcs
+        for (genvar i = 0; i < (6 * PADDLE_COUNT); i++) begin : face_vector_calcs
 
             dir_search_3d #(
 
             ) face_calcs (
                 .clk,
-                .origin,
+                .LIGHT_SOURCE_ORIGIN,
                 .destination(surface_point[i]),
                 .reset,
 
