@@ -8,7 +8,7 @@ module shading_calc
     );
     logic [ $bits(dot_t) : 0 ] positive_brightness;
     always_comb begin
-        positive_brightness = brightness + (1 << LOG_MAX_BRIGHTNESS);
+        positive_brightness = -brightness + (1 << LOG_MAX_BRIGHTNESS);
         shaded_red          = COLOR_WIDTH'((red      * positive_brightness) >> (LOG_MAX_BRIGHTNESS + 1));
         shaded_green        = COLOR_WIDTH'((green    * positive_brightness) >> (LOG_MAX_BRIGHTNESS + 1));
         shaded_blue         = COLOR_WIDTH'((blue     * positive_brightness) >> (LOG_MAX_BRIGHTNESS + 1));

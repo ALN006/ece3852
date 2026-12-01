@@ -7,7 +7,8 @@ module paddle_attributes
         output      cart_coord_t    paddle_center       [ 0 : PADDLE_COUNT - 1 ],
         output      cart_coord_t    span_in_theta_dir   [ 0 : PADDLE_COUNT - 1 ],
         output      cart_coord_t    span_in_phi_dir     [ 0 : PADDLE_COUNT - 1 ],
-        output      cart_coord_t    vertices            [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ]
+        output      cart_coord_t    vertices            [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        output      cart_coord_t    surface_points      [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]
     );
     paddle_surface_normals #(
         .PADDLE_COUNT(PADDLE_COUNT)         ) normal_vector_gen (
@@ -25,5 +26,12 @@ module paddle_attributes
         .span_in_theta_dir,
         .span_in_phi_dir,
         .vertices
+    );
+    paddle_centerpoints #(
+        .PADDLE_COUNT(PADDLE_COUNT)
+    ) paddle_face_centerpoints (
+        .paddle_top_right,
+        
+        .surface_points
     );
 endmodule

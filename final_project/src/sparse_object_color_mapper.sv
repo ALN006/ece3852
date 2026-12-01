@@ -5,7 +5,7 @@ module sparse_object_color_mapper
         parameter   int                     LOG_MAX_BRIGHTNESS_SQRT         = UNIT_SHIFT, 
         parameter   cart_coord_t            LIGHT_ORIGIN                    = '{ default: '1 },
         parameter   dist_t                  MAX_DRAWX                       = dist_t'(1024),
-        parameter   dist_t                  MAX_DRAWX                       = dist_t'(1024)           )(
+        parameter   dist_t                  MAX_DRAWY                       = dist_t'(1024)           )( // this is meant to be DRAWY, right?
         input       logic                   clk,
         input       polar_coord_t           paddles [0:PADDLE_COUNT-1],
         input       cart_coord_t [7:0]      paddles_2d [0:PADDLE_COUNT-1],  // TODO: this needs to be either changed completely or renamed
@@ -36,7 +36,7 @@ module sparse_object_color_mapper
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
         .MAX_DRAWX(MAX_DRAWX), .MAX_DRAWY(MAX_DRAWY),
         .LIGHT_ORIGIN(LIGHT_ORIGIN),                            ) occlusion_agnostic_paddle_brightness (
-        .pix_clk,
+        .clk(pix_clk),
         .draw,
         .paddle_top_right,
 
