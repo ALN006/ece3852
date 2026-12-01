@@ -15,7 +15,7 @@ module paddle_surface_brightness #(
 
     always_comb begin
         // comment names for each surface point derived from the vertices which enclose it
-        for (int i = 0; i < PADDLE_COUNT; i++) begin
+        for (int i = 0; i < PADDLE_COUNT; i++) begin // TODO: move to paddle_attributes
             surface_point[0 + i*6] = polar_to_cart({paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET, paddles[i].phi + PADDLE_HALF_PHI_OFFSET, paddles[i].theta}); // for face 1357
             surface_point[1 + i*6] = polar_to_cart({paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET, paddles[i].phi, paddles[i].theta + PADDLE_HALF_THETA_OFFSET}); // for face 1256
             surface_point[2 + i*6] = polar_to_cart({paddles[i].radius + PADDLE_HALF_RADIUS_OFFSET, paddles[i].phi + PADDLE_HALF_PHI_OFFSET, paddles[i].theta + PADDLE_THETA_OFFSET}); // for face 2468
