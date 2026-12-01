@@ -26,7 +26,7 @@ module paddle_surface_normals // TODO: testing
         side_normals[i][0]  = polar_to_cart('{
                 radius: 1 << UNIT_SHIFT,
                 theta:  left_theta[i] + HALF_PI,
-                phi:    center_phi[i]
+                phi:    HALF_PI                         // this is increadibly fascinating and hard to explain in words or a diagram
             });
         side_normals[i][1]  = polar_to_cart('{
                 radius: 1 << UNIT_SHIFT,
@@ -36,7 +36,7 @@ module paddle_surface_normals // TODO: testing
         side_normals[i][2]  = polar_to_cart('{
                 radius: 1 << UNIT_SHIFT,
                 theta:  right_theta[i] - HALF_PI,
-                phi:    center_phi[i]
+                phi:    HALF_PI                         // this is increadibly fascinating and hard to explain in words or a diagram
             });
         side_normals[i][3]  = polar_to_cart('{
                 radius: 1 << UNIT_SHIFT,

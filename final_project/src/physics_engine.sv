@@ -4,24 +4,24 @@
 
 module physics_engine 
     import geometry_pkg::*; // abandon the * import as soon as more than 1 package is ever used because it is a slipery slop
-    #(  parameter   int                                         KEYCODES_PER_PADDLE                                                             = 3, 
-        parameter   int                                         KEYCODE_WIDTH                                                                   = 8,   
-        parameter   int                                         PADDLE_COUNT                                                                    = 2,
-        parameter   polar_coord_t                               PADDLE_AT_RESTART                                                               = '{ default: '1},
-        parameter   sphere_t                                    BALL_AT_RESTART                                                                 = '{ default: '1},
-        parameter   cart_coord_t                                BALL_RESTART_VELOCITY                                                           = '{ default: '1},
-        parameter   logic signed [ KEYCODE_WIDTH   - 1 : 0 ]    INPUT_KEYS                      [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE    - 1 ] = '{ default: '1}  )(
-        input       logic                                       clk,    // TODO: dont make this a frame clock but pass a new frame input
-        input       logic                                       frame_tick,
-        input       logic                                       reset,
-        input       logic signed [ KEYCODE_WIDTH   - 1 : 0 ]    keycodes                        [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE  - 1 ],
-        input       cart_coord_t                                paddle_inward_normal_vector     [ 0 : PADDLE_COUNT                      - 1 ],
-        input       cart_coord_t                                paddle_top_right                [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t                                paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t                                paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t                                paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],
-        output      sphere_t                                    ball,
-        output      polar_coord_t                               paddles                         [ 0 : PADDLE_COUNT                      - 1 ]
+    #(  parameter   int                                 PADDLE_COUNT                                                                    = 2,
+        parameter   polar_coord_t                       PADDLE_AT_RESTART                                                               = '{ default: '1},
+        parameter   int                                 KEYCODES_PER_PADDLE                                                             = 3, 
+        parameter   int                                 KEYCODE_WIDTH                                                                   = 8,
+        parameter   logic [ KEYCODE_WIDTH   - 1 : 0 ]   INPUT_KEYS                      [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE    - 1 ] = '{ default: '1},   
+        parameter   sphere_t                            BALL_AT_RESTART                                                                 = '{ default: '1},
+        parameter   cart_coord_t                        BALL_RESTART_VELOCITY                                                           = '{ default: '1}  )(
+        input       logic                               clk,
+        input       logic                               reset,
+        input       logic                               frame_tick,
+        input       logic [ KEYCODE_WIDTH   - 1 : 0 ]   keycodes                        [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE  - 1 ],
+        input       cart_coord_t                        paddle_inward_normal_vector     [ 0 : PADDLE_COUNT                      - 1 ],
+        input       cart_coord_t                        paddle_top_right                [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                        paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                        paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                        paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],
+        output      sphere_t                            ball,
+        output      polar_coord_t                       paddles                         [ 0 : PADDLE_COUNT                      - 1 ]
     );
     cart_coord_t ball_velocity;
     always @( posedge clk ) begin 

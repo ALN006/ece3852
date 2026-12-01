@@ -2,9 +2,9 @@ module shading_calc
     import geometry_pkg::*;
     #(  parameter   int                         COLOR_WIDTH         = 4,
         parameter   int                         LOG_MAX_BRIGHTNESS  = 2*UNIT_SHIFT )(
-        input       dot_t                       brightness,
+        input       dot_t                       brightness,                             // higher = brighter -> -dot(light, normal)
         input       logic [COLOR_WIDTH - 1:0]   red, green, blue,
-        output      logic [COLOR_WIDTH - 1:0]   shaded_red, shaded_green, shaded_blue // scaled based on brightness
+        output      logic [COLOR_WIDTH - 1:0]   shaded_red, shaded_green, shaded_blue   // scaled based on brightness
     );
     logic [ $bits(dot_t) : 0 ] positive_brightness;
     always_comb begin

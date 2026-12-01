@@ -14,7 +14,7 @@ module dir_search_2d    // NOTE: it is neccessary to call restart once per angle
             lower <= LOWER_BOUND_ANGLE;
             upper <= UPPER_BOUND_ANGLE;
         end else begin 
-            if (det_2d('{ x: cos(direction), y: sin(direction)}, target) > '0) begin 
+            if (det_2d('{ x: cos(direction), y: sin(direction)}, target) > det_t'(0)) begin 
                 lower <= direction;
             end else begin 
                 upper <= direction;

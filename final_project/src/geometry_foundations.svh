@@ -284,6 +284,6 @@ endfunction
 
 function automatic dist_t cosp(angle_t angle, dist_t distance);
   logic signed [2*DIST_WIDTH-1:0] prod;
-  prod = distance * sin(angle);
+  prod = distance * cos(angle);
   return dist_t'(prod >>> UNIT_SHIFT);
 endfunction
