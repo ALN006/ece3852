@@ -39,21 +39,23 @@ module our_logic
     cart_coord_t    paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_vertices                 [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
-    cart_coord_t    paddle_top_right                [ 0 : PADDLE_COUNT - 1 ];
+    cart_coord_t    paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ];
+    cart_coord_t    paddle_surface_center           [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
     paddle_vectors #( // TODO: make this a submodule of the module paddle_attributes (to be created)
         .PADDLE_COUNT(PADDLE_COUNT)
     ) normal_vector_gen (
-        .paddles,
+        .paddle_top_right,
         
         .inward_normals(paddles_inward_normal_vector),
         .side_normals(paddles_side_normal_vector).
         .paddle_center,
         .span_in_theta_dir(paddle_span_in_theta_dir),
         .span_in_phi_dir(paddle_span_in_phi_dir),
-        .paddle_vertices
+        .paddle_vertices,
+        .paddle_surface_center
     );
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
-            paddle_top_right[i] = paddle_vertices[i][0];
+            paddle_top_right_in_cart[i] = paddle_vertices[i][0];
         end
 
     logic           frame_tick; // TODO: drive based on drawX drawY
@@ -73,11 +75,11 @@ module our_logic
         .keycodes,
         .paddles_inward_normal_vector,
         .paddle_center,
-        .paddle_top_right,
+        .paddle_top_right_in_cart,
         .paddle_span_in_theta_dir,
         .paddle_span_in_phi_dir,
         
         .ball,
-        .paddles
+        .paddle_top_right
     );
 endmodule

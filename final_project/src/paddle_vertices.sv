@@ -21,22 +21,22 @@ module paddle_vertices
                     phi:    paddle_top_right[i].phi, 
                     theta:  paddle_top_right[i].theta + PADDLE_THETA_OFFSET
                 });
-            vertices[i][0] = polar_to_cart('{
+            vertices[i][4] = polar_to_cart('{
                     radius: paddle_top_right[i].radius + PADDLE_RADIUS_OFFSET,
                     phi:    paddle_top_right[i].phi,
                     theta:  paddle_top_right[i].theta
                 });
-            vertices[i][1] = polar_to_cart('{
+            vertices[i][5] = polar_to_cart('{
                     radius: paddle_top_right[i].radius + PADDLE_RADIUS_OFFSET, 
                     phi:    paddle_top_right[i].phi + PADDLE_PHI_OFFSET, 
                     theta:  paddle_top_right[i].theta
                 });
-            vertices[i][2] = polar_to_cart('{
+            vertices[i][6] = polar_to_cart('{
                     radius: paddle_top_right[i].radius + PADDLE_RADIUS_OFFSET, 
                     phi:    paddle_top_right[i].phi + PADDLE_PHI_OFFSET, 
                     theta:  paddle_top_right[i].theta + PADDLE_THETA_OFFSET
                 });
-            vertices[i][3] = polar_to_cart('{
+            vertices[i][7] = polar_to_cart('{
                     radius: paddle_top_right[i].radius + PADDLE_RADIUS_OFFSET, 
                     phi:    paddle_top_right[i].phi, 
                     theta:  paddle_top_right[i].theta + PADDLE_THETA_OFFSET
