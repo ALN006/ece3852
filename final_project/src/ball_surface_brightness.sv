@@ -36,7 +36,7 @@ module ball_surface_brightness
         light_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: light_theta[lane], phi: light_phi[lane]});
         normal_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: normal_theta[lane], phi: normal_phi[lane]});
 
-        brightness <= dot(light_vec, normal_vec);
+        brightness <= -dot(light_vec, normal_vec);
     end
 
     cart_coord_t    destination     [ 0 : LATENCY - 1 ];  
