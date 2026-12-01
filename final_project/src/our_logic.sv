@@ -25,7 +25,6 @@ module our_logic
         .clk,           // TODO: consider passing in faster clock
         .pix_clk,
         .ball,
-        .paddles,
         .paddles_surface_normals,
         .drawX, .drawY,
         .frame_tick,
@@ -41,7 +40,7 @@ module our_logic
     cart_coord_t    paddle_vertices                 [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     cart_coord_t    paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_surface_center           [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
-    paddle_vectors #( // TODO: make this a submodule of the module paddle_attributes (to be created)
+    paddle_attributes #( // TODO: make this a submodule of the module paddle_attributes (to be created)
         .PADDLE_COUNT(PADDLE_COUNT)
     ) normal_vector_gen (
         .paddle_top_right,

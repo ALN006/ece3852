@@ -38,7 +38,7 @@ module sparse_object_color_mapper
         .LIGHT_ORIGIN(LIGHT_ORIGIN),                            ) occlusion_agnostic_paddle_brightness (
         .pix_clk,
         .draw,
-        .paddles,
+        .paddle_top_right,
 
         .valid(drawing_paddle_surface),
         .brightness(paddle_brightness)
