@@ -19,7 +19,7 @@ module sparse_object_color_mapper
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
         .MAX_DRAW(MAX_DRAW),
-        .LIGHT_ORIGIN(LIGHT_ORIGIN),                            ) occlusion_agnostic_ball_brightness (
+        .LIGHT_ORIGIN(LIGHT_ORIGIN)                            ) occlusion_agnostic_ball_brightness (
         .pix_clk,
         .draw,
         .ball,
@@ -32,8 +32,8 @@ module sparse_object_color_mapper
     paddle_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
-        .MAX_DRAWX(MAX_DRAWX), .MAX_DRAWY(MAX_DRAWY),
-        .LIGHT_ORIGIN(LIGHT_ORIGIN),                            ) occlusion_agnostic_paddle_brightness (
+        .MAX_DRAW(MAX_DRAW),
+        .LIGHT_ORIGIN(LIGHT_ORIGIN)                            ) occlusion_agnostic_paddle_brightness (
         .pix_clk,
         .draw,
         .paddle_top_right,

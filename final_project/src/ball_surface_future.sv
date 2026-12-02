@@ -13,7 +13,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
     forward_index_2d #(
         .INDEX_1D(dist_t),
         .LOOKAHEAD(LOOKAHEAD),
-        .BOUND1(MAX_DRAW.x), .BOUND2(MAX_DRAW.y)              ) future_draw_coords (
+        .BOUND1(MAX_DRAW.x + dist_t'(1)), .BOUND2(MAX_DRAW.y + dist_t'(1))              ) future_draw_coords (
         .x(draw.x), .y(draw.y),
         .fwd_x(future_draw.x), .fwd_y(future_draw.y)
     );

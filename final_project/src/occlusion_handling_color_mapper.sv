@@ -14,7 +14,13 @@ module occlusion_handling_color_mapper
     );
     logic is_object;
     logic [ COLOR_WIDTH   - 1 : 0 ] object_red, object_green, object_blue;
-    sparse_object_color_mapper draw_objects (  // TODO: nick please handle the paddle drawing and occlusion here, I can help with the sphere drawing
+    sparse_object_color_mapper #(
+        .LIGHT_ORIGIN(LIGHT_ORIGIN),
+        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
+        .COLOR_WIDTH(COLOR_WIDTH),
+        .MAX_DRAW(MAX_DRAW),
+        .PADDLE_COUNT(PADDLE_COUNT) 
+    ) draw_objects (  // TODO: nick please handle the paddle drawing and occlusion here, I can help with the sphere drawing
         .pix_clk, .reset,
         .draw,
         .ball,
@@ -24,6 +30,6 @@ module occlusion_handling_color_mapper
         .red(object_red), .green(object_green), .blue(object_blue)
     );
     always_comb begin : draw_background_if_not_is_object
-        { red, green, blue } <= (is_object == 1'b1) ? { object_red, object_green, object_green} : '0;   // TODO: put a real bg drawing solution here
+        { red, green, blue } = (is_object == 1'b1) ? { object_red, object_green, object_blue} : '0;   // TODO: put a real bg drawing solution here
     end
 endmodule

@@ -23,20 +23,20 @@ module ball_motion
             if (frame_tick == 1'b1) begin 
                 ball.center <= trunc_add(ball.center, next_ball_velocity); // using next ball velocity should prevent the inifinate speed up glitch
                 ball_velocity <= '{
-                    x: ( ((ball.center.x + next_ball_velocity.x <= TOP_LEFT.x ) && (next_ball_velocity.x < dist_t'(0))) 
-                        || (( ball.center.x + next_ball_velocity.x >= -TOP_LEFT.x ) && (next_ball_velocity.x > dist_t'(0))) ) 
+                    x: ( ((ball.center.x + next_ball_velocity.x - ball.radius <= TOP_LEFT.x ) && (next_ball_velocity.x < dist_t'(0))) 
+                        || (( ball.center.x + next_ball_velocity.x + ball.radius >= -TOP_LEFT.x ) && (next_ball_velocity.x > dist_t'(0))) ) 
                         ? -next_ball_velocity.x : next_ball_velocity.x,
-                    y: ( ((ball.center.y + next_ball_velocity.y <= TOP_LEFT.y ) && (next_ball_velocity.y < dist_t'(0))) 
-                        || (( ball.center.y + next_ball_velocity.y >= -TOP_LEFT.y ) && (next_ball_velocity.y > dist_t'(0))) ) 
+                    y: ( ((ball.center.y + next_ball_velocity.y - ball.radius <= TOP_LEFT.y ) && (next_ball_velocity.y < dist_t'(0))) 
+                        || (( ball.center.y + next_ball_velocity.y + ball.radius >= -TOP_LEFT.y ) && (next_ball_velocity.y > dist_t'(0))) ) 
                         ? -next_ball_velocity.y : next_ball_velocity.y,
-                    z: ( ((ball.center.z + next_ball_velocity.z <= TOP_LEFT.z ) && (next_ball_velocity.z < dist_t'(0))) 
-                        || (( ball.center.z + next_ball_velocity.z >= -TOP_LEFT.z ) && (next_ball_velocity.z > dist_t'(0))) ) 
+                    z: ( ((ball.center.z + next_ball_velocity.z - ball.radius <= TOP_LEFT.z ) && (next_ball_velocity.z < dist_t'(0))) 
+                        || (( ball.center.z + next_ball_velocity.z + ball.radius >= -TOP_LEFT.z ) && (next_ball_velocity.z > dist_t'(0))) ) 
                         ? -next_ball_velocity.z : next_ball_velocity.z
                 };
             end
         end
     end
-    cart_coord_t    next_ball_velocity;
+    cart_coord_t    next_ball_velocity; // TODO: ask prof cheng if use before declartion (line wise) is ok
     collision_handler #(
         .PADDLE_COUNT(PADDLE_COUNT)
     ) ball_paddle_collision_handler (
