@@ -6,11 +6,28 @@ module shading_calc
         input       logic [COLOR_WIDTH - 1:0]   red, green, blue,
         output      logic [COLOR_WIDTH - 1:0]   shaded_red, shaded_green, shaded_blue   // scaled based on brightness
     );
-    logic [ $bits(dot_t) : 0 ] positive_brightness;
+    localparam int PB_WIDTH      = LOG_MAX_BRIGHTNESS + 2;    
+    localparam int PRODUCT_WIDTH = COLOR_WIDTH + PB_WIDTH;
+    localparam dot_t ONE         = dot_t'(1 << LOG_MAX_BRIGHTNESS);
+
+    logic   [ PB_WIDTH      -1 : 0 ]    positive_brightness;
+    logic   [ PRODUCT_WIDTH -1 : 0 ]    red_product, green_product, blue_product;
+
     always_comb begin
-        positive_brightness = brightness + (1 << LOG_MAX_BRIGHTNESS);
-        shaded_red          = COLOR_WIDTH'((red      * positive_brightness) >> (LOG_MAX_BRIGHTNESS + 1));
-        shaded_green        = COLOR_WIDTH'((green    * positive_brightness) >> (LOG_MAX_BRIGHTNESS + 1));
-        shaded_blue         = COLOR_WIDTH'((blue     * positive_brightness) >> (LOG_MAX_BRIGHTNESS + 1));
+        if (brightness <= -ONE) begin   // for safety against rounding errors
+            positive_brightness = '0;
+        end else if (brightness >= ONE) begin 
+            positive_brightness = PB_WIDTH'(1) << (LOG_MAX_BRIGHTNESS + 1);
+        end else begin
+            positive_brightness = PB_WIDTH'(brightness + ONE);
+        end
+
+        red_product     = red * positive_brightness;
+        green_product   = green * positive_brightness;
+        blue_product    = blue  * positive_brightness;
+
+        shaded_red      = COLOR_WIDTH'(red_product   >> (LOG_MAX_BRIGHTNESS + 1));
+        shaded_green    = COLOR_WIDTH'(green_product >> (LOG_MAX_BRIGHTNESS + 1));
+        shaded_blue     = COLOR_WIDTH'(blue_product  >> (LOG_MAX_BRIGHTNESS + 1));
     end
 endmodule

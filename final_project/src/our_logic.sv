@@ -50,7 +50,7 @@ module our_logic
         .paddle_center,
         .span_in_theta_dir(paddle_span_in_theta_dir),
         .span_in_phi_dir(paddle_span_in_phi_dir),
-        .paddle_vertices,
+        .vertices(paddle_vertices),
         .paddle_surface_center
     );
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin

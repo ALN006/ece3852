@@ -1,6 +1,6 @@
 /* verilator lint_off UNUSEDPARAM */   
 // TODO: There is a lot of documentation/diagrams that can and perhaps should accompany this code, figure out how to go about that 
-// TODO: need to handle ball wall collisions, probably with clamping which we need to do for paddles as well
+// TODO: need to handle ball wall collisions, probably with clamping which we need to do for paddle_top_right as well
 
 module physics_engine 
     import geometry_pkg::*; // abandon the * import as soon as more than 1 package is ever used because it is a slipery slop
@@ -16,19 +16,19 @@ module physics_engine
         input       logic                               frame_tick,
         input       logic [ KEYCODE_WIDTH   - 1 : 0 ]   keycodes                        [ 0 : PADDLE_COUNT*KEYCODES_PER_PADDLE  - 1 ],
         input       cart_coord_t                        paddle_inward_normal_vector     [ 0 : PADDLE_COUNT                      - 1 ],
-        input       cart_coord_t                        paddle_top_right                [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t                        paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t                        paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t                        paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t                        paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],
         output      sphere_t                            ball,
-        output      polar_coord_t                       paddles                         [ 0 : PADDLE_COUNT                      - 1 ]
+        output      polar_coord_t                       paddle_top_right                [ 0 : PADDLE_COUNT                      - 1 ]
     );
     cart_coord_t ball_velocity;
     always @( posedge clk ) begin 
         if (reset == 1'b1) begin 
             ball            <= BALL_AT_RESTART;
             ball_velocity   <= BALL_RESTART_VELOCITY;
-            for (int i = 0; i < PADDLE_COUNT; i++) paddles[i] <= PADDLE_AT_RESTART;
+            for (int i = 0; i < PADDLE_COUNT; i++) paddle_top_right[i] <= PADDLE_AT_RESTART;
         end else begin
             if (frame_tick == 1'b1) begin 
                 ball.center <= trunc_add(ball.center, next_ball_velocity); // using next ball velocity should prevent the inifinate speed up glitch
@@ -37,21 +37,21 @@ module physics_engine
                 // I'm afraid I don't understand the intended behavior of the keycode passing...may re-write this, clarify tomorrow
                 for (int i = 0; i < PADDLE_COUNT; i++) begin 
                     if (keycodes[KEYCODES_PER_PADDLE*i] == INPUT_KEYS[KEYCODES_PER_PADDLE*i ]) begin
-                        paddles[i].radius <= paddles[i].radius + DIST_WIDTH'(1);
+                        paddle_top_right[i].radius <= paddle_top_right[i].radius + DIST_WIDTH'(1);
                     end else begin 
-                        paddles[i].radius <= paddles[i].radius + DIST_WIDTH'(-1);
+                        paddle_top_right[i].radius <= paddle_top_right[i].radius + DIST_WIDTH'(-1);
                     end
 
                     if (keycodes[KEYCODES_PER_PADDLE*i + 1 ] == INPUT_KEYS[KEYCODES_PER_PADDLE*i + 1 ]) begin 
-                        paddles[i].theta <= paddles[i].theta + ANGLE_WIDTH'(1);
+                        paddle_top_right[i].theta <= paddle_top_right[i].theta + ANGLE_WIDTH'(1);
                     end else begin 
-                        paddles[i].theta <= paddles[i].theta + ANGLE_WIDTH'(-1);
+                        paddle_top_right[i].theta <= paddle_top_right[i].theta + ANGLE_WIDTH'(-1);
                     end
 
                     if (keycodes[KEYCODES_PER_PADDLE*i + 2 ] == INPUT_KEYS[KEYCODES_PER_PADDLE*i + 2 ]) begin 
-                        paddles[i].phi <= paddles[i].phi + ANGLE_WIDTH'(1);
+                        paddle_top_right[i].phi <= paddle_top_right[i].phi + ANGLE_WIDTH'(1);
                     end else begin
-                        paddles[i].phi <= paddles[i].phi + ANGLE_WIDTH'(-1);
+                        paddle_top_right[i].phi <= paddle_top_right[i].phi + ANGLE_WIDTH'(-1);
                     end
                 end
             end
@@ -64,7 +64,7 @@ module physics_engine
         .paddle_inward_normal_vector,
         .paddle_center,
         .paddle_span_in_phi_dir,
-        .paddle_top_right,
+        .paddle_top_right_in_cart,
         .paddle_span_in_theta_dir,
         .ball,
         .current_ball_velocity(ball_velocity),
