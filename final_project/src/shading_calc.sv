@@ -1,3 +1,5 @@
+// COMMON ASSUMPTION: light is primarily incident from a point source but when accounting for reflected light of off other surfaces, 
+// the brightness of any surface is aproximately proporional to the dot product of unit light vector from source and surface normal
 module shading_calc
     import geometry_pkg::*;
     #(  parameter   int                         COLOR_WIDTH         = 4,
