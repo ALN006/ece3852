@@ -36,3 +36,8 @@ Contributions, feedback... All Welcome!
 2. kinda useless tangent: https://www.youtube.com/watch?v=VzGw7CiEiJY
 3. common bg cc cs vid: https://www.youtube.com/watch?v=TEAtmCYYKZA
 4. how to draw a sphere: https://www.youtube.com/watch?v=zuOjwGa1Ozo
+
+## NOTE:
+1. differance between packed and unpacked (just for code organization, means nothing physical):
+1.1. packed   -> collection of bits                              -> no concatination, range access or bitwise ops
+1.2. unpacked -> collection of something more abstract than bits -> normal
