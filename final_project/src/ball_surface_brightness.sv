@@ -40,7 +40,6 @@ module ball_surface_brightness
         brightness <= -dot(light_vec, normal_vec);
     end
 
-    // TODO: make the bellow code its own module
     cart_coord_t    destination     [ 0 : SEARCH_LATENCY - 1 ];  
     logic           restart         [ 0 : SEARCH_LATENCY - 1 ];
     angle_t         light_theta     [ 0 : SEARCH_LATENCY - 1 ];
@@ -50,7 +49,7 @@ module ball_surface_brightness
     generate
         for (genvar i = 0;  i < SEARCH_LATENCY; i++) begin : vector_search_lane
             assign restart[i] = (lane == i);
-            always_ff @(posedge pix_clk) if (restart[i]) destination[i] <= future_surface;
+            always_ff @(posedge pix_clk) if (restart[i] == 1'b1) destination[i] <= future_surface;
             dir_search_3d #(
                 .THETA_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
                 .THETA_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND),

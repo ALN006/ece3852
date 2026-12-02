@@ -4,16 +4,24 @@ module sparse_object_color_mapper
         parameter   int                     LOG_EYE_DISTANCE                = 10,
         parameter   int                     LOG_MAX_BRIGHTNESS_SQRT         = UNIT_SHIFT, 
         parameter   cart_coord_t            LIGHT_ORIGIN                    = '{ default: '1 },
-        parameter   cart_coord_2d_t         MAX_DRAW                        = '{ x: dist_t'(1024), y: dist_t'(1024) }          )(
+        parameter   cart_coord_2d_t         MAX_DRAW                        = '{ x: dist_t'(1024), y: dist_t'(1024) },
+        parameter   logic [COLOR_WIDTH-1:0] ball_red                        = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] ball_green                      = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] ball_blue                       = '1,
+        parameter   logic [COLOR_WIDTH-1:0] paddle_red                      = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] paddle_green                    = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] paddle_blue                     = '1,
+        parameter   int                     PADDLE_COUNT                    = 2          )(
         input       logic                   pix_clk,
+        input       logic                   reset,
+        input       cart_coord_2d_t         draw,
         input       logic                   frame_tick,
         input       sphere_t                ball,
-        input       cart_coord_2d_t         draw,
-        input       logic                   reset,
+        input       cart_coord_t            paddle_center       [ 0 : PADDLE_COUNT - 1 ],
         output      logic                   is_object,
         output      logic [COLOR_WIDTH-1:0] red, green, blue
     );
-    logic drawing_ball_surface;
+    logic ball_surface_hit;
     dot_t ball_brightness;
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -24,10 +32,10 @@ module sparse_object_color_mapper
         .draw,
         .ball,
 
-        .valid(drawing_ball_surface),
+        .valid(ball_surface_hit),
         .brightness(ball_brightness)
     );
-    logic drawing_paddle_surface;
+    logic paddle_surface_hit;
     dot_t paddle_brightness;
     paddle_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -38,10 +46,42 @@ module sparse_object_color_mapper
         .draw,
         .paddle_top_right,
 
-        .valid(drawing_paddle_surface),
-        .brightness(paddle_brightness)
+        .valid(paddle_surface_hit),
+        .brightness(paddle_brightness),
+        .paddle
     );
-    assign is_object = drawing_ball_surface | drawing_paddle_surface;
+    assign is_object = ball_surface_hit | paddle_surface_hit;
 
-    // TODO: put in some occlusion resolution and (brightness, object) -> color here
+    dot_t brightness;
+    logic drawing_ball;
+    logic [COLOR_WIDTH-1:0] saturated_red, saturated_green, saturated_blue;
+    always_comb begin 
+        if ((ball_surface_hit & paddle_surface_hit) == 1'b1) begin 
+            if ((paddle_center[paddle].z > ball.center.z) == 1'b1) begin 
+                brightness = ball_brightness;
+                drawing_ball = 1'b1;
+            end else begin 
+                brightness = paddle_brightness;
+                drawing_ball = 1'b0;
+            end
+        end else begin 
+            if (ball_surface_hit == 1'b1) begin
+                brightness = ball_brightness; 
+                drawing_ball = 1'b1;
+            end else begin 
+                brightness = paddle_brightness;
+                drawing_ball = 1'b0;
+            end
+        end
+        {saturated_red, saturated_green, saturated_blue} = (drawing_ball == 1'b1) ? {ball_red, ball_green, ball_blue} : {paddle_red, paddle_green, paddle_blue};
+    end
+
+    shading_calc #(
+        .COLOR_WIDTH(COLOR_WIDTH),
+        .LOG_MAX_BRIGHTNESS(2*LOG_MAX_BRIGHTNESS_SQRT)
+    ) color_gen (
+        .brightness,
+        .red(saturated_red), .green(saturated_green), .blue(saturated_blue),
+        .shaded_red(red), .shaded_green(green), .shaded_blue(blue)
+    );
 endmodule
