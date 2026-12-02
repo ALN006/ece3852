@@ -4,11 +4,9 @@ module sparse_object_color_mapper
         parameter   int                     LOG_EYE_DISTANCE                = 10,
         parameter   int                     LOG_MAX_BRIGHTNESS_SQRT         = UNIT_SHIFT, 
         parameter   cart_coord_t            LIGHT_ORIGIN                    = '{ default: '1 },
-        parameter   dist_t                  MAX_DRAWX                       = dist_t'(1024),
-        parameter   dist_t                  MAX_DRAWY                       = dist_t'(1024)           )( // this is meant to be DRAWY, right?
+        parameter   cart_coord_2d_t         MAX_DRAW                        = '{ x: dist_t'(1024), y: dist_t'(1024) }          )(
         input       logic                   pix_clk,
         input       logic                   frame_tick,
-        input       polar_coord_t           paddles [0:PADDLE_COUNT-1],
         input       sphere_t                ball,
         input       cart_coord_2d_t         draw,
         input       logic                   reset,
@@ -20,7 +18,7 @@ module sparse_object_color_mapper
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
-        .MAX_DRAWX(MAX_DRAWX), .MAX_DRAWY(MAX_DRAWY),
+        .MAX_DRAW(MAX_DRAW),
         .LIGHT_ORIGIN(LIGHT_ORIGIN),                            ) occlusion_agnostic_ball_brightness (
         .pix_clk,
         .draw,

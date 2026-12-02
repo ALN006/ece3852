@@ -3,8 +3,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
     import geometry_pkg::*;
     #(  parameter   int             LOG_EYE_DISTANCE    = 10,    
         parameter   int             LOOKAHEAD           = 9,
-        parameter   dist_t          MAX_DRAWX           = dist_t'(1024),
-        parameter   dist_t          MAX_DRAWY           = dist_t'(1024)     )(   
+        parameter   cart_coord_2d_t MAX_DRAW            = '{ x: dist_t'(1024), y: dist_t'(1024) }     )(   
         input       sphere_t        ball,
         input       cart_coord_2d_t draw,
         output      logic           valid,
@@ -14,7 +13,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
     forward_index_2d #(
         .INDEX_1D(dist_t),
         .LOOKAHEAD(LOOKAHEAD),
-        .BOUND1(MAX_DRAWX), .BOUND2(MAX_DRAWY)              ) future_draw_coords (
+        .BOUND1(MAX_DRAW.x), .BOUND2(MAX_DRAW.y)              ) future_draw_coords (
         .x(draw.x), .y(draw.y),
         .fwd_x(future_draw.x), .fwd_y(future_draw.y)
     );

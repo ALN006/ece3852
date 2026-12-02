@@ -1,26 +1,29 @@
 module our_logic 
     import geometry_pkg::*;
-    #(  parameter   int                                 COLOR_WIDTH                                                             = 4,
-        parameter   int                                 PADDLE_COUNT                                                            = 2,
-        parameter   polar_coord_t                       PADDLE_AT_RESTART                                                       = '{ default: '1},
-        parameter   dist_t                              RADIUS_BUTTON_INCR                                                      = 2,
-        parameter   angle_t                             ANGLE_BUTTON_INCR                                                       = 2,
-        parameter   sphere_t                            BALL_AT_RESTART                                                         = '{ default: '1},     
-        parameter   cart_coord_t                        BALL_RESTART_VELOCITY                                                   = '{ default: '1},
-        parameter   cart_coord_t                        LIGHT_ORIGIN                                                            = '{ default: '1},
-        parameter   int                                 LOG_EYE_DISTANCE                                                        = 10  )( // distance in pixels from screen
-        input       logic                               clk,
-        input       logic                               pix_clk,
+    #(  parameter   int                                 COLOR_WIDTH                                             = 4,
+        parameter   cart_coord_2d_t                     MAX_DRAW                                                = '{ x: dist_t'(1024), y: dist_t'(1024) },
+        parameter   int                                 PADDLE_COUNT                                            = 2,
+        parameter   polar_coord_t                       PADDLE_AT_RESTART                                       = '{ default: '1},
+        parameter   dist_t                              RADIUS_BUTTON_INCR                                      = 2,
+        parameter   angle_t                             ANGLE_BUTTON_INCR                                       = 2,
+        parameter   sphere_t                            BALL_AT_RESTART                                         = '{ default: '1},     
+        parameter   cart_coord_t                        BALL_RESTART_VELOCITY                                   = '{ default: '1},
+        parameter   cart_coord_t                        LIGHT_ORIGIN                                            = '{ default: '1},
+        parameter   int                                 LOG_EYE_DISTANCE                                        = 10  )( // distance in pixels from screen
+        input       logic                               pix_clk,    // TODO: confirm that using just one clock is ok, perhaps its even better for things to meet timing
         input       logic                               reset,
         input       cart_coord_2d_t                     draw,
         input       logic [ 6  - 1 : 0 ]                buttons                     [ 0 : PADDLE_COUNT  - 1 ],
         output      logic [ COLOR_WIDTH     - 1 : 0 ]   red, green, blue
     );
+    logic frame_tick;
+    assign frame_tick = (draw.x == MAX_DRAW.x) && (draw.y == MAX_DRAW.y);
     occlusion_handling_color_mapper #(
         .LIGHT_ORIGIN(LIGHT_ORIGIN),
+        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .COLOR_WIDTH(COLOR_WIDTH),
+        .MAX_DRAW(MAX_DRAW),
         .PADDLE_COUNT(PADDLE_COUNT)                                                                         ) draw_logic (   // TODO: implement this to handle occlusion
-        .clk,           // TODO: consider passing in faster clock
         .pix_clk,
         .ball,
         .paddles_surface_normals,
@@ -57,8 +60,8 @@ module our_logic
     ball_motion #(
         .PADDLE_COUNT(PADDLE_COUNT),
         .BALL_AT_RESTART(BALL_AT_RESTART),
-        .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY),                                                      ) ball_position_setter (
-        .clk, .reset,
+        .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)                                                       ) ball_position_setter (
+        .pix_clk, .reset,
         .frame_tick,
         .paddle_top_right_in_cart,
         .paddle_inward_normal_vector,
@@ -74,7 +77,7 @@ module our_logic
         .PADDLE_AT_RESTART(PADDLE_AT_RESTART),
         .RADIUS_BUTTON_INCR(RADIUS_BUTTON_INCR),
         .ANGLE_BUTTON_INCR(ANGLE_BUTTON_INCR)                                                               ) paddle_position_setter (
-        .clk, .reset,
+        .pix_clk, .reset,
         .frame_tick,
         .buttons,
 

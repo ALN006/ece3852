@@ -2,9 +2,8 @@
 module ball_surface_brightness
     import geometry_pkg::*;
     #(  parameter   int                     LOG_EYE_DISTANCE                        = 10,
-        parameter   int                     LOG_MAX_BRIGHTNESS_SQRT                 = UNIT_SHIFT, // sqrt of max brightness
-        parameter   dist_t                  MAX_DRAWX                               = dist_t'(1024),
-        parameter   dist_t                  MAX_DRAWY                               = dist_t'(1024),
+        parameter   int                     LOG_MAX_BRIGHTNESS_SQRT                 = UNIT_SHIFT, 
+        parameter   cart_coord_2d_t         MAX_DRAW                                = '{ x: dist_t'(1024), y: dist_t'(1024) },
         parameter   cart_coord_t            LIGHT_ORIGIN                            = '{ default: '1 },
         localparam  angle_t                 UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = '0,
         localparam  angle_t                 UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI,
@@ -20,7 +19,7 @@ module ball_surface_brightness
     ball_surface_future #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOOKAHEAD(LATENCY),
-        .MAX_DRAWX(MAX_DRAWX), .MAX_DRAWY(MAX_DRAWY)                    ) surface_corresponding_to_pixel_latency_clock_cycles_ahead (
+        .MAX_DRAWX(MAX_DRAW)                    ) surface_corresponding_to_pixel_latency_clock_cycles_ahead (
         .ball,
         .draw,
 
