@@ -1,6 +1,7 @@
 // TODO: get to work nick, you got this
 import geometry_pkg::*;
 
+// Assumption: eye is RIGHT in front of the ball - keep your eye on the ball
 module paddle_surface_brightness #(
         parameter int LOG_EYE_DISTANCE = 10,
         parameter int LOG_MAX_BRIGHTNESS_SQRT = UNIT_SHIFT,
@@ -11,6 +12,12 @@ module paddle_surface_brightness #(
     )(
         input logic clk,
         input cart_coord_2d_t draw,
+        input cart_coord_t vertices[0:PADDLE_COUNT-1][0:8-1],
+        input angle_t light_theta [0:(PADDLE_COUNT*6)-1],
+        input angle_t light_phi [0:(PADDLE_COUNT*6)-1],
+        input cart_coord_2d_t eye_xy, // assume eye is at (eye_x, eye_y, 2**LOG_EYE_DISTANCE)
+        input cart_coord_t paddle_surface_center [0:PADDLE_COUNT-1][0:6-1], // front, left, up, right, down, back
+
         // input paddle information
 
         output logic valid,
@@ -21,34 +28,76 @@ module paddle_surface_brightness #(
     cart_coord_t cart_light_unit_vector [0:(PADDLE_COUNT*6)-1];    
     polar_coord_t polar_light_unit_vector [0:(PADDLE_COUNT*6)-1];
 
+
+    cart_coord_t eye_to_vertices[0:PADDLE_COUNT-1][0:8-1];
     always_comb begin
-        // comment names for each surface point derived from the vertices which enclose it
-        for (int i = 0; i < PADDLE_COUNT * 6; i++) begin
-            polar_light_unit_vector[i] = '{
-                radius:     1'b1 << UNIT_SHIFT;
-                theta:      light_theta[i]; // TODO: make sure this order matches the order of the paddle normals
-                phi:        light_phi[i];
-            };
-            cart_light_unit_vector[i] = polar_to_cart(polar_light_unit_vector[i]);
-            if (i < 4) begin
-                cart_normal_unit_vector[i] = side_normals[i];
-            end else if (i < 6) begin
-                cart_normal_unit_vector[i] = inward_normals[i-4];
-            end else if () begin
-                cart_normal_unit_vector = ;
-            end
+        for (int i = 0; i < PADDLE_COUNT; i++) begin
+            for (int j = 0; j < 8; j++) begin
+                eye_to_vertices[i][j] = '{
+                    x: vertices[i][j].x - eye_xy.x,
+                    y: vertices[i][j].y - eye_xy.y,
+                    z: vertices[i][j].z - 2**LOG_EYE_DISTANCE
+                }; // when solving, multiply first, THEN divide
+
             end
         end
     end
 
+    logic req [0:PADDLE_COUNT-1][0:8-1];
+    cart_coord_t last_eye_to_vertices[0:PADDLE_COUNT-1][0:8-1];
+
+    always_ff @(posedge clk) begin // drive the request to our dividers
+        for (int i = 0; i < PADDLE_COUNT; i++) begin
+            for (int j = 0; j < 8; j++) begin
+                if (last_eye_to_vertices[i][j] != eye_to_vertices[i][j]) begin
+                    req[i][j] <= 1'b1;
+                end else begin
+                    req[i][j] <= 1'b0;
+                end
+            end
+        end
+        last_eye_to_vertices[i][j] <= eye_to_vertices[i][j];
+    end
+
+    cart_coord_2d_t screen_vertices[0:PADDLE_COUNT-1][0:8-1];
+    logic done [0:PADDLE_COUNT-1][0:(8*2)-1];
+    generate
+        for (genvar i = 0; i < PADDLE_COUNT; i++) begin: similar_triangle_calcs
+            for (genvar j = 0; j < 8; j++) begin: calc_cols
+                divider #(
+                    .INPUT_WIDTH(DIST_WIDTH)
+                ) paddle_division_x (
+                    .dividend(eye_to_vertices[i][j].x * 2**LOG_EYE_DISTANCE),
+                    .divisor(2**LOG_EYE_DISTANCE + eye_to_vertices[i][j].z),
+                    .clk,
+                    .req(req[i][j]),
+                    .reset(), //TODO: pull in an actual reset signal
+
+                    .quotient(screen_vertices[i][j].x),
+                    .done(done[i][j*2])
+                );
+
+                divider #(
+                    .INPUT_WIDTH(DIST_WIDTH)
+                ) paddle_division_y (
+                    .dividend(eye_to_vertices[i][j].y * 2**LOG_EYE_DISTANCE),
+                    .divisor(2**LOG_EYE_DISTANCE + eye_to_vertices[i][j].z),
+                    .clk,
+                    .req(req[i][j]),
+                    .reset(), //TODO: pull in an actual reset signal
+
+                    .quotient(screen_vertices[i][j].y),
+                    .done(done[i][j*2 + 1])
+                );
+            end
+        end
+    endgenerate
     logic [COLOR_BITS-1:0] shaded_red [0:(PADDLE_COUNT*6)-1];
     logic [COLOR_BITS-1:0] shaded_green [0:(PADDLE_COUNT*6)-1];
     logic [COLOR_BITS-1:0] shaded_blue [0:(PADDLE_COUNT*6)-1];
 
     cart_coord_t    inward_normals  [0:PADDLE_COUNT-1];
     cart_coord_t    side_normals    [0:PADDLE_COUNT-1][0:4-1]; // radially left, up, right, down
-    angle_t         light_theta     [0:(PADDLE_COUNT*6)-1];
-    angle_t         light_phi       [0:(PADDLE_COUNT*6)-1];;
 
     generate // generate for loop structure inspired by the following: https://stackoverflow.com/questions/33899691/instantiate-modules-in-generate-for-loop-in-verilog
         for (genvar i = 0; i < PADDLE_COUNT; i++) begin : normal_vector_calcs
@@ -62,19 +111,7 @@ module paddle_surface_brightness #(
             );
         end
         for (genvar i = 0; i < (6 * PADDLE_COUNT); i++) begin : face_vector_calcs
-            dir_search_3d #(
-                // The default parameters look fine for now, update if needed, but these aren't otherwise passed to this module
-            ) face_calcs (
-                .clk,
-                .LIGHT_SOURCE_ORIGIN,
-                .destination(surface_points[i]),
-                .reset,
-
-                .theta(light_theta[i]),
-                .phi(light_phi[i])
-            );
-
-            shading_calc #(
+            shading_calc #( // TODO: change these inputs to outputs so the module instantiation can be handled elsewhere
                 .COLOR_WIDTH(COLOR_WIDTH),
                 .LOG_MAX_BRIGHTNESS(LOG_MAX_BRIGHTNESS_SQRT*2)
             ) shading_calcs (
@@ -85,9 +122,21 @@ module paddle_surface_brightness #(
             );
         end 
     endgenerate
-    paddle_attributes #(
-
-    ) paddle_attribute_checks (
-
-    );
 endmodule
+
+
+        // for (int i = 0; i < PADDLE_COUNT * 6; i++) begin
+        //     polar_light_unit_vector[i] = '{
+        //         radius:     1'b1 << UNIT_SHIFT;
+        //         theta:      light_theta[i]; // TODO: make sure this order matches the order of the paddle normals
+        //         phi:        light_phi[i];
+        //     };
+        //     cart_light_unit_vector[i] = polar_to_cart(polar_light_unit_vector[i]);
+        //     if (i < 4) begin
+        //         cart_normal_unit_vector[i] = side_normals[i];
+        //     end else if (i < 6) begin
+        //         cart_normal_unit_vector[i] = inward_normals[i-4];
+        //     end else if () begin
+        //         cart_normal_unit_vector = ;
+        //     end
+        // end
