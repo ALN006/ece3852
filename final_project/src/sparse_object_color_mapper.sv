@@ -42,7 +42,7 @@ module sparse_object_color_mapper
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
         .MAX_DRAW(MAX_DRAW),
         .LIGHT_ORIGIN(LIGHT_ORIGIN)                            ) occlusion_agnostic_paddle_brightness (
-        .pix_clk,
+        .clk(pix_clk),
         .draw,
         .paddle_top_right,
 
