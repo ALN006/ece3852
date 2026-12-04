@@ -15,6 +15,7 @@ module sparse_object_color_mapper
         input       logic                   pix_clk,
         input       logic                   reset,
         input       cart_coord_2d_t         draw,
+        input       cart_coord_t            vertices,
         input       logic                   frame_tick,
         input       sphere_t                ball,
         input       cart_coord_t            paddle_center       [ 0 : PADDLE_COUNT - 1 ],
@@ -45,6 +46,8 @@ module sparse_object_color_mapper
         .LIGHT_ORIGIN(LIGHT_ORIGIN)                            ) occlusion_agnostic_paddle_brightness (
         .clk(pix_clk),
         .draw,
+        .vertices,
+        .eye_xy(),
         .paddle_top_right,
 
         .valid(paddle_surface_hit),

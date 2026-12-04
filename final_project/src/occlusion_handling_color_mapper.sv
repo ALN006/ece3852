@@ -7,6 +7,7 @@ module occlusion_handling_color_mapper
         parameter   int                             LOG_EYE_DISTANCE    = 10   )( // ASSUPTION: the xy possition is the same as that of the ball
         input       logic                           pix_clk,    // probably all logic here should run on pix_clk
         input       cart_coord_2d_t                 draw,
+        input       cart_coord_t                    vertices,
         input       sphere_t                        ball,
         input       logic                           frame_tick,
         input       logic                           reset,
@@ -23,6 +24,7 @@ module occlusion_handling_color_mapper
     ) draw_objects (  // TODO: nick please handle the paddle drawing and occlusion here, I can help with the sphere drawing
         .pix_clk, .reset,
         .draw,
+        .vertices,
         .ball,
         .frame_tick,
 

@@ -19,11 +19,6 @@ module paddle_surface_brightness
         output      dot_t           brightness,
         output      dist_t          paddle_center_z, // Z coord of center of paddle being drawn
     );
-    cart_coord_t    surface_points [(PADDLE_COUNT*6)-1:0];          // TODO: REPLACE, DEPRICATED
-    cart_coord_t    cart_normal_unit_vector [0:(PADDLE_COUNT*6)-1]; // TODO: REPLACE, DEPRICATED
-    cart_coord_t    cart_light_unit_vector [0:(PADDLE_COUNT*6)-1];  
-    polar_coord_t   polar_light_unit_vector [0:(PADDLE_COUNT*6)-1];
-
 
     cart_coord_t eye_to_vertices[0:PADDLE_COUNT-1][0:8-1];
     always_comb begin
@@ -38,9 +33,9 @@ module paddle_surface_brightness
         end
     end
 
+
     logic req [0:PADDLE_COUNT-1][0:8-1];
     cart_coord_t last_eye_to_vertices[0:PADDLE_COUNT-1][0:8-1];
-
     always_ff @(posedge clk) begin // drive the request to our dividers
         for (int i = 0; i < PADDLE_COUNT; i++) begin
             for (int j = 0; j < 8; j++) begin

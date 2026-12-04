@@ -26,7 +26,7 @@ module our_logic
         .PADDLE_COUNT(PADDLE_COUNT)                                                                         ) draw_logic (   // TODO: implement this to handle occlusion
         .pix_clk,
         .ball,
-        .paddles_surface_normals,
+        .vertices(paddle_vertices),
         .draw,
         .frame_tick,
         .reset,
