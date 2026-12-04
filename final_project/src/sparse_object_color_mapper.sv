@@ -5,13 +5,13 @@ module sparse_object_color_mapper
         parameter   int                     LOG_MAX_BRIGHTNESS_SQRT         = UNIT_SHIFT, 
         parameter   cart_coord_t            LIGHT_ORIGIN                    = '{ default: '1 },
         parameter   cart_coord_2d_t         MAX_DRAW                        = '{ x: dist_t'(1024), y: dist_t'(1024) },
-        parameter   logic [COLOR_WIDTH-1:0] ball_red                        = '1, 
-        parameter   logic [COLOR_WIDTH-1:0] ball_green                      = '1, 
-        parameter   logic [COLOR_WIDTH-1:0] ball_blue                       = '1,
-        parameter   logic [COLOR_WIDTH-1:0] paddle_red                      = '1, 
-        parameter   logic [COLOR_WIDTH-1:0] paddle_green                    = '1, 
-        parameter   logic [COLOR_WIDTH-1:0] paddle_blue                     = '1,
-        parameter   int                     PADDLE_COUNT                    = 2          )(
+        parameter   int                     PADDLE_COUNT                    = 2,
+        parameter   logic [COLOR_WIDTH-1:0] PADDLE_RED                      = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] PADDLE_GREEN                    = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] PADDLE_BLUE                     = '1,
+        parameter   logic [COLOR_WIDTH-1:0] BALL_RED                        = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] BALL_GREEN                      = '1, 
+        parameter   logic [COLOR_WIDTH-1:0] BALL_BLUE                       = '1                )(
         input       logic                   pix_clk,
         input       logic                   reset,
         input       cart_coord_2d_t         draw,
@@ -77,7 +77,7 @@ module sparse_object_color_mapper
                 drawing_ball = 1'b0;
             end
         end
-        {saturated_red, saturated_green, saturated_blue} = (drawing_ball == 1'b1) ? {ball_red, ball_green, ball_blue} : {paddle_red, paddle_green, paddle_blue};
+        {saturated_red, saturated_green, saturated_blue} = (drawing_ball == 1'b1) ? {BALL_RED, BALL_GREEN, BALL_BLUE} : {PADDLE_RED, PADDLE_GREEN, PADDLE_BLUE};
     end
 
     shading_calc #(

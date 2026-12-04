@@ -1,6 +1,5 @@
-/* verilator lint_off UNUSEDPARAM */   
-module ball_motion
-    import geometry_pkg::*; // abandon the * import as soon as more than 1 package is ever used because it is a slipery slop
+  module ball_motion
+    import geometry_pkg::*;
     #(  parameter   int                                 PADDLE_COUNT                                                                    = 2,
         parameter   sphere_t                            BALL_AT_RESTART                                                                 = '{ default: '1},
         parameter   cart_coord_t                        BALL_RESTART_VELOCITY                                                           = '{ default: '1}  )(
@@ -21,7 +20,7 @@ module ball_motion
             ball_velocity   <= BALL_RESTART_VELOCITY;
         end else begin
             if (frame_tick == 1'b1) begin 
-                ball.center <= trunc_add(ball.center, next_ball_velocity); // using next ball velocity should prevent the inifinate speed up glitch
+                ball.center <= trunc_add(ball.center, next_ball_velocity);
                 ball_velocity <= '{
                     x: ( ((ball.center.x + next_ball_velocity.x - ball.radius <= TOP_LEFT.x ) && (next_ball_velocity.x < dist_t'(0))) 
                         || (( ball.center.x + next_ball_velocity.x + ball.radius >= -TOP_LEFT.x ) && (next_ball_velocity.x > dist_t'(0))) ) 

@@ -1,27 +1,39 @@
 module occlusion_handling_color_mapper 
     import geometry_pkg::*;
-    #(  parameter   int                             COLOR_WIDTH         = 4,
-        parameter   cart_coord_2d_t                 MAX_DRAW            = '{ x: dist_t'(1024), y: dist_t'(1024) },
-        parameter   int                             PADDLE_COUNT        = 2,
-        parameter   cart_coord_t                    LIGHT_ORIGIN        = '{ default: '1},
-        parameter   int                             LOG_EYE_DISTANCE    = 10   )( // ASSUPTION: the xy possition is the same as that of the ball
+    #(  parameter   int                             COLOR_WIDTH             = 4,
+        parameter   int                             LOG_EYE_DISTANCE        = 10,
+        parameter   int                             LOG_MAX_BRIGHTNESS_SQRT = UNIT_SHIFT,
+        parameter   cart_coord_t                    LIGHT_ORIGIN            = '{ default: '1},
+        parameter   cart_coord_2d_t                 MAX_DRAW                = '{ x: dist_t'(1024), y: dist_t'(1024) },
+        parameter   int                             PADDLE_COUNT            = 2,
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_RED              = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_GREEN            = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_BLUE             = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_RED                = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_GREEN              = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_BLUE               = '1                                          )( 
         input       logic                           pix_clk,    // probably all logic here should run on pix_clk
         input       cart_coord_2d_t                 draw,
         input       cart_coord_t                    vertices,
         input       sphere_t                        ball,
         input       logic                           frame_tick,
         input       logic                           reset,
-        output      logic [ COLOR_WIDTH   - 1 : 0 ] red, green, blue
+        output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue
     );
     logic is_object;
     logic [ COLOR_WIDTH   - 1 : 0 ] object_red, object_green, object_blue;
     sparse_object_color_mapper #(
-        .LIGHT_ORIGIN(LIGHT_ORIGIN),
-        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .COLOR_WIDTH(COLOR_WIDTH),
+        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
+        .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
+        .LIGHT_ORIGIN(LIGHT_ORIGIN),
         .MAX_DRAW(MAX_DRAW),
-        .PADDLE_COUNT(PADDLE_COUNT) 
-    ) draw_objects (  // TODO: nick please handle the paddle drawing and occlusion here, I can help with the sphere drawing
+        .PADDLE_COUNT(PADDLE_COUNT),
+        .PADDLE_RED(PADDLE_RED), .PADDLE_GREEN(PADDLE_GREEN), .PADDLE_BLUE(PADDLE_BLUE),
+        .BALL_RED(BALL_RED), .BALL_GREEN(BALL_GREEN), .BALL_BLUE(BALL_BLUE)
+        .RADIUS_BUTTON_INCR(RADIUS_BUTTON_INCR), .ANGLE_BUTTON_INCR(ANGLE_BUTTON_INCR),
+          
+    ) draw_objects (
         .pix_clk, .reset,
         .draw,
         .vertices,
