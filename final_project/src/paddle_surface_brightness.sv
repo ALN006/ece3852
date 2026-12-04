@@ -89,20 +89,3 @@ module paddle_surface_brightness
         end
     endgenerate
 endmodule
-
-        // TODO: IMPROVE READABILITY: tf is the stuff bellow
-        // for (int i = 0; i < PADDLE_COUNT * 6; i++) begin
-        //     polar_light_unit_vector[i] = '{
-        //         radius:     1'b1 << UNIT_SHIFT;
-        //         theta:      light_theta[i]; // TODO: make sure this order matches the order of the paddle normals
-        //         phi:        light_phi[i];
-        //     };
-        //     cart_light_unit_vector[i] = polar_to_cart(polar_light_unit_vector[i]);
-        //     if (i < 4) begin
-        //         cart_normal_unit_vector[i] = side_normals[i];
-        //     end else if (i < 6) begin
-        //         cart_normal_unit_vector[i] = inward_normals[i-4];
-        //     end else if () begin
-        //         cart_normal_unit_vector = ;
-        //     end
-        // end
