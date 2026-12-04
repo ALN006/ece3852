@@ -1,29 +1,39 @@
 module our_logic 
     import geometry_pkg::*;
-    #(  parameter   int                                 COLOR_WIDTH                                             = 4,
-        parameter   cart_coord_2d_t                     MAX_DRAW                                                = '{ x: dist_t'(1024), y: dist_t'(1024) },
-        parameter   int                                 PADDLE_COUNT                                            = 2,
-        parameter   polar_coord_t                       PADDLE_AT_RESTART                                       = '{ default: '1},
-        parameter   dist_t                              RADIUS_BUTTON_INCR                                      = 2,
-        parameter   angle_t                             ANGLE_BUTTON_INCR                                       = 2,
-        parameter   sphere_t                            BALL_AT_RESTART                                         = '{ default: '1},     
-        parameter   cart_coord_t                        BALL_RESTART_VELOCITY                                   = '{ default: '1},
-        parameter   cart_coord_t                        LIGHT_ORIGIN                                            = '{ default: '1},
-        parameter   int                                 LOG_EYE_DISTANCE                                        = 10  )( // distance in pixels from screen
-        input       logic                               pix_clk,    // TODO: confirm that using just one clock is ok, perhaps its even better for things to meet timing
-        input       logic                               reset,
-        input       cart_coord_2d_t                     draw,
-        input       logic [ 6  - 1 : 0 ]                buttons                     [ 0 : PADDLE_COUNT  - 1 ],
-        output      logic [ COLOR_WIDTH     - 1 : 0 ]   red, green, blue
+    #(  parameter   int                             COLOR_WIDTH             = 4,
+        parameter   int                             LOG_EYE_DISTANCE        = 10,
+        parameter   int                             LOG_MAX_BRIGHTNESS_SQRT = UNIT_SHIFT,
+        parameter   cart_coord_t                    LIGHT_ORIGIN            = '{ default: '1},
+        parameter   cart_coord_2d_t                 MAX_DRAW                = '{ x: dist_t'(1024), y: dist_t'(1024) },
+        parameter   int                             PADDLE_COUNT            = 2,
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_RED              = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_GREEN            = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_BLUE             = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_RED                = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_GREEN              = '1, 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_BLUE               = '1 
+        parameter   dist_t                          RADIUS_BUTTON_INCR      = 2,
+        parameter   angle_t                         ANGLE_BUTTON_INCR       = 2,
+        parameter   sphere_t                        BALL_AT_RESTART         = '{ default: '1},    
+        parameter   polar_coord_t                   PADDLE_AT_RESTART       = '{ default: '1}, 
+        parameter   cart_coord_t                    BALL_RESTART_VELOCITY   = '{ default: '1}                               )( 
+        input       logic                           pix_clk,    // TODO: confirm that using just one clock is ok, perhaps its even better for things to meet timing
+        input       logic                           reset,
+        input       cart_coord_2d_t                 draw,
+        input       logic [ 6           - 1 : 0 ]   buttons [ 0 : PADDLE_COUNT  - 1 ],
+        output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue
     );
     logic frame_tick;
     assign frame_tick = (draw.x == MAX_DRAW.x) && (draw.y == MAX_DRAW.y);
     occlusion_handling_color_mapper #(
-        .LIGHT_ORIGIN(LIGHT_ORIGIN),
-        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .COLOR_WIDTH(COLOR_WIDTH),
+        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
+        .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
+        .LIGHT_ORIGIN(LIGHT_ORIGIN),
         .MAX_DRAW(MAX_DRAW),
-        .PADDLE_COUNT(PADDLE_COUNT)                                                                         ) draw_logic (   // TODO: implement this to handle occlusion
+        .PADDLE_COUNT(PADDLE_COUNT),
+        .PADDLE_RED(PADDLE_RED), .PADDLE_GREEN(PADDLE_GREEN), .PADDLE_BLUE(PADDLE_BLUE),
+        .BALL_RED(BALL_RED), .BALL_GREEN(BALL_GREEN), .BALL_BLUE(BALL_BLUE)                                 ) draw_logic (
         .pix_clk,
         .ball,
         .paddles_surface_normals,
