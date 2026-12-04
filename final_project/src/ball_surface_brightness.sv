@@ -20,7 +20,7 @@ module ball_surface_brightness
     cart_coord_t    future_surface;
     ball_surface_future #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
-        .LOOKAHEAD(LATENCY),
+        .LOOKAHEAD(LOOKAHEAD),
         .MAX_DRAW(MAX_DRAW)                    ) surface_corresponding_to_pixel_latency_clock_cycles_ahead (
         .ball,
         .draw,
@@ -33,7 +33,7 @@ module ball_surface_brightness
     always_ff @( posedge pix_clk ) lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0;
 
     cart_coord_t light_vec, normal_vec;
-    always_ff @( posedge pix_clk ) begin : EXTRA_PIPELINE_STAGES
+    always_ff @( posedge pix_clk ) begin : second_smaller_pipeline
         light_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: light_theta[lane], phi: light_phi[lane]});
         normal_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: normal_theta[lane], phi: normal_phi[lane]});
 

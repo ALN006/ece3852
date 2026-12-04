@@ -1,4 +1,3 @@
-/* verilator lint_off ALWCOMBORDER */
 module ball_surface_future // NOTE: surface is being approximaed as a plane intersecting ball at half radius from center
     import geometry_pkg::*;
     #(  parameter   int             LOG_EYE_DISTANCE    = 10,    
@@ -18,27 +17,25 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
         .fwd_x(future_draw.x), .fwd_y(future_draw.y)
     );
     cart_coord_2d_t draw_wrt_eye, future_draw_wrt_eye;
-    cart_coord_t    surface_wrt_eye, future_surface_wrt_eye;
+    cart_coord_2d_t surface_wrt_eye_xy, future_surface_wrt_eye_xy;
     dist_t          intersecting_plane_dist_wrt_eye;
     always_comb begin 
         draw_wrt_eye        = trunc_sub_2d(draw, '{ x: ball.center.x, y: ball.center.y });
         future_draw_wrt_eye = trunc_sub_2d(future_draw, '{ x: ball.center.x, y: ball.center.y });
         intersecting_plane_dist_wrt_eye = dist_t'((ball.center.z - TOP_LEFT.z + dist_t'(1 << LOG_EYE_DISTANCE) - dist_t'(ball.radius >> 1)));
-        surface_wrt_eye = '{
-            x: dist_t'((intersecting_plane_dist_wrt_eye * draw_wrt_eye.x) >> LOG_EYE_DISTANCE),
-            y: dist_t'((intersecting_plane_dist_wrt_eye * draw_wrt_eye.y) >> LOG_EYE_DISTANCE),
-            z: intersecting_plane_dist_wrt_eye
+        surface_wrt_eye_xy = '{
+            x: dist_t'((2*DIST_WIDTH)'(intersecting_plane_dist_wrt_eye * draw_wrt_eye.x) >> LOG_EYE_DISTANCE),
+            y: dist_t'((2*DIST_WIDTH)'(intersecting_plane_dist_wrt_eye * draw_wrt_eye.y) >> LOG_EYE_DISTANCE)
         };
-        future_surface_wrt_eye = '{
-            x: dist_t'((intersecting_plane_dist_wrt_eye * future_draw_wrt_eye.x) >>> LOG_EYE_DISTANCE),
-            y: dist_t'((intersecting_plane_dist_wrt_eye * future_draw_wrt_eye.y) >>> LOG_EYE_DISTANCE),
-            z: intersecting_plane_dist_wrt_eye
+        future_surface_wrt_eye_xy = '{
+            x: dist_t'((2*DIST_WIDTH)'(intersecting_plane_dist_wrt_eye * future_draw_wrt_eye.x) >>> LOG_EYE_DISTANCE),
+            y: dist_t'((2*DIST_WIDTH)'(intersecting_plane_dist_wrt_eye * future_draw_wrt_eye.y) >>> LOG_EYE_DISTANCE)
         };
         future_surface = '{
-            x: future_surface_wrt_eye.x + ball.center.x,
-            y: future_surface_wrt_eye.y + ball.center.y,
+            x: future_surface_wrt_eye_xy.x + ball.center.x,
+            y: future_surface_wrt_eye_xy.y + ball.center.y,
             z: dist_t'(ball.center.z - dist_t'(ball.radius >> 1))
         };
-        valid = (surface_wrt_eye.x <= ball.radius) && (surface_wrt_eye.y <= ball.radius);
+        valid = (surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius);
     end
 endmodule

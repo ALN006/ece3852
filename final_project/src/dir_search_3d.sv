@@ -28,17 +28,19 @@ module dir_search_3d
         } : point_offset_origin_xy;
         point_offset_origin_zx <= (restart_shift_reg[0] == 1'b1) ? '{
             x: point_offset_origin.z,
-            y: cosp(.distance(point_offset_origin.x), .angle(theta)) + sinp(.distance(point_offset_origin.y), .angle(theta))
+            y: cosp(.distance(point_offset_origin.x), .angle(theta_d)) + sinp(.distance(point_offset_origin.y), .angle(theta_d))
         } : point_offset_origin_zx;
+        theta <= theta_d;
     end
 
+    angle_t theta_d;
     dir_search_2d #(
         .LOWER_BOUND_ANGLE(THETA_LOWER_BOUND),
-        .UPPER_BOUND_ANGLE(THETA_UPPER_BOUND)       ) search_theta (
+        .UPPER_BOUND_ANGLE(THETA_UPPER_BOUND)       ) search_theta_d (
         .clk, .restart,
         .target(point_offset_origin_xy),
 
-        .direction(theta)
+        .direction(theta_d)
     );
     dir_search_2d #(
         .LOWER_BOUND_ANGLE(PHI_LOWER_BOUND),

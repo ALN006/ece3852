@@ -37,6 +37,7 @@ module sparse_object_color_mapper
     );
     logic paddle_surface_hit;
     dot_t paddle_brightness;
+    dist_t paddle_center_z;
     paddle_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
