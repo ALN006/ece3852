@@ -11,7 +11,7 @@ module sparse_object_color_mapper
         parameter   logic [COLOR_WIDTH-1:0] PADDLE_BLUE                     = '1,
         parameter   logic [COLOR_WIDTH-1:0] BALL_RED                        = '1, 
         parameter   logic [COLOR_WIDTH-1:0] BALL_GREEN                      = '1, 
-        parameter   logic [COLOR_WIDTH-1:0] BALL_BLUE                       = '1,          )(
+        parameter   logic [COLOR_WIDTH-1:0] BALL_BLUE                       = '1                )(
         input       logic                   pix_clk,
         input       logic                   reset,
         input       cart_coord_2d_t         draw,

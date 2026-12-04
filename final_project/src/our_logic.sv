@@ -11,7 +11,7 @@ module our_logic
         parameter   logic [ COLOR_WIDTH - 1 : 0 ]   PADDLE_BLUE             = '1, 
         parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_RED                = '1, 
         parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_GREEN              = '1, 
-        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_BLUE               = '1 
+        parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_BLUE               = '1, 
         parameter   dist_t                          RADIUS_BUTTON_INCR      = 2,
         parameter   angle_t                         ANGLE_BUTTON_INCR       = 2,
         parameter   sphere_t                        BALL_AT_RESTART         = '{ default: '1},    

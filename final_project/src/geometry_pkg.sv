@@ -2,7 +2,7 @@
 package geometry_pkg;
     `include "geometry_foundations.svh"
 
-    typedef struct packed { // TODO: go ask prof cheng what packed means anyway
+    typedef struct packed { 
         dist_t  x;
         dist_t  y;
     } cart_coord_2d_t;
@@ -39,9 +39,7 @@ package geometry_pkg;
         return a.x * b.x + a.y * b.y + a.z * b.z;
     endfunction
     function automatic dist_t udot(cart_coord_t a, cart_coord_t b);
-        dot_t dot_product;
-        dot_product = a.x * b.x + a.y * b.y + a.z * b.z;
-        return dist_t'(dot_product >>> UNIT_SHIFT);
+        return dist_t'(dot(a,b) >>> UNIT_SHIFT);
     endfunction
 
     function automatic det_t det_2d(cart_coord_2d_t a, cart_coord_2d_t b);
@@ -67,8 +65,8 @@ package geometry_pkg;
     localparam angle_t  PADDLE_HALF_THETA_OFFSET    = ANGLE_WIDTH'(PADDLE_THETA_OFFSET >> 1);
     localparam angle_t  PADDLE_PHI_OFFSET           = ANGLE_WIDTH'(10);
     localparam angle_t  PADDLE_HALF_PHI_OFFSET      = ANGLE_WIDTH'(PADDLE_PHI_OFFSET >> 1);
-    localparam dist_t   PADDLE_RADIUS_OFFSET        = DIST_WIDTH'(5);
-    localparam dist_t   PADDLE_HALF_RADIUS_OFFSET   = DIST_WIDTH'(PADDLE_RADIUS_OFFSET >>> 1);
+    localparam dist_t   PADDLE_RADIUS_OFFSET        = DIST_WIDTH'(6);
+    localparam dist_t   PADDLE_HALF_RADIUS_OFFSET   = DIST_WIDTH'(PADDLE_RADIUS_OFFSET >> 1);
 
     typedef struct packed {
         cart_coord_t    center; 

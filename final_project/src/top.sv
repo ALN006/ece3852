@@ -1,14 +1,17 @@
 module top
     import geometry_pkg::*;
-    (   input   logic                   clk,
-        input   logic                   reset,
-        input   logic [ 6   - 1 : 0 ]   buttons [ 0 : PADDLE_COUNT  - 1 ], 
-        output  logic                   hdmi_tmds_clk_n, hdmi_tmds_clk_p,
-        output  logic [ 2       : 0 ]   hdmi_tmds_tx_n, hdmi_tmds_tx_p
+    #(  localparam  int                     PADDLE_COUNT                        = 2 )(   
+        input       logic                   clk,
+        input       logic                   reset,
+        input       logic [ 6   - 1 : 0 ]   buttons [ 0 : PADDLE_COUNT  - 1 ], 
+        output      logic                   hdmi_tmds_clk_n, hdmi_tmds_clk_p,
+        output      logic [ 2       : 0 ]   hdmi_tmds_tx_n, hdmi_tmds_tx_p
         // TODO: add hex seg displays eventually 
         // TODO: check if HDMI outputs belong here
         // TODO: consider adding LEDs 
     ); 
+    logic locked;
+    logic clk_25MHz, clk_125MHz
     clk_wiz_0 clk_wiz (
         .reset,
         .clk_in1(clk),
@@ -61,14 +64,14 @@ module top
         .LOG_MAX_BRIGHTNESS_SQRT(UNIT_SHIFT),
         .LIGHT_ORIGIN('{ x: 0, y: 0, z: -400}),
         .MAX_DRAW('{ x: 799, y: 524}),
-        .PADDLE_COUNT(2),
+        .PADDLE_COUNT(PADDLE_COUNT),
         .PADDLE_RED('1), .PADDLE_GREEN('1), .PADDLE_BLUE('1),
         .BALL_RED('1), .BALL_GREEN('1), .BALL_BLUE('1),
         .BALL_AT_RESTART('{ center: '{ x: 0, y: 0, z: 0}, radius: 10}), .PADDLE_AT_RESTART('{ radius: 200, theta: 0, phi: 0}),
         .BALL_RESTART_VELOCITY('{ x: 0, y: 0, z: 0})
     ) game_logic (
-        .clk,
         .pix_clk(clk_25MHz),
+        .reset,
         .draw('{ x: drawX, y: drawY}),
         .buttons, // TODO: set up the structure to pull these from MicroBlaze GPIOs akin to Lab 6
 
