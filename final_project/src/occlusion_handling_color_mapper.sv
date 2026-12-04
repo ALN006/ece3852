@@ -15,6 +15,7 @@ module occlusion_handling_color_mapper
         input       logic                           pix_clk,    // probably all logic here should run on pix_clk
         input       cart_coord_2d_t                 draw,
         input       cart_coord_t                    vertices,
+        input       cart_coord_t                    paddle_surface_center,
         input       sphere_t                        ball,
         input       logic                           frame_tick,
         input       logic                           reset,
@@ -37,6 +38,7 @@ module occlusion_handling_color_mapper
         .pix_clk, .reset,
         .draw,
         .vertices,
+        .paddle_surface_center,
         .ball,
         .frame_tick,
 

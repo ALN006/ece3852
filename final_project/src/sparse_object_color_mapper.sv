@@ -16,6 +16,7 @@ module sparse_object_color_mapper
         input       logic                   reset,
         input       cart_coord_2d_t         draw,
         input       cart_coord_t            vertices,
+        input       cart_coord_t            paddle_surface_center,
         input       logic                   frame_tick,
         input       sphere_t                ball,
         input       cart_coord_t            paddle_center       [ 0 : PADDLE_COUNT - 1 ],
@@ -39,16 +40,22 @@ module sparse_object_color_mapper
     logic paddle_surface_hit;
     dot_t paddle_brightness;
     dist_t paddle_center_z;
+    cart_2d_coord_t eye_xy;
+    eye_xy = {
+        x: polar_to_cart(ball.center).x,
+        y: polar_to_cart(ball.center).y
+    }
     paddle_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
         .MAX_DRAW(MAX_DRAW),
         .LIGHT_ORIGIN(LIGHT_ORIGIN)                            ) occlusion_agnostic_paddle_brightness (
         .clk(pix_clk),
+        .frame_tick,
         .draw,
         .vertices,
-        .eye_xy(),
-        .paddle_top_right,
+        .eye_xy,
+        .paddle_surface_center,
 
         .valid(paddle_surface_hit),
         .brightness(paddle_brightness),

@@ -37,6 +37,7 @@ module our_logic
         .pix_clk,
         .ball,
         .vertices(paddle_vertices),
+        .paddle_surface_center,
         .draw,
         .frame_tick,
         .reset,

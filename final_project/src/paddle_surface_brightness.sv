@@ -10,6 +10,7 @@ module paddle_surface_brightness
         parameter   cart_coord_t    LIGHT_ORIGIN                                                    = '{ default: '1 },
         parameter   int             PADDLE_COUNT                                                    = 2                 )(
         input       logic           clk,
+        input       logic           frame_tick,
         input       cart_coord_2d_t draw,
         input       cart_coord_t    vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t eye_xy, // assume eye is at (eye_xy.x, eye_xy.y, -2**LOG_EYE_DISTANCE + TOP_LEFT.z)
@@ -20,67 +21,17 @@ module paddle_surface_brightness
         output      dist_t          paddle_center_z, // Z coord of center of paddle being drawn
     );
 
-    cart_coord_t eye_to_vertices[0:PADDLE_COUNT-1][0:8-1];
-    always_comb begin
-        for (int i = 0; i < PADDLE_COUNT; i++) begin
-            for (int j = 0; j < 8; j++) begin
-                eye_to_vertices[i][j] = '{
-                    x: vertices[i][j].x - eye_xy.x,
-                    y: vertices[i][j].y - eye_xy.y,
-                    z: vertices[i][j].z - 2**LOG_EYE_DISTANCE   // TODO: FIX LOGICAL ERROR
-                }; // when solving, multiply first, THEN divide
-            end
-        end
-    end
-
-
-    logic req [0:PADDLE_COUNT-1][0:8-1];
-    cart_coord_t last_eye_to_vertices[0:PADDLE_COUNT-1][0:8-1];
-    always_ff @(posedge clk) begin // drive the request to our dividers
-        for (int i = 0; i < PADDLE_COUNT; i++) begin
-            for (int j = 0; j < 8; j++) begin
-                if (last_eye_to_vertices[i][j] != eye_to_vertices[i][j]) begin // TODO: SIMPLIFY: this condition is pretty much always true and I dont see any savings by it, always req
-                    req[i][j] <= 1'b1;
-                end else begin
-                    req[i][j] <= 1'b0;
-                end
-            end
-        end
-        last_eye_to_vertices[i][j] <= eye_to_vertices[i][j];
-    end
-
-    // TODO: MAKE SUBMODULE: make the bellow code its own module
     cart_coord_2d_t screen_vertices[0:PADDLE_COUNT-1][0:8-1];
     logic done [0:PADDLE_COUNT-1][0:(8*2)-1];
-    generate
-        for (genvar i = 0; i < PADDLE_COUNT; i++) begin: similar_triangle_calcs
-            for (genvar j = 0; j < 8; j++) begin: calc_cols
-                divider #(
-                    .INPUT_WIDTH(DIST_WIDTH)
-                ) paddle_division_x (
-                    .dividend(eye_to_vertices[i][j].x * 2**LOG_EYE_DISTANCE),
-                    .divisor(2**LOG_EYE_DISTANCE + eye_to_vertices[i][j].z),
-                    .clk,
-                    .req(req[i][j]),
-                    .reset(), //TODO: pull in an actual reset signal
+    paddle_screen_vertices #(
+        .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
+        .PADDLE_COUNT(PADDLE_COUNT)
+    )(
+        .vertices,
+        .eye_xy,
+        .frame_tick,
 
-                    .quotient(screen_vertices[i][j].x),
-                    .done(done[i][j*2])
-                );
-
-                divider #(
-                    .INPUT_WIDTH(DIST_WIDTH)
-                ) paddle_division_y (
-                    .dividend(eye_to_vertices[i][j].y * 2**LOG_EYE_DISTANCE),
-                    .divisor(2**LOG_EYE_DISTANCE + eye_to_vertices[i][j].z),
-                    .clk,
-                    .req(req[i][j]),
-                    .reset(), //TODO: pull in an actual reset signal
-
-                    .quotient(screen_vertices[i][j].y),
-                    .done(done[i][j*2 + 1])
-                );
-            end
-        end
-    endgenerate
+        .screen_vertices,
+        .done
+    );
 endmodule
