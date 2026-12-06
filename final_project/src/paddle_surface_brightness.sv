@@ -8,7 +8,7 @@ module paddle_surface_brightness
         parameter   dist_t          MAX_DRAWX                                                       = dist_t'(1024),
         parameter   dist_t          MAX_DRAWY                                                       = dist_t'(1024),
         parameter   cart_coord_t    LIGHT_ORIGIN                                                    = '{ default: '1 },
-        parameter   int             PADDLE_COUNT                                                    = 2                 )(
+        parameter   int             PADDLE_COUNT                                                    = 2,                )(
         input       logic           clk,
         input       logic           frame_tick,
         input       cart_coord_2d_t draw,
@@ -22,9 +22,13 @@ module paddle_surface_brightness
         output      dot_t           brightness,
         output      dist_t          paddle_center_z, // Z coord of center of paddle being drawn
     );
-
+    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper
+    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
+    // looking from the center, the vertices are (index 0 to 7):
+    // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
     cart_coord_2d_t screen_vertices[0:PADDLE_COUNT-1][0:8-1];
     logic done [0:PADDLE_COUNT-1][0:(8*2)-1];
+
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .PADDLE_COUNT(PADDLE_COUNT)
@@ -35,5 +39,20 @@ module paddle_surface_brightness
 
         .screen_vertices,
         .done
+    );
+
+    dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];
+    paddle_face_brightness_calcs #(
+        .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
+        .LIGHT_ORIGIN(LIGHT_ORIGIN),
+        .PADDLE_COUNT(PADDLE_COUNT),
+        .UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
+        .UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)
+    )(
+        .clk,
+        .frame_tick, 
+        .paddle_surface_center,
+
+        .brightnesses
     );
 endmodule
