@@ -44,10 +44,12 @@ module test_trig
     logic [ 15 : 0 ] out;
     angle_t test_angles[2];
     dist_t  test_distance;
+    logic prev_run_s;
     always_ff @( posedge clk_25MHz ) begin
-        test_distance <= ((run_s == 1'b1) && (sw[12] == 1'b1)) ? sw[11:0] : test_distance;
-        test_angles[0] <= ((run_s == 1'b1) && (sw[12] == 1'b0)) ? sw[7:0] : test_angles[0];
-        test_angles[1] <= ((run_s == 1'b1) && (sw[12] == 1'b0)) ? test_angles[0] : test_angles[1];
+        prev_run_s <= run_s;
+        test_distance   <= ((run_s & ~prev_run_s) && (sw[12] == 1'b1)) ? sw[11:0] : test_distance;
+        test_angles[0]  <= ((run_s & ~prev_run_s) && (sw[12] == 1'b0)) ? sw[7:0] : test_angles[0];
+        test_angles[1]  <= ((run_s & ~prev_run_s) && (sw[12] == 1'b0)) ? test_angles[0] : test_angles[1];
         case(sw[15:13])
             3'b000: out <= { 4'hF, sin(sw[7:0]) };
             3'b001: out <= { 4'hF, cos(sw[7:0]) };
