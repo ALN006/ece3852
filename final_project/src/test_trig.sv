@@ -55,8 +55,10 @@ module test_trig
             3'b001: out <= { 4'hF, cos(sw[7:0]) };
             3'b010: out <= { 4'hF, sinp( .angle(sw[7:0]), .distance(test_distance))};
             3'b011: out <= { 4'hF, cosp( .angle(sw[7:0]), .distance(test_distance))};
-            3'b100: out <= { 4'hF, polar_to_cart('{ radius: test_distance, theta: , z: sw[11:0] })}
+            3'b100: out <= { 4'hF, polar_to_cart('{ radius: test_distance, theta: test_angles[1], phi: test_angles[0] })}
             default: out <= 16'hAAAA;
         endcase
     end
+
+    assign led = { test_angles[1], test_angles[0] };
 endmodule
