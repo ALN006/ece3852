@@ -14,14 +14,14 @@
         output      sphere_t                            ball
     );
     cart_coord_t ball_velocity;
-    always @( posedge pix_clk ) begin 
+    always_ff @( posedge pix_clk ) begin 
         if (reset == 1'b1) begin 
             ball            <= BALL_AT_RESTART;
             ball_velocity   <= BALL_RESTART_VELOCITY;
         end else begin
             if (frame_tick == 1'b1) begin 
                 ball.center <= trunc_add(ball.center, next_ball_velocity);
-                ball_velocity <= '{
+                ball_velocity <= '{ // TODO: ADDRESS: there is something sus abbout the mismatach between the line above and whats bellow
                     x: ( ((ball.center.x + next_ball_velocity.x - ball.radius <= TOP_LEFT.x ) && (next_ball_velocity.x < dist_t'(0))) 
                         || (( ball.center.x + next_ball_velocity.x + ball.radius >= -TOP_LEFT.x ) && (next_ball_velocity.x > dist_t'(0))) ) 
                         ? -next_ball_velocity.x : next_ball_velocity.x,
