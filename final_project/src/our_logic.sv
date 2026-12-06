@@ -38,6 +38,8 @@ module our_logic
         .ball,
         .vertices(paddle_vertices),
         .paddle_surface_center,
+        .paddle_inward_normal_vector,
+        .paddle_side_normal_vector,
         .draw,
         .frame_tick,
         .reset,
