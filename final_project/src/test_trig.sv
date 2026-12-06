@@ -4,14 +4,12 @@ module test_trig
         input   logic [ 15  : 0 ]   sw,
         input   logic		        reset, 
 	    input   logic 		        run,       // btn 0
-        output  logic 		        sign_led,
         output  logic [ 7   : 0 ]   hex_seg_a,
         output  logic [ 3   : 0 ]   hex_grid_a,
 	    output  logic [ 7   : 0 ]   hex_seg_b,
 	    output  logic [ 3   : 0 ]   hex_grid_b,
         output  logic [ 15  : 0 ]   led
     );
-    assign sign_led = run;
     logic locked;
     logic clk_25MHz, clk_125MHz;
     clk_wiz_0 clk_wiz (

@@ -51,8 +51,6 @@ set_property -dict {PACKAGE_PIN D18 IOSTANDARD LVCMOS33} [get_ports {led[13]}]
 set_property -dict {PACKAGE_PIN E18 IOSTANDARD LVCMOS33} [get_ports {led[14]}]
 set_property -dict {PACKAGE_PIN G17 IOSTANDARD LVCMOS33} [get_ports {led[15]}]
 
-set_property PACKAGE_PIN C13 [get_ports sign_led]
-set_property IOSTANDARD LVCMOS33 [get_ports sign_led]
 set_property IOSTANDARD LVCMOS25 [get_ports {hex_grid_a[3]}]
 set_property IOSTANDARD LVCMOS25 [get_ports {hex_grid_a[2]}]
 set_property IOSTANDARD LVCMOS25 [get_ports {hex_grid_a[1]}]
