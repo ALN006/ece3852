@@ -17,10 +17,10 @@ module divider #(
     logic running; // track whether the system is running to prevent false starts
     logic dividend_sign; 
     logic divisor_sign;
-
+    logic [3:0] count_cycles;
     always_ff @(posedge clk) begin
         if (reset) begin
-            {done, dividend_register, divisor_register, running, quotient, dividend_sign, divisor_sign, last_req} <= '0;
+            {done, dividend_register, divisor_register, running, quotient, dividend_sign, divisor_sign, last_req, count_cycles} <= '0;
         end else begin
             last_req <= req;
             if (req & ~last_req) begin
@@ -28,9 +28,10 @@ module divider #(
                 divisor_register <= divisor;
                 dividend_sign <= ~dividend[INPUT_WIDTH-1]; // 1 if positive
                 divisor_sign <= ~divisor[INPUT_WIDTH-1];
-                {done, quotient} <= '0;
+                {done, quotient, count_cycles} <= '0;
                 {running} <= '1;
             end else begin
+                count_cycles <= count_cycles + 1;
                 if (running) begin
                     if ((divisor_register == '0)) begin
                         {quotient, running} <= '0;
@@ -47,10 +48,10 @@ module divider #(
                     end else if (((dividend_register - divisor_register) <= 0) && (~dividend_sign) && (~divisor_sign)) begin
                         dividend_register <= dividend_register - divisor_register;
                         quotient <= quotient + 1;
-                    end else begin
+                    end else if (count_cycles >= INPUT_WIDTH) begin
                         done <= 1'b1;
                         running <= 1'b0;
-                    end
+                    end 
                 end
             end
         end

@@ -1,5 +1,3 @@
-// TODO: split into different modules, this is not fun to read
-
 // Assumption: eye is RIGHT in front of the ball - keep your eye on the ball
 module paddle_surface_brightness
     import geometry_pkg::*;
@@ -15,20 +13,36 @@ module paddle_surface_brightness
         input       cart_coord_t    vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t eye_xy, // assume eye is at (eye_xy.x, eye_xy.y, -2**LOG_EYE_DISTANCE + TOP_LEFT.z)
         input       cart_coord_t    paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
-        input       cart_coord_t    inward_normals, // TODO: actually get the whole input chain set up for tese
-        input       cart_coord_t    side_normals,
+        input       cart_coord_t    paddle_inward_normal_vector [0:PADDLE_COUNT-1],
+        input       cart_coord_t    paddle_side_normal_vector [0:PADDLE_COUNT-1][0:4-1] 
         // input paddle information
         output      logic           valid,
         output      dot_t           brightness,
         output      dist_t          paddle_center_z, // Z coord of center of paddle being drawn
     );
-    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper
+    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper?
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
-    // looking from the center, the vertices are (index 0 to 7):
+   
+    logic consider_face [0:PADDLE_COUNT][0:6-1];
+    always_comb begin
+        for (int i = 0; i < PADDLE_COUNT; i++) begin
+            for (int j = 0; j < 6 - 1; j++) begin
+                case (j)
+                    0: consider_face[i][j] = paddle_inward_normal_vector[i];
+                    1: consider_face[i][j] = ;
+                    2: consider_face[i][j] = ;
+                    3: consider_face[i][j] = ;
+                    4: consider_face[i][j] = ;
+                    5: consider_face[i][j] = ;
+                endcase
+            end
+        end
+    end
+    
+    // looking from the center, the vertices are (index 0 to 7): 
     // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
     cart_coord_2d_t screen_vertices[0:PADDLE_COUNT-1][0:8-1];
-    logic done [0:PADDLE_COUNT-1][0:(8*2)-1];
-
+    logic done [0:PADDLE_COUNT-1][0:(8*2)-1]; // TODO: consider whether we need this. A briefly unstable output is ok on a once-per-frame calculation
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .PADDLE_COUNT(PADDLE_COUNT)

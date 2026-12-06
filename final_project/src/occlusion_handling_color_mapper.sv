@@ -16,6 +16,8 @@ module occlusion_handling_color_mapper
         input       cart_coord_2d_t                 draw,
         input       cart_coord_t                    vertices,
         input       cart_coord_t                    paddle_surface_center,
+        input       cart_coord_t                    paddle_inward_normal_vector[0:PADDLE_COUNT-1],
+        input       cart_coord_t                    paddle_side_normal_vector[0:PADDLE_COUNT-1][0:4-1],
         input       sphere_t                        ball,
         input       logic                           frame_tick,
         input       logic                           reset,
@@ -39,6 +41,8 @@ module occlusion_handling_color_mapper
         .draw,
         .vertices,
         .paddle_surface_center,
+        .paddle_inward_normal_vector,
+        .paddle_side_normal_vector,
         .ball,
         .frame_tick,
 
