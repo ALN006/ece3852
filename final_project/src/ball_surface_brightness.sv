@@ -51,7 +51,7 @@ module ball_surface_brightness
     generate
         for (genvar i = 0;  i < SEARCH_LATENCY; i++) begin : vector_search_lane
             assign restart[i] = (lane == i);
-            always_ff @(posedge pix_clk) if () destination[i] <= future_surface;
+            always_ff @(posedge pix_clk) if (restart[i] == 1'b1) destination[i] <= future_surface;
             dir_search_3d #(
                 .THETA_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
                 .THETA_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND),

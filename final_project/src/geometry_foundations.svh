@@ -282,14 +282,14 @@ endfunction
 function automatic dist_t sinp(angle_t angle, dist_t distance);
   logic signed [2*DIST_WIDTH-1:0] prod;
   prod = distance * sin(angle);
-  return dist_t'(prod >>> UNIT_SHIFT);
+  return dist_t'((prod + (1 <<< (UNIT_SHIFT-1))) >>> UNIT_SHIFT);
 endfunction
 
 // distance * cos(angle), rounded to nearest
 function automatic dist_t cosp(angle_t angle, dist_t distance);
   logic signed [2*DIST_WIDTH-1:0] prod;
   prod = distance * cos(angle);
-  return dist_t'(prod >>> UNIT_SHIFT);
+  return dist_t'((prod + (1 <<< (UNIT_SHIFT-1))) >>> UNIT_SHIFT);
 endfunction
 /* verilator lint_on UNUSEDPARAM */
 `endif // GEOMETRY_FOUNDATIONS_SVH
