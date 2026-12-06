@@ -6,6 +6,7 @@ module ball_surface_brightness
         parameter   cart_coord_2d_t         MAX_DRAW                                = '{ x: dist_t'(1024), y: dist_t'(1024) },
         parameter   cart_coord_t            LIGHT_ORIGIN                            = '{ default: '1 }                          )( 
         input       logic                   pix_clk,                                // TODO: make sure this slow clock is ok    
+        input       logic                   reset,
         input       sphere_t                ball,  
         input       cart_coord_2d_t         draw, 
         output      logic                   valid,
@@ -13,7 +14,7 @@ module ball_surface_brightness
     );
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
-    localparam  int     SEARCH_LATENCY                          = $clog2(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND - UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND) + 1;
+    localparam  int     SEARCH_LATENCY                          = $clog2(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND - UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND) + 2;
     localparam  int     EXTRA_PIPELINE_STAGES                   = 2; // light/normal vec reg, brightness reg
     localparam  int     LANE_SEL_VAR_WIDTH                      = (SEARCH_LATENCY > 1) ? $clog2(SEARCH_LATENCY) : 1; 
     localparam  int     LOOKAHEAD                               = SEARCH_LATENCY + EXTRA_PIPELINE_STAGES;               
@@ -31,6 +32,7 @@ module ball_surface_brightness
 
     logic [ LANE_SEL_VAR_WIDTH - 1 : 0 ] lane;
     always_ff @( posedge pix_clk ) lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0;
+
 
     cart_coord_t light_vec, normal_vec;
     always_ff @( posedge pix_clk ) begin : second_smaller_pipeline
@@ -58,7 +60,7 @@ module ball_surface_brightness
                 .clk(pix_clk),
                 .origin(LIGHT_ORIGIN),
                 .destination(destination[i]),
-                .restart(restart[i]),
+                .search_tick(restart[i]),
 
                 .theta(light_theta[i]),
                 .phi(light_phi[i])
@@ -71,7 +73,7 @@ module ball_surface_brightness
                 .clk(pix_clk),
                 .origin(ball.center),
                 .destination(destination[i]),
-                .restart(restart[i]),
+                .search_tick(restart[i]),
 
                 .theta(normal_theta[i]),
                 .phi(normal_phi[i])
