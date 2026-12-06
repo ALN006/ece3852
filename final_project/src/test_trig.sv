@@ -9,7 +9,7 @@ module test_trig
         output  logic [ 3   : 0 ]   hex_grid_a,
 	    output  logic [ 7   : 0 ]   hex_seg_b,
 	    output  logic [ 3   : 0 ]   hex_grid_b,
-        output  logic [ 15  : 0 ]   led,
+        output  logic [ 15  : 0 ]   led
     );
     assign sign_led = run;
     logic locked;
