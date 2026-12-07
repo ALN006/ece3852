@@ -130,5 +130,4 @@ module divider #(
  
     assign quotient  = (neg_quot_q && !divz) ? (-quot_q) : quot_q;
     assign remainder = neg_rem_q ? (-rem_q) : rem_q;
- 
 endmodule
