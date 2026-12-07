@@ -1,6 +1,8 @@
+import geometry_pkg::*;
+
 module paddle_is_draw_on_surface #(
-    parameter int INPUT_WIDTH = 10,
-    parameter PADDLE_COUNT = 2
+    parameter int PADDLE_COUNT = 2,
+    parameter cart_coord_2d_t MAX_DRAW = '{x: dist_t'(1024), y: dist_t'(1024)}
 )(
     input logic clk,
     input logic frame_tick,
@@ -10,10 +12,27 @@ module paddle_is_draw_on_surface #(
     output logic [0:PADDLE_COUNT-1][0:6-1] plot_face,
     output logic done
 )
+    
+    localparam int DIVIDE_LATENCY = DIST_WIDTH * 2;
+    localparam int EXTRA_PIPELINE_STAGES = 0;
+    localparam int LANE_SEL_VAR_WIDTH = (SEARCH_LATENCY > 1) ? $clog2(SEARCH_LATENCY) : 1; 
+    localparam int LOOKAHEAD = DIVIDE_LATENCY + EXTRA_PIPELINE_STAGES;
 
-    logic signed [INPUT_WIDTH-1:0] dividends     [0:PADDLE_COUNT][0:12-1]; // TODO: determine how many bits these need and set width accordingly
-    logic signed [INPUT_WIDTH-1:0] divisors      [0:PADDLE_COUNT][0:12-1];
-    logic begin_division;
+    logic [ LANE_SEL_VAR_WIDTH - 1 : 0 ] lane;
+    always_ff @( posedge pix_clk ) lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0;
+
+    cart_coord_2d_t future_draw;
+    forward_index_2d #(
+        .INDEX_1D(dist_t),
+        .LOOKAHEAD(LOOKAHEAD),
+        .BOUND1(MAX_DRAW.x + dist_t'(1)), .BOUND2(MAX_DRAW.y + dist_t'(1))              ) future_draw_coords (
+        .x(draw.x), .y(draw.y),
+        .fwd_x(future_draw.x), .fwd_y(future_draw.y)
+    );
+
+    logic signed [DIST_WIDTH-1:0] dividends     [0:DIVIDE_LATENCY-1][0:PADDLE_COUNT-1][0:12-1];
+    logic signed [DIST_WIDTH-1:0] divisors      [0:DIVIDE_LATENCY-1][0:PADDLE_COUNT-1][0:12-1];
+
     dist_t x1 [0:PADDLE_COUNT-1][0:12-1];
     dist_t y1 [0:PADDLE_COUNT-1][0:12-1];
     dist_t y2 [0:PADDLE_COUNT-1][0:12-1];
@@ -61,16 +80,16 @@ module paddle_is_draw_on_surface #(
     logic [PADDLE_COUNT-1:0][12-1:0] individual_done;
     logic done;
     assign done = ((individual_done == '1) && (busy == '0)); // check if every division is done
-    logic [INPUT_WIDTH-1:0] quotients [0:PADDLE_COUNT-1][0:12-1];
+    logic [DIST_WIDTH-1:0] quotients [0:PADDLE_COUNT-1][0:12-1];
     generate
         for (genvar i = 0; i < PADDLE_COUNT; i++) begin
             for (genvar j = 0; j < 12; j++) begin
                 divider #(
-                    .INPUT_WIDTH(INPUT_WIDTH) // TODO: set the INPUT_WIDTH as needed
+                    .INPUT_WIDTH(DIST_WIDTH*2)
                 )(
                     .clk,
-                    .rst_n(reset), // TODO: pass an actual reset signal for this
-                    .req(frame_tick), // TODO: consider some delay on this to allow the combinational logic above to finish before values get latched
+                    .rst_n(1'b1), // TODO: consider passing a real signal
+                    .req(frame_tick), // TODO: pipeline this to run every pixel, NOT every frame
                     .is_signed(1'b1),
                     .dividend(dividends[i][j]),
                     .divisor(divisors[i][j]),

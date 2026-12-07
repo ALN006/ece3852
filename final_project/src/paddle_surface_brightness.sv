@@ -41,8 +41,8 @@ module paddle_surface_brightness
 
     logic [0:PADDLE_COUNT-1][0:6-1] plot_face;
     logic done;
+    // uses division to check whether the dot is inside the plane, needs pipelining
     paddle_is_draw_on_surface #(
-        .INPUT_WIDTH(INPUT_WIDTH),
         .PADDLE_COUNT(PADDLE_COUNT)
     )(
         .clk,
@@ -54,7 +54,7 @@ module paddle_surface_brightness
         .done
     );
 
-    // uses dir_search, figure out what Adi meant by "pipelining in a trenchcoat" to see what built-in latency this may need
+    // runs once per frame, but Adi said its internal dir_search uses "pipelining in a trenchcoat"
     dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];
     paddle_face_brightness_calcs #(
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
@@ -70,7 +70,7 @@ module paddle_surface_brightness
         .brightnesses
     );
 
-    // uses division to derive screen_vertices, needs pipelining
+    // runs once per frame, fine to not pipeline
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .PADDLE_COUNT(PADDLE_COUNT)
