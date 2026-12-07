@@ -7,7 +7,7 @@ module paddle_is_draw_on_surface #(
     input cart_coord_2d_t screen_vertices,
     input cart_coord_2d_t draw,
 
-    output logic plot_face [0:PADDLE_COUNT-1][0:6-1],
+    output logic [0:PADDLE_COUNT-1][0:6-1] plot_face,
     output logic done
 )
 

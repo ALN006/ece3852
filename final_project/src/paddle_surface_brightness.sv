@@ -32,12 +32,14 @@ module paddle_surface_brightness
             for (int j = 0; j < 6 - 1; j++) begin
                 if (plot_face[i][j]) begin // the definition of plot_face should restrict it to ONLY have 1 entry be true per paddle
                     brightness = brightnesses[i][j];
+                    paddle_center_z = paddle_surface_center[i][j];
                 end
             end
         end
+        valid = ~(plot_face == '0);
     end
 
-    logic plot_face [0:PADDLE_COUNT-1][0:6-1];
+    logic [0:PADDLE_COUNT-1][0:6-1] plot_face;
     logic done;
     paddle_is_draw_on_surface #(
         .INPUT_WIDTH(INPUT_WIDTH),
@@ -52,6 +54,7 @@ module paddle_surface_brightness
         .done
     );
 
+    // uses dir_search, figure out what Adi meant by "pipelining in a trenchcoat" to see what built-in latency this may need
     dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];
     paddle_face_brightness_calcs #(
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
@@ -67,6 +70,7 @@ module paddle_surface_brightness
         .brightnesses
     );
 
+    // uses division to derive screen_vertices, needs pipelining
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .PADDLE_COUNT(PADDLE_COUNT)
