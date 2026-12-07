@@ -26,7 +26,6 @@ module paddle_screen_vertices
         end
     end
 
-    // TODO: MAKE SUBMODULE: make the bellow code its own module
     generate
         for (genvar i = 0; i < PADDLE_COUNT; i++) begin: similar_triangle_calcs
             for (genvar j = 0; j < 8; j++) begin: calc_cols
