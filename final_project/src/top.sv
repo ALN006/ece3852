@@ -75,6 +75,7 @@ module top
         .draw('{ x: drawX, y: drawY}),
         .buttons, // TODO: set up the structure to pull these from MicroBlaze GPIOs akin to Lab 6
 
-        .red, .green, .blue
+        .red, .green, .blue,
+        .scores
     );
 endmodule

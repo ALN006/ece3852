@@ -20,8 +20,9 @@ module our_logic
         input       logic                           pix_clk,    // TODO: confirm that using just one clock is ok, perhaps its even better for things to meet timing
         input       logic                           reset,
         input       cart_coord_2d_t                 draw,
-        input       logic [ 6           - 1 : 0 ]   buttons [ 0 : PADDLE_COUNT  - 1 ],
-        output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue
+        input       logic [ 6           - 1 : 0 ]   buttons             [ 0 : PADDLE_COUNT  - 1 ],
+        output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue,
+        output      logic [ 15 : 0 ]                scores              [ 0 : 1 ]
     );
     logic frame_tick;
     assign frame_tick = (draw.x == MAX_DRAW.x) && (draw.y == MAX_DRAW.y);
@@ -82,7 +83,7 @@ module our_logic
         .paddle_span_in_theta_dir,
         .paddle_span_in_phi_dir,
 
-        .ball
+        .ball, .scores
     );
     polar_coord_t           paddle_top_right    [ 0 : PADDLE_COUNT  - 1 ];
     paddle_motion #(
