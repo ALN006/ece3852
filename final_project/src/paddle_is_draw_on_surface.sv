@@ -138,6 +138,7 @@ module paddle_is_draw_on_surface #(
         for (int k = 0; k < DIVIDE_LATENCY; k++) begin
             for (int i = 0; i < PADDLE_COUNT; i++) begin
                 // written to match the order of paddle_surface_center (front, left, up, right, down, back)
+                // TODO: fix this syntax to the new version of normal vectors
                 consider_face[i][0] = (paddle_inward_normal_vector[i].z < 0) ? 1'b1 : 1'b0;
                 consider_face[i][1] = (paddle_side_normal_vector[i][0].z < 0) ? 1'b1 : 1'b0;
                 consider_face[i][2] = (paddle_side_normal_vector[i][1].z < 0) ? 1'b1 : 1'b0;
