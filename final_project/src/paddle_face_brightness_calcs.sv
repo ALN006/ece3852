@@ -15,7 +15,7 @@ module paddle_face_brightness_calcs
     );
 
     polar_coord_t   polar_light_vectors [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
-    cart_coord_t    light_vectors       [ 0 : PADDLE_COUNT - 1 ][ 0: 6 - 1 ];
+    cart_coord_t    light_vectors       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
     always_comb for (int i = 0; i < PADDLE_COUNT - 1; i++) begin
             for (int j = 0; j < 6 - 1; j++) begin
                 polar_light_vectors[i][j] = '{
@@ -28,11 +28,11 @@ module paddle_face_brightness_calcs
             end
         end
 
-    logic [ SEARCH_LATENCY + 1 : 0 ] search_timing_reg; // TODO: check timing here
+    logic [ SEARCH_LATENCY : 0 ] search_timing_reg; // TODO: check timing here
     always_ff @(posedge clk) if ( req == 1'b1 ) begin 
             search_timing_reg <= { 1'b1, (SEARCH_LATENCY+ 1)'(0) };
         end else begin
-            search_timing_reg <= { 1'b0, search_timing_reg[ SEARCH_LATENCY + 1 : 1 ] };
+            search_timing_reg <= { 1'b0, search_timing_reg[ SEARCH_LATENCY : 1 ] };
         end
 
     angle_t light_theta[0:PADDLE_COUNT][0:6-1];
@@ -48,7 +48,7 @@ module paddle_face_brightness_calcs
                     .clk,
                     .origin(LIGHT_ORIGIN),
                     .destination(paddle_surface_center[i][j]), // front, left, up, right, down, back
-                    .search_tick(search_timing_reg[SEARCH_LATENCY + 1] | search_timing_reg[0]),
+                    .search_tick(search_timing_reg[SEARCH_LATENCY] | search_timing_reg[0]),
 
                     .theta(light_theta[i][j]),
                     .phi(light_phi[i][j])

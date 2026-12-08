@@ -15,13 +15,12 @@ module sparse_object_color_mapper
         input       logic                   pix_clk,
         input       logic                   reset,
         input       cart_coord_2d_t         draw,
-        input       cart_coord_t            vertices,
-        input       cart_coord_t            paddle_surface_center,
+        input       cart_coord_t            vertices                    [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       cart_coord_t            paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       logic                   frame_tick,
         input       sphere_t                ball,
         input       cart_coord_t            paddle_center               [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t            paddle_inward_normal_vector [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t            paddle_side_normal_vector   [ 0 : PADDLE_COUNT - 1 ][ 0 : 4 - 1 ],
+        input       cart_coord_t            paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         output      logic                   is_object,
         output      logic [COLOR_WIDTH-1:0] red, green, blue
     );
@@ -53,8 +52,7 @@ module sparse_object_color_mapper
         .vertices,
         .eye_xy('{ x: ball.center.x, y: ball.center.y}),
         .paddle_surface_center,
-        .paddle_inward_normal_vector,
-        .paddle_side_normal_vector,
+        .paddle_normals,
 
         .valid(paddle_surface_hit),
         .brightness(paddle_brightness),

@@ -3,22 +3,20 @@ module paddle_surface_brightness
     import geometry_pkg::*;
     #(  parameter   int             LOG_EYE_DISTANCE                                                = 10,
         parameter   int             LOG_MAX_BRIGHTNESS_SQRT                                         = UNIT_SHIFT,
-        parameter   dist_t          MAX_DRAWX                                                       = dist_t'(1024),
-        parameter   dist_t          MAX_DRAWY                                                       = dist_t'(1024),
+        parameter   cart_coord_2d_t         MAX_DRAW                        = '{ x: dist_t'(1024), y: dist_t'(1024) },
         parameter   cart_coord_t    LIGHT_ORIGIN                                                    = '{ default: '1 },
-        parameter   int             PADDLE_COUNT                                                    = 2,                )(
+        parameter   int             PADDLE_COUNT                                                    = 2                )(
         input       logic           clk,
         input       logic           frame_tick,
         input       cart_coord_2d_t draw,
         input       cart_coord_t    vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t eye_xy, // assume eye is at (eye_xy.x, eye_xy.y, -2**LOG_EYE_DISTANCE + TOP_LEFT.z)
         input       cart_coord_t    paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
-        input       cart_coord_t    paddle_inward_normal_vector [0:PADDLE_COUNT-1],
-        input       cart_coord_t    paddle_side_normal_vector [0:PADDLE_COUNT-1][0:4-1] 
+        input       cart_coord_t    paddle_normals [0:PADDLE_COUNT-1][0:6-1], 
         // input paddle information
         output      logic           valid,
         output      dot_t           brightness,
-        output      dist_t          paddle_center_z, // Z coord of center of paddle being drawn
+        output      dist_t          paddle_center_z // Z coord of center of paddle being drawn
     );
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper?
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
@@ -40,12 +38,14 @@ module paddle_surface_brightness
     logic done;
     // uses division to check whether the dot is inside the plane, needs pipelining
     paddle_is_draw_on_surface #(
-        .PADDLE_COUNT(PADDLE_COUNT)
+        .PADDLE_COUNT(PADDLE_COUNT),
+        .MAX_DRAW(MAX_DRAW)
     )(
         .clk,
         .frame_tick,
         .screen_vertices,
         .draw,
+        .paddle_normals,
 
         .plot_face,
         .done
@@ -60,8 +60,9 @@ module paddle_surface_brightness
         .UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)
     )(
         .clk,
-        .frame_tick, 
+        .req(frame_tick), 
         .paddle_surface_center,
+        .paddle_normals,
 
         .brightnesses
     );

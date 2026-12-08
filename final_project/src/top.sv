@@ -11,7 +11,7 @@ module top
         // TODO: consider adding LEDs 
     ); 
     logic locked;
-    logic clk_25MHz, clk_125MHz
+    logic clk_25MHz, clk_125MHz;
     clk_wiz_0 clk_wiz (
         .reset,
         .clk_in1(clk),
@@ -33,7 +33,7 @@ module top
     );  
     //Real Digital VGA to HDMI converter
     hdmi_tx_0 vga_to_hdmi (
-        //Clocking and Reset
+        //7locking and Reset
         .pix_clk(clk_25MHz),
         .pix_clkx5(clk_125MHz),
         .pix_clk_locked(locked),
@@ -58,6 +58,7 @@ module top
         .TMDS_DATA_N(hdmi_tmds_tx_n)          
     );
     logic [3:0] red, green, blue;
+    logic [15:0] scores [0:1];
     our_logic #(
         .COLOR_WIDTH(4),
         .LOG_EYE_DISTANCE(10),
