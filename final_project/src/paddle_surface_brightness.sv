@@ -35,7 +35,7 @@ module paddle_surface_brightness
     end
 
     logic [0:PADDLE_COUNT-1][0:6-1] plot_face;
-    logic done;
+    // logic done;
     // uses division to check whether the dot is inside the plane, needs pipelining
     paddle_is_draw_on_surface #(
         .PADDLE_COUNT(PADDLE_COUNT),
@@ -47,8 +47,8 @@ module paddle_surface_brightness
         .draw,
         .paddle_normals,
 
-        .plot_face,
-        .done
+        .plot_face//,
+        // .done()
     );
 
     dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];

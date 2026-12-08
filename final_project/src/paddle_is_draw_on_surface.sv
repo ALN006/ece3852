@@ -11,8 +11,8 @@ module paddle_is_draw_on_surface #(
     input cart_coord_t paddle_normals [0:PADDLE_COUNT-1][0:6-1], 
 
 
-    output logic [0:PADDLE_COUNT-1][0:6-1] plot_face,
-    output logic done
+    output logic [0:PADDLE_COUNT-1][0:6-1] plot_face//,
+    // output logic done
 );
     
     localparam int DIVIDE_LATENCY = DIST_WIDTH * 2;
@@ -84,30 +84,65 @@ module paddle_is_draw_on_surface #(
         end
     end
 
-    logic [PADDLE_COUNT-1:0][12-1:0] busy;
-    logic [PADDLE_COUNT-1:0][12-1:0] individual_done;
-    assign done = ((individual_done == '1) && (busy == '0)); // check if every division is done
+
+    // assign done = ((individual_done == '1) && (busy == '0)); // check if every division is done
     logic [DIST_WIDTH-1:0] quotients [0:PADDLE_COUNT-1][0:12-1];
     
+    dist_t count_cycles; // not really distances, just here to make logic sizes more symmetric
+    dist_t shift_division;
+    logic req_division;
+    logic signed [DIST_WIDTH-1:0] dividends_in [0:PADDLE_COUNT-1][0:2-1];
+    logic signed [DIST_WIDTH-1:0] divisors_in [0:PADDLE_COUNT-1][0:2-1];
+
+    always_ff @(posedge clk) begin
+        if (draw.x < 640) begin
+            {count_cycles, shift_division, req_division} <= '0;
+        end else begin
+            for (int i = 0; i < PADDLE_COUNT; i++) begin
+                for (int j = 0; j < PADDLE_COUNT; j++) begin
+                    if (individual_done[i][j] && ~busy[i][j]) begin // TODO: fix this logic w/ the updated
+                        // counter support
+                        shift_division <= shift_division + 1;
+                        count_cycles <= 1'b0;
+                        req_division <= 1'b1;
+
+                        // setting up inputs
+                        dividends_in[i][j] = dividends[i][j*6 + shift_division];
+                        divisors_in[i][j] = divisors[i][j*6 + shift_division];
+
+                        // setting up outputs
+                        quotients[i][j*6 + shift_division] = quotients_out[i][j];
+                    end else begin
+                        req_division <= 1'b0;
+                    end
+                end
+            end
+        end
+    end
+
+    logic [PADDLE_COUNT-1:0][12-1:0] busy;
+    logic [PADDLE_COUNT-1:0][12-1:0] individual_done;
+    
+    logic signed [DIST_WIDTH-1:0] quotients_out [0:PADDLE_COUNT-1][0:2-1];
     dist_t last_future_draw;
     always_ff @(posedge clk) last_future_draw <= future_draw.y;
     generate
         for (genvar i = 0; i < PADDLE_COUNT; i++) begin
-            for (genvar j = 0; j < 12; j++) begin
+            for (genvar j = 0; j < 2; j++) begin
                 divider #(
                     .INPUT_WIDTH(DIST_WIDTH*2)
                 )  paddle_division  (
                     .clk,
                     .rst_n(1'b1), // TODO: consider passing a real signal
-                    .req(last_future_draw != future_draw), // extra pipeline stage to make sure earlier inputs are all stable before starting
+                    .req(req_division),
                     .is_signed(1'b1),
-                    .dividend(dividends[i][j]),
-                    .divisor(divisors[i][j]),
+                    .dividend(dividends_in[i][j]),
+                    .divisor(divisors_in[i][j]),
 
                     .busy(busy[i][j]),
                     .done(individual_done[i][j]),
                     .div_by_zero(),
-                    .quotient(quotients[i][j]),
+                    .quotient(quotients_out[i][j]),
                     .remainder()
                 );
             end
@@ -119,7 +154,8 @@ module paddle_is_draw_on_surface #(
     always_ff @(posedge clk) begin
         for (int i = 0; i < PADDLE_COUNT; i++) begin
             for (int j = 0; j < 12; j++) begin
-                if (individual_done[i][j] && ~busy[i][j] && ((y1[i][j] > draw.y) ^ (y2[i][j] > draw.y) && (draw.x < quotients[i][j] + x1[i][j]))) begin
+                // TODO: fix this logic with the new structure of done and busy
+                if (draw.x < 640 && ((y1[i][j] > draw.y) ^ (y2[i][j] > draw.y) && (draw.x < quotients[i][j] + x1[i][j]))) begin
                     lines_intercepted[i][j] <= 1'b1;
                 end else begin
                     lines_intercepted[i][j] <= 1'b0;
