@@ -6,18 +6,18 @@
         input       logic               pix_clk,
         input       logic               reset,
         input       logic               frame_tick,
-        input       cart_coord_t        paddle_inward_normal_vector     [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t        paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t        paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t        paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t        paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t        paddle_inward_normals       [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t        paddle_top_right_in_cart    [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t        paddle_center               [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t        paddle_span_in_theta_dir    [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t        paddle_span_in_phi_dir      [ 0 : PADDLE_COUNT - 1 ],
         output      sphere_t            ball,
-        output      logic [ 15 : 0 ]    scores                          [ 0 : 1 ]
+        output      logic [ 15 : 0 ]    scores                      [ 0 : 1 ]
     );
     cart_coord_t ball_v_acc_paddles;
     collision_handler #(
         .PADDLE_COUNT(PADDLE_COUNT)                         ) ball_paddle_collision_handler (
-        .paddle_inward_normal_vector,
+        .paddle_inward_normals,
         .paddle_center,
         .paddle_span_in_phi_dir,
         .paddle_top_right_in_cart,

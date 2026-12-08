@@ -33,9 +33,8 @@ module ball_surface_brightness
     logic [ LANE_SEL_VAR_WIDTH - 1 : 0 ] lane;
     always_ff @( posedge pix_clk ) lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0; // TODO: consider adding a reset for sim
 
-
     cart_coord_t light_vec, normal_vec;
-    always_ff @( posedge pix_clk ) begin : second_smaller_pipeline
+    always_ff @( posedge pix_clk ) begin : output_pipeline
         light_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: light_theta[lane], phi: light_phi[lane]});
         normal_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: normal_theta[lane], phi: normal_phi[lane]});
 

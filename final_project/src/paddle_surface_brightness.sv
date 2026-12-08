@@ -51,7 +51,6 @@ module paddle_surface_brightness
         .done
     );
 
-    // runs once per frame, but Adi said its internal dir_search uses "pipelining in a trenchcoat"
     dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];
     paddle_face_brightness_calcs #(
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),

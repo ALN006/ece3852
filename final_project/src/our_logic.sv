@@ -47,20 +47,19 @@ module our_logic
 
         .red, .green, .blue 
     ); 
-    cart_coord_t    paddle_inward_normal_vector [ 0 : PADDLE_COUNT - 1 ];
-    cart_coord_t    paddle_side_normal_vector   [ 0 : PADDLE_COUNT - 1 ][ 0 : 4 - 1 ];
+    cart_coord_t    paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
+    cart_coord_t    paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
     cart_coord_t    paddle_center               [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_theta_dir    [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_phi_dir      [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_vertices             [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     cart_coord_t    paddle_top_right_in_cart    [ 0 : PADDLE_COUNT - 1 ];
-    cart_coord_t    paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
+    cart_coord_t    paddle_inward_normals       [ 0 : PADDLE_COUNT - 1 ];
     paddle_attributes #( // TODO: make this a submodule of the module paddle_attributes (to be created)
         .PADDLE_COUNT(PADDLE_COUNT)                                                                         ) normal_vector_gen (
         .paddle_top_right,
         
-        .inward_normals(paddle_inward_normal_vector),
-        .side_normals(paddle_side_normal_vector),
+        .normals(paddle_normals),
         .paddle_center,
         .span_in_theta_dir(paddle_span_in_theta_dir),
         .span_in_phi_dir(paddle_span_in_phi_dir),
@@ -69,6 +68,7 @@ module our_logic
     );
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
             paddle_top_right_in_cart[i] = paddle_vertices[i][0];
+            paddle_inward_normals[i] = paddle_normals[i][0];
         end
     sphere_t ball;
     ball_motion #(
@@ -78,7 +78,7 @@ module our_logic
         .pix_clk, .reset,
         .frame_tick,
         .paddle_top_right_in_cart,
-        .paddle_inward_normal_vector,
+        .paddle_inward_normals,
         .paddle_center,
         .paddle_span_in_theta_dir,
         .paddle_span_in_phi_dir,

@@ -4,7 +4,7 @@ module collision_handler
     import geometry_pkg::*;
     #(  parameter   int             PADDLE_COUNT                                                = 2 )(
         input       cart_coord_t    paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t    paddle_inward_normal_vector     [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t    paddle_inward_normals     [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],
@@ -43,17 +43,17 @@ module collision_handler
             found[i] = hit[i] | found[i-1]; // TODO: check if this meets timing
         end
         for (int i = 0; i < PADDLE_COUNT; i++) begin 
-            ball_distance_from_paddle_center[i] = udot( trunc_sub( ball.center, paddle_center[i] ), paddle_inward_normal_vector[i] );
+            ball_distance_from_paddle_center[i] = udot( trunc_sub( ball.center, paddle_center[i] ), paddle_inward_normals[i] );
             ball_offset_vector[i]               = trunc_sub(ball.center,        paddle_top_right_in_cart[i]);
             in_theta_dir[i]                     = dot(paddle_span_in_theta_dir[i],   ball_offset_vector[i]);
             upper_bound_in_theta_dir[i]         = dot(paddle_span_in_theta_dir[i],   paddle_span_in_theta_dir[i]);
             in_phi_dir[i]                       = dot(paddle_span_in_phi_dir[i],     ball_offset_vector[i]);
             upper_bound_in_phi_dir[i]           = dot(paddle_span_in_phi_dir[i],     paddle_span_in_phi_dir[i]);
-            ball_velocity_dot_paddle_normal[i]  = dot( paddle_inward_normal_vector[i] , prev_ball_v );
+            ball_velocity_dot_paddle_normal[i]  = dot( paddle_inward_normals[i] , prev_ball_v );
             if (hit[i] == 1'b1 && ball_velocity_dot_paddle_normal[i] < dot_t'(0)) ball_v_acc_paddles = trunc_add(prev_ball_v, '{
-                    x: dist_t'((-2 * paddle_inward_normal_vector[i].x * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT )),
-                    y: dist_t'((-2 * paddle_inward_normal_vector[i].y * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT )),
-                    z: dist_t'((-2 * paddle_inward_normal_vector[i].z * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT ))
+                    x: dist_t'((-2 * paddle_inward_normals[i].x * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT )),
+                    y: dist_t'((-2 * paddle_inward_normals[i].y * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT )),
+                    z: dist_t'((-2 * paddle_inward_normals[i].z * ball_velocity_dot_paddle_normal[i]) >>> ( 2*UNIT_SHIFT ))
                 });
         end
     end
