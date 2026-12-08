@@ -22,9 +22,6 @@ module paddle_surface_brightness
     );
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper?
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
-    // looking from the center, the vertices are (index 0 to 7): 
-    // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
-    cart_coord_2d_t screen_vertices[0:PADDLE_COUNT-1][0:8-1];
     // logic done [0:PADDLE_COUNT-1][0:(8*2)-1]; // TODO: consider whether we need this. A briefly unstable output is ok on a once-per-frame calculation
     
     always_comb begin
@@ -71,16 +68,19 @@ module paddle_surface_brightness
     );
 
     // runs once per frame, fine to not pipeline
+    // looking from the center, the vertices are (index 0 to 7): 
+    // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
+    cart_coord_2d_t screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .PADDLE_COUNT(PADDLE_COUNT)
     )(
+        .clk,
         .vertices,
         .eye_xy,
         .frame_tick,
 
-        .screen_vertices,
-        .done()
+        .screen_vertices
     );
 
 endmodule
