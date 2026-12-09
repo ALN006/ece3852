@@ -30,7 +30,7 @@ module paddle_face_brightness_calcs
 
     logic [ SEARCH_LATENCY : 0 ] search_timing_reg; // TODO: check timing here
     always_ff @(posedge clk) if ( req == 1'b1 ) begin 
-            search_timing_reg <= { 1'b1, (SEARCH_LATENCY+ 1)'(0) };
+            search_timing_reg <= { 1'b1, (SEARCH_LATENCY)'(0) };
         end else begin
             search_timing_reg <= { 1'b0, search_timing_reg[ SEARCH_LATENCY : 1 ] };
         end

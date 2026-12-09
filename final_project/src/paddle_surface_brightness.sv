@@ -19,19 +19,19 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper?
     localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
     
-    always_comb begin
+    always_ff @(posedge clk) begin
         for (int i = 0; i < PADDLE_COUNT; i++) begin
             for (int j = 0; j < 6; j++) begin
                 if (plot_face[i][j]) begin // the definition of plot_face should restrict it to ONLY have 1 entry be true per paddle
-                    brightness = brightnesses[i][j];
-                    paddle_center_z = paddle_surface_center[i][j];
+                    brightness <= brightnesses[i][j];
+                    paddle_center_z <= paddle_surface_center[i][j].z;
                 end
             end
         end
-        valid = ~(plot_face == '0);
+        valid <= ~(plot_face == '0);
     end
 
-    logic [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] plot_face;
+    logic [ PADDLE_COUNT - 1 : 0 ][ 6 - 1 : 0 ] plot_face;
     paddle_plot_face #(
         .PADDLE_COUNT(PADDLE_COUNT),
         .MAX_DRAW(MAX_DRAW)             ) which_face_is_draw_on (
@@ -50,7 +50,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         .PADDLE_COUNT(PADDLE_COUNT),
         .UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
         .UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)
-    )(
+    )   paddle_face_brightnesses (
         .clk,
         .req(frame_tick), 
         .paddle_surface_center,
@@ -66,7 +66,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .PADDLE_COUNT(PADDLE_COUNT)
-    )(
+    )   paddle_screen_vertex_calcs (
         .clk,
         .vertices,
         .eye_xy,
