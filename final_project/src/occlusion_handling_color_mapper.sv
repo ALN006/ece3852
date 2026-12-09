@@ -33,8 +33,6 @@ module occlusion_handling_color_mapper
         .PADDLE_COUNT(PADDLE_COUNT),
         .PADDLE_RED(PADDLE_RED), .PADDLE_GREEN(PADDLE_GREEN), .PADDLE_BLUE(PADDLE_BLUE),
         .BALL_RED(BALL_RED), .BALL_GREEN(BALL_GREEN), .BALL_BLUE(BALL_BLUE)
-
-          
     ) draw_objects (
         .pix_clk, .reset,
         .draw,
