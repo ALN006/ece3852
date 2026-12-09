@@ -32,10 +32,9 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
     end
 
     logic [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] plot_face;
-    paddle_is_draw_on_surface #(
+    paddle_plot_face #(
         .PADDLE_COUNT(PADDLE_COUNT),
-        .MAX_DRAW(MAX_DRAW)
-    )(
+        .MAX_DRAW(MAX_DRAW)             ) which_face_is_draw_on (
         .clk,
         .frame_tick,
         .screen_vertices,

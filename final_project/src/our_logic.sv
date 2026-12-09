@@ -25,7 +25,7 @@ module our_logic
         output      logic [ 15 : 0 ]                scores              [ 0 : 1 ]
     );
     logic frame_tick;
-    assign frame_tick = (draw.x == MAX_DRAW.x) && (draw.y == MAX_DRAW.y);
+    assign frame_tick = (draw.x == dist_t'(640)) && (draw.y == dist_t'(480));
     occlusion_handling_color_mapper #(
         .COLOR_WIDTH(COLOR_WIDTH),
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -74,7 +74,7 @@ module our_logic
         .PADDLE_COUNT(PADDLE_COUNT),
         .BALL_AT_RESTART(BALL_AT_RESTART),
         .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)                                                       ) ball_position_setter (
-        .clk(pix_clk), .reset,
+        .reset,
         .frame_tick,
         .paddle_top_right_in_cart,
         .paddle_inward_normals,
@@ -90,7 +90,7 @@ module our_logic
         .PADDLE_AT_RESTART(PADDLE_AT_RESTART),
         .RADIUS_BUTTON_INCR(RADIUS_BUTTON_INCR),
         .ANGLE_BUTTON_INCR(ANGLE_BUTTON_INCR)                                                               ) paddle_position_setter (
-        .pix_clk, .reset,
+        .reset,
         .frame_tick,
         .buttons,
 

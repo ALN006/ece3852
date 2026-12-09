@@ -1,19 +1,14 @@
-import geometry_pkg::*;
+module paddle_plot_face 
+    import geometry_pkg::*;
+    #(  parameter   int                                         PADDLE_COUNT    = 2,
+        parameter   cart_coord_2d_t                             MAX_DRAW        = '{x: dist_t'(1024), y: dist_t'(1024)}  )(
+        input       logic                                       clk,
+        input       cart_coord_2d_t                             screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       cart_coord_2d_t                             draw,
+        input       cart_coord_t                                paddle_normals  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], 
 
-module paddle_is_draw_on_surface #(
-    parameter int PADDLE_COUNT = 2,
-    parameter cart_coord_2d_t MAX_DRAW = '{x: dist_t'(1024), y: dist_t'(1024)}
-)(
-    input logic clk,
-    input logic frame_tick,
-    input cart_coord_2d_t screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
-    input cart_coord_2d_t draw,
-    input cart_coord_t paddle_normals [0:PADDLE_COUNT-1][0:6-1], 
-
-
-    output logic [0:PADDLE_COUNT-1][0:6-1] plot_face//,
-    // output logic done
-);
+        output      logic [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] plot_face//,
+    );
     
     localparam int DIVIDE_LATENCY = DIST_WIDTH * 2;
     localparam int EXTRA_PIPELINE_STAGES = 1; // extra cycle to make sure the divider gets good values
@@ -196,5 +191,4 @@ module paddle_is_draw_on_surface #(
             end
         end
     end
-
 endmodule
