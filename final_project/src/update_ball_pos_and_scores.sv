@@ -23,7 +23,7 @@ module update_ball_pos_and_scores
             ? -ball_v_wo_acc_walls.z : ball_v_wo_acc_walls.z
     };
 
-    always_ff @( posedge frame_tick ) begin 
+    always_ff @( posedge frame_tick or posedge reset ) begin 
         if (reset == 1'b1) begin 
             ball         <= BALL_AT_RESTART;
             prev_ball_v  <= BALL_RESTART_VELOCITY;

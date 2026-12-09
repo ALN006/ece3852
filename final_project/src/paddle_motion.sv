@@ -9,7 +9,7 @@ module paddle_motion
         input       logic [ 6  - 1 : 0 ]    buttons             [ 0 : PADDLE_COUNT  - 1 ],
         output      polar_coord_t           paddle_top_right    [ 0 : PADDLE_COUNT  - 1 ]
     );
-    always_ff @( posedge frame_tick ) begin 
+    always_ff @( posedge frame_tick or posedge reset ) begin 
         if ( reset == 1'b1 ) begin 
             for (int i = 0; i < PADDLE_COUNT; i++) paddle_top_right[i] <= PADDLE_AT_RESTART;    // TODO: CONSIDER: having paddles start at diferent places
         end else begin 
