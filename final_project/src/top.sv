@@ -6,7 +6,10 @@ module top
         input       logic [ 6   - 1 : 0 ]   buttons [ 0 : PADDLE_COUNT  - 1 ], 
         output      logic                   hdmi_tmds_clk_n, hdmi_tmds_clk_p,
         output      logic [ 2       : 0 ]   hdmi_tmds_tx_n, hdmi_tmds_tx_p
-        // TODO: add hex seg displays eventually 
+        output      logic [ 7       : 0 ]  hex_seg_left,
+	    output      logic [ 3       : 0 ]  hex_grid_left,
+	    output      logic [ 7       : 0 ]  hex_seg_right,
+	    output      logic [ 3       : 0 ]  hex_grid_right
         // TODO: check if HDMI outputs belong here
         // TODO: consider adding LEDs 
     ); 
@@ -28,8 +31,7 @@ module top
         .vs(vsync),
         .active_nblank(vde),
         
-        .drawX(drawX),
-        .drawY(drawY)
+        .drawX(drawX), .drawY(drawY)
     );  
     //Real Digital VGA to HDMI converter
     hdmi_tx_0 vga_to_hdmi (
@@ -79,4 +81,18 @@ module top
         .red, .green, .blue,
         .scores
     );
+    hex_driver left (
+		.clk, .reset,
+		.in         ({scores[0][15:12], scores[0][11:8], scores[0][7:4], scores[0][3:0]}),
+
+		.hex_seg    (hex_seg_left),
+		.hex_grid   (hex_grid_left)
+	);
+    hex_driver left (
+		.clk, .reset,
+		.in         ({scores[1][15:12], scores[1][11:8], scores[1][7:4], scores[1][3:0]}),
+
+		.hex_seg    (hex_seg_left),
+		.hex_grid   (hex_grid_left)
+	);
 endmodule
