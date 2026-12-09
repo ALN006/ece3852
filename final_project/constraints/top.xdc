@@ -1,25 +1,57 @@
-create_clock -period 10.000 -name clk_100 -waveform {0.000 5.000} [get_ports clk]
+## ============================================================================
+## top.xdc : constraints for `top` on the RealDigital Urbana (XC7S50-CSGA324-1)
+##
+## Port summary (from top.sv):
+##   clk                              100 MHz oscillator
+##   reset                            on-board push button BTN0
+##   buttons[0][5:0], buttons[1][5:0] external buttons on PMOD A / PMOD B
+##   hdmi_tmds_clk_{p,n}              HDMI TX clock pair
+##   hdmi_tmds_tx_{p,n}[2:0]          HDMI TX data pairs (0=blue, 1=green, 2=red)
+## ============================================================================
 
-set_property IOSTANDARD LVCMOS33 [get_ports clk]
-set_property IOSTANDARD LVCMOS25 [get_ports reset_rtl_0]
+## ---- Configuration / bank voltage ----------------------------------------
+set_property CFGBVS VCCO         [current_design]
+set_property CONFIG_VOLTAGE 3.3  [current_design]
+set_property BITSTREAM.CONFIG.UNUSEDPIN PULLUP [current_design]
+set_property BITSTREAM.GENERAL.COMPRESS TRUE   [current_design]
 
-set_property PACKAGE_PIN N15 [get_ports clk]
-set_property PACKAGE_PIN J2 [get_ports reset_rtl_0]
+## ---- 100 MHz system clock -------------------------------------------------
+set_property -dict {PACKAGE_PIN N15 IOSTANDARD LVCMOS33} [get_ports clk]
+create_clock -add -name sys_clk_pin -period 10.000 -waveform {0 5} [get_ports clk]
 
-#HDMI Signals
-set_property -dict { PACKAGE_PIN V17   IOSTANDARD TMDS_33 } [get_ports {hdmi_tmds_clk_n}]
-set_property -dict { PACKAGE_PIN U16   IOSTANDARD TMDS_33 } [get_ports {hdmi_tmds_clk_p}]
+## ---- Reset: on-board push button BTN0 (active high) ----------------------
+set_property -dict {PACKAGE_PIN J2 IOSTANDARD LVCMOS33} [get_ports reset]
 
-set_property -dict { PACKAGE_PIN U18   IOSTANDARD TMDS_33  } [get_ports {hdmi_tmds_tx_n[0]}]
-set_property -dict { PACKAGE_PIN R17   IOSTANDARD TMDS_33  } [get_ports {hdmi_tmds_tx_n[1]}]
-set_property -dict { PACKAGE_PIN T14   IOSTANDARD TMDS_33  } [get_ports {hdmi_tmds_tx_n[2]}]
-                                    
-set_property -dict { PACKAGE_PIN U17   IOSTANDARD TMDS_33  } [get_ports {hdmi_tmds_tx_p[0]}]
-set_property -dict { PACKAGE_PIN R16   IOSTANDARD TMDS_33  } [get_ports {hdmi_tmds_tx_p[1]}]
-set_property -dict { PACKAGE_PIN R14   IOSTANDARD TMDS_33  } [get_ports {hdmi_tmds_tx_p[2]}]
+## ---- Paddle buttons on the PMOD headers ----------------------------------
+## Paddle 0 -> PMOD A, signals 0-5  (PMOD pins 1-4, 7, 8)
+## Paddle 1 -> PMOD B, signals 0-5  (PMOD pins 1-4, 7, 8)
+## PULLDOWN assumes each button connects the pin to 3V3 when pressed
+## (active high). If you wire buttons to GND instead, change PULLDOWN to
+## PULLUP and invert the logic in your design.
 
-# UART Signals (if we end up using printf)
-# set_property IOSTANDARD LVCMOS33 [get_ports uart_rtl_0_rxd]
-# set_property IOSTANDARD LVCMOS33 [get_ports uart_rtl_0_txd]
-# set_property PACKAGE_PIN B16 [get_ports uart_rtl_0_rxd]
-# set_property PACKAGE_PIN A16 [get_ports uart_rtl_0_txd]
+# Paddle 0 : PMOD A
+set_property -dict {PACKAGE_PIN F14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][0]}]
+set_property -dict {PACKAGE_PIN F15 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][1]}]
+set_property -dict {PACKAGE_PIN H13 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][2]}]
+set_property -dict {PACKAGE_PIN H14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][3]}]
+set_property -dict {PACKAGE_PIN J13 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][4]}]
+set_property -dict {PACKAGE_PIN J14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][5]}]
+
+# Paddle 1 : PMOD B
+set_property -dict {PACKAGE_PIN H18 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][0]}]
+set_property -dict {PACKAGE_PIN G18 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][1]}]
+set_property -dict {PACKAGE_PIN K14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][2]}]
+set_property -dict {PACKAGE_PIN J15 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][3]}]
+set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][4]}]
+set_property -dict {PACKAGE_PIN H17 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][5]}]
+
+## ---- On-board HDMI TX (TMDS_33) ------------------------------------------
+set_property -dict {PACKAGE_PIN U16 IOSTANDARD TMDS_33} [get_ports hdmi_tmds_clk_p]
+set_property -dict {PACKAGE_PIN V17 IOSTANDARD TMDS_33} [get_ports hdmi_tmds_clk_n]
+
+set_property -dict {PACKAGE_PIN U17 IOSTANDARD TMDS_33} [get_ports {hdmi_tmds_tx_p[0]}]
+set_property -dict {PACKAGE_PIN U18 IOSTANDARD TMDS_33} [get_ports {hdmi_tmds_tx_n[0]}]
+set_property -dict {PACKAGE_PIN R16 IOSTANDARD TMDS_33} [get_ports {hdmi_tmds_tx_p[1]}]
+set_property -dict {PACKAGE_PIN R17 IOSTANDARD TMDS_33} [get_ports {hdmi_tmds_tx_n[1]}]
+set_property -dict {PACKAGE_PIN R14 IOSTANDARD TMDS_33} [get_ports {hdmi_tmds_tx_p[2]}]
+set_property -dict {PACKAGE_PIN T14 IOSTANDARD TMDS_33} [get_ports {hdmi_tmds_tx_n[2]}]
