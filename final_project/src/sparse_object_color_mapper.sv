@@ -59,7 +59,7 @@ module sparse_object_color_mapper
         .brightness(paddle_brightness),
         .paddle_center_z
     );
-    assign is_object = ball_surface_hit;// | paddle_surface_hit;
+    assign is_object = ball_surface_hit | paddle_surface_hit;
 
     dot_t brightness;
     logic drawing_ball;
