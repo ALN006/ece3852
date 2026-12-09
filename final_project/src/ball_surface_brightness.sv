@@ -6,19 +6,15 @@ module ball_surface_brightness
         parameter   cart_coord_2d_t         MAX_DRAW                                = '{ x: dist_t'(1024), y: dist_t'(1024) },
         parameter   cart_coord_t            LIGHT_ORIGIN                            = '{ default: '1 }                          )( 
         input       logic                   pix_clk,                                // TODO: make sure this slow clock is ok    
-        input       logic                   reset,
         input       sphere_t                ball,  
         input       cart_coord_2d_t         draw, 
-        input       cart_coord_2d_t         raw_draw,
         output      logic                   valid,
         output      dot_t                   brightness
     );
-    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);
-    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
-    localparam  int     SEARCH_LATENCY                          = $clog2(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND - UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND) + 2;
+    localparam  int     SEARCH_LATENCY                          = 8;
     localparam  int     EXTRA_PIPELINE_STAGES                   = 2; // light/normal vec reg, brightness reg
     localparam  int     LANE_SEL_VAR_WIDTH                      = (SEARCH_LATENCY > 1) ? $clog2(SEARCH_LATENCY) : 1; 
-    localparam  int     LOOKAHEAD                               = SEARCH_LATENCY + EXTRA_PIPELINE_STAGES;               
+    localparam  int     LOOKAHEAD                               = 2*SEARCH_LATENCY + EXTRA_PIPELINE_STAGES;               
     cart_coord_t    future_surface;
     ball_surface_future #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -26,7 +22,6 @@ module ball_surface_brightness
         .MAX_DRAW(MAX_DRAW)                    ) surface_corresponding_to_pixel_latency_clock_cycles_ahead (
         .ball,
         .draw,
-        .raw_draw,
 
         .valid,
         .future_surface
@@ -54,10 +49,10 @@ module ball_surface_brightness
             assign restart[i] = (lane == i);
             always_ff @(posedge pix_clk) if (restart[i] == 1'b1) destination[i] <= future_surface;
             dir_search_3d #(
-                .THETA_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
-                .THETA_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND),
-                .PHI_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
-                .PHI_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)          ) find_light_vector (
+                .THETA_LOWER_BOUND(angle_t'(0)),
+                .THETA_UPPER_BOUND(PI + (PI - angle_t'(1))),
+                .PHI_LOWER_BOUND(angle_t'(0)),
+                .PHI_UPPER_BOUND(PI + (PI - angle_t'(1)))                          ) find_light_vector (
                 .clk(pix_clk),
                 .origin(LIGHT_ORIGIN),
                 .destination(destination[i]),
@@ -67,10 +62,10 @@ module ball_surface_brightness
                 .phi(light_phi[i])
             );
             dir_search_3d #(
-                .THETA_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
-                .THETA_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND),
-                .PHI_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND + PI - angle_t'(1)),
-                .PHI_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND + PI - angle_t'(1))          ) find_normal_vector (
+                .THETA_LOWER_BOUND(angle_t'(0)),
+                .THETA_UPPER_BOUND(PI + (PI - angle_t'(1))),
+                .PHI_LOWER_BOUND(angle_t'(0)),
+                .PHI_UPPER_BOUND(PI + (PI - angle_t'(1)))                          ) find_normal_vector (
                 .clk(pix_clk),
                 .origin(ball.center),
                 .destination(destination[i]),
