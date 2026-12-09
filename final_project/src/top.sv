@@ -11,13 +11,14 @@ module top
         // TODO: consider adding LEDs 
     ); 
     logic locked;
-    logic clk_25MHz, clk_125MHz;
+    logic clk_10Mhz, clk_25MHz, clk_125MHz;
     clk_wiz_0 clk_wiz (
         .reset,
         .clk_in1(clk),
 
         .locked,
-        .clk_out1(clk_25MHz), .clk_out2(clk_125MHz)
+        .clk_out1(clk_25MHz), .clk_out2(clk_125MHz),
+        .clk_out3(clk_10Mhz)
     ); 
     logic hsync, vsync, vde;
     logic [9:0] drawX, drawY;
@@ -68,10 +69,11 @@ module top
         .PADDLE_COUNT(PADDLE_COUNT),
         .PADDLE_RED('1), .PADDLE_GREEN('1), .PADDLE_BLUE('1),
         .BALL_RED('1), .BALL_GREEN('1), .BALL_BLUE('1),
-        .BALL_AT_RESTART('{ center: '{ x: 0, y: 0, z: 0}, radius: 10}), .PADDLE_AT_RESTART('{ radius: 200, theta: 0, phi: 0}),
-        .BALL_RESTART_VELOCITY('{ x: 1, y: 0, z: 0})
+        .BALL_AT_RESTART('{ center: '{ x: 0, y: 0, z: 0}, radius: 20}), .PADDLE_AT_RESTART('{ radius: 200, theta: 0, phi: 0}),
+        .BALL_RESTART_VELOCITY('{ x: 1, y: 0, z: 1})
     ) game_logic (
         .pix_clk(clk_25MHz),
+        .clk_10Mhz,
         .reset,
         .draw('{ x: drawX, y: drawY}),
         .buttons, // TODO: set up the structure to pull these from MicroBlaze GPIOs akin to Lab 6

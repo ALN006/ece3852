@@ -20,7 +20,8 @@ set_property -dict {PACKAGE_PIN N15 IOSTANDARD LVCMOS33} [get_ports clk]
 create_clock -add -name sys_clk_pin -period 10.000 -waveform {0 5} [get_ports clk]
 
 ## ---- Reset: on-board push button BTN0 (active high) ----------------------
-set_property -dict {PACKAGE_PIN J2 IOSTANDARD LVCMOS33} [get_ports reset]
+set_property PACKAGE_PIN J2 [get_ports reset]
+set_property IOSTANDARD LVCMOS25 [get_ports reset]
 
 ## ---- Paddle buttons on the PMOD headers ----------------------------------
 ## Paddle 0 -> PMOD A, signals 0-5  (PMOD pins 1-4, 7, 8)
