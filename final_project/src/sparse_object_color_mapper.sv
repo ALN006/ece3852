@@ -65,7 +65,7 @@ module sparse_object_color_mapper
     logic drawing_ball;
     logic [COLOR_WIDTH-1:0] saturated_red, saturated_green, saturated_blue;
     always_comb begin 
-        if ((ball_surface_hit & paddle_surface_hit) == 1'b1) begin 
+        if ((ball_surface_hit & 1'b0) == 1'b1) begin 
             if ((paddle_center_z > ball.center.z) == 1'b1) begin 
                 brightness = ball_brightness;
                 drawing_ball = 1'b1;
