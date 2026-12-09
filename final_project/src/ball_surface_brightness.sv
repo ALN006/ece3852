@@ -9,6 +9,7 @@ module ball_surface_brightness
         input       logic                   reset,
         input       sphere_t                ball,  
         input       cart_coord_2d_t         draw, 
+        input       cart_coord_2d_t         raw_draw,
         output      logic                   valid,
         output      dot_t                   brightness
     );
@@ -25,6 +26,7 @@ module ball_surface_brightness
         .MAX_DRAW(MAX_DRAW)                    ) surface_corresponding_to_pixel_latency_clock_cycles_ahead (
         .ball,
         .draw,
+        .raw_draw,
 
         .valid,
         .future_surface

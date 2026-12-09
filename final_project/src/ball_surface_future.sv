@@ -5,6 +5,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
         parameter   cart_coord_2d_t MAX_DRAW            = '{ x: dist_t'(1024), y: dist_t'(1024) }     )(   
         input       sphere_t        ball,
         input       cart_coord_2d_t draw,
+        input       cart_coord_2d_t raw_draw,
         output      logic           valid,
         output      cart_coord_t    future_surface
     );
@@ -13,7 +14,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
         .INDEX_1D(dist_t),
         .LOOKAHEAD(LOOKAHEAD),
         .BOUND1(MAX_DRAW.x + dist_t'(1)), .BOUND2(MAX_DRAW.y + dist_t'(1))              ) future_draw_coords (
-        .x(draw.x), .y(draw.y),
+        .x(raw_draw.x), .y(raw_draw.y),
         .fwd_x(future_draw.x), .fwd_y(future_draw.y)
     );
     cart_coord_2d_t draw_wrt_eye, future_draw_wrt_eye;
@@ -36,7 +37,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
             y: future_surface_wrt_eye_xy.y + ball.center.y,
             z: dist_t'(ball.center.z - dist_t'(ball.radius >> 1))
         };
-        // valid = ((surface_wrt_eye_xy.x - ball.center.x)**2 + (surface_wrt_eye_xy.y - ball.center.y)**2 <= ball.radius**2);//(surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius) && ;
-        valid = (surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius);
+        valid = ((2*DIST_WIDTH+1)'(surface_wrt_eye_xy.x*surface_wrt_eye_xy.x) + (2*DIST_WIDTH+1)'(surface_wrt_eye_xy.y*surface_wrt_eye_xy.y) <= (2*DIST_WIDTH+1)'(ball.radius*ball.radius));//(surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius) && ;
+        // valid = (surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius);
     end
 endmodule

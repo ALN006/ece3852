@@ -28,9 +28,9 @@ module sparse_object_color_mapper
     dot_t ball_brightness;
     cart_coord_2d_t draw_wrt_world;
     assign draw_wrt_world = '{
-        x: draw.x - TOP_LEFT.x,
-        y: draw.y - TOP_LEFT.y
-    }
+        x: draw.x + TOP_LEFT.x,
+        y: draw.y + TOP_LEFT.y
+    };
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
@@ -38,6 +38,7 @@ module sparse_object_color_mapper
         .LIGHT_ORIGIN(LIGHT_ORIGIN)                            ) occlusion_agnostic_ball_brightness (
         .pix_clk,
         .draw(draw_wrt_world),
+        .raw_draw(draw),
         .ball,
 
         .valid(ball_surface_hit),
