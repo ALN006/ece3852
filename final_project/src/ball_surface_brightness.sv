@@ -11,7 +11,7 @@ module ball_surface_brightness
         output      logic                   valid,
         output      dot_t                   brightness
     );
-    localparam  int     SEARCH_LATENCY                          = 8;
+    localparam  int     SEARCH_LATENCY                          = 9;
     localparam  int     EXTRA_PIPELINE_STAGES                   = 2; // light/normal vec reg, brightness reg
     localparam  int     LANE_SEL_VAR_WIDTH                      = (SEARCH_LATENCY > 1) ? $clog2(SEARCH_LATENCY) : 1; 
     localparam  int     LOOKAHEAD                               = 2*SEARCH_LATENCY + EXTRA_PIPELINE_STAGES;               

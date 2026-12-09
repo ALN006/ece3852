@@ -1,3 +1,5 @@
+/* verilator lint_off PINCONNECTEMPTY */
+
 module paddle_plot_face 
     import geometry_pkg::*;
     #(  parameter   int                                         PADDLE_COUNT    = 2,
@@ -32,7 +34,7 @@ module paddle_plot_face
     dist_t                              x1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     dist_t                              y1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     dist_t                              y2          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk) begin : calc_x_offsets_to_intersection_point_on_edge
         for (int k = 0; k < DIVIDE_LATENCY; k++) begin    
             for (int i = 0; i < PADDLE_COUNT; i++) begin // test 0-1, 1-2, 2-3, 3-0, 4-5, 5-6, 6-7, 7-4, 0-4, 1-5, 2-6, 3-7
                 for (int j = 0; j < 8; j++) begin // I don't love my notation here, but it's still slightly more compact than straight up defining each of the 12 case individually
@@ -119,8 +121,8 @@ module paddle_plot_face
     dist_t last_future_draw;
     always_ff @(posedge clk) last_future_draw <= future_draw.y;
     generate
-        for (genvar i = 0; i < PADDLE_COUNT; i++) begin
-            for (genvar j = 0; j < 2; j++) begin
+        for (genvar i = 0; i < PADDLE_COUNT; i++) begin : face_divide_by_paddle
+            for (genvar j = 0; j < 2; j++) begin : face_control_two_dividers
                 divider #(
                     .INPUT_WIDTH(DIST_WIDTH*2)
                 )  paddle_division  (
@@ -189,3 +191,4 @@ module paddle_plot_face
         end
     end
 endmodule
+/* verilator lint_on PINCONNECTEMPTY */
