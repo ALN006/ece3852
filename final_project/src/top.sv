@@ -17,8 +17,7 @@ module top
         .clk_in1(clk),
 
         .locked,
-        .clk_out1(clk_25MHz), .clk_out2(clk_125MHz),
-        .clk_out3(clk_10Mhz)
+        .clk_out1(clk_25MHz), .clk_out2(clk_125MHz)
     ); 
     logic hsync, vsync, vde;
     logic [9:0] drawX, drawY;
@@ -73,7 +72,6 @@ module top
         .BALL_RESTART_VELOCITY('{ x: 1, y: 0, z: 1})
     ) game_logic (
         .pix_clk(clk_25MHz),
-        .clk_10Mhz,
         .reset,
         .draw('{ x: drawX, y: drawY}),
         .buttons, // TODO: set up the structure to pull these from MicroBlaze GPIOs akin to Lab 6

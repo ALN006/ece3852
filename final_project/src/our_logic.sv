@@ -18,7 +18,6 @@ module our_logic
         parameter   polar_coord_t                   PADDLE_AT_RESTART       = '{ default: '1}, 
         parameter   cart_coord_t                    BALL_RESTART_VELOCITY   = '{ default: '1}                               )( 
         input       logic                           pix_clk,    // TODO: confirm that using just one clock is ok, perhaps its even better for things to meet timing
-        input       logic                           clk_10Mhz,
         input       logic                           reset,
         input       cart_coord_2d_t                 draw,
         input       logic [ 6           - 1 : 0 ]   buttons             [ 0 : PADDLE_COUNT  - 1 ],
@@ -75,7 +74,7 @@ module our_logic
         .PADDLE_COUNT(PADDLE_COUNT),
         .BALL_AT_RESTART(BALL_AT_RESTART),
         .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)                                                       ) ball_position_setter (
-        .clk(clk_10Mhz), .reset,
+        .clk(pix_clk), .reset,
         .frame_tick,
         .paddle_top_right_in_cart,
         .paddle_inward_normals,
