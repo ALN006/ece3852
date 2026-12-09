@@ -69,7 +69,7 @@ module top
         .PADDLE_RED('1), .PADDLE_GREEN('1), .PADDLE_BLUE('1),
         .BALL_RED('1), .BALL_GREEN('1), .BALL_BLUE('1),
         .BALL_AT_RESTART('{ center: '{ x: 0, y: 0, z: 0}, radius: 20}), .PADDLE_AT_RESTART('{ radius: 200, theta: 0, phi: 0}),
-        .BALL_RESTART_VELOCITY('{ x: 1, y: 0, z: 1})
+        .BALL_RESTART_VELOCITY('{ x: 1, y: 1, z: 1})
     ) game_logic (
         .pix_clk(clk_25MHz),
         .reset,

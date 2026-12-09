@@ -6,10 +6,8 @@ module paddle_plot_face
         input       cart_coord_2d_t                             screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t                             draw,
         input       cart_coord_t                                paddle_normals  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], 
-
-        output      logic [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] plot_face//,
+        output      logic [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] plot_face
     );
-    
     localparam int DIVIDE_LATENCY = DIST_WIDTH * 2;
     localparam int EXTRA_PIPELINE_STAGES = 1; // extra cycle to make sure the divider gets good values
     localparam int LANE_SEL_VAR_WIDTH = (DIVIDE_LATENCY > 1) ? $clog2(DIVIDE_LATENCY) : 1; 
@@ -25,16 +23,15 @@ module paddle_plot_face
         .LOOKAHEAD(LOOKAHEAD),
         .BOUND1(MAX_DRAW.x + dist_t'(1)), .BOUND2(MAX_DRAW.y + dist_t'(1))              ) future_draw_coords (
         .x(draw.x), .y(draw.y),
+
         .fwd_x(future_draw.x), .fwd_y(future_draw.y)
     );
 
-    logic signed [DIST_WIDTH-1:0] dividends     [0:PADDLE_COUNT-1][0:12-1];
-    logic signed [DIST_WIDTH-1:0] divisors      [0:PADDLE_COUNT-1][0:12-1];
-
-    dist_t x1 [0:PADDLE_COUNT-1][0:12-1];
-    dist_t y1 [0:PADDLE_COUNT-1][0:12-1];
-    dist_t y2 [0:PADDLE_COUNT-1][0:12-1];
-    
+    logic signed [ DIST_WIDTH - 1 : 0 ] dividends   [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    logic signed [ DIST_WIDTH - 1 : 0 ] divisors    [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    dist_t                              x1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    dist_t                              y1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    dist_t                              y2          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     always_ff @(posedge clk) begin
         for (int k = 0; k < DIVIDE_LATENCY; k++) begin    
             for (int i = 0; i < PADDLE_COUNT; i++) begin // test 0-1, 1-2, 2-3, 3-0, 4-5, 5-6, 6-7, 7-4, 0-4, 1-5, 2-6, 3-7

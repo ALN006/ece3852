@@ -46,6 +46,6 @@ module occlusion_handling_color_mapper
         .red(object_red), .green(object_green), .blue(object_blue)
     );
     always_comb begin : draw_background_if_not_is_object
-        { red, green, blue } = (is_object == 1'b1) ? { object_red, object_green, object_blue} : { {4{draw.x[7] | draw.y[7]}}, 4'b0, 4'b0};   // TODO: put a real bg drawing solution here
+        { red, green, blue } = (is_object == 1'b1) ? { object_red, object_green, object_blue} : { {4{&{draw.x[6:0]} | &{draw.y[6:0]}}}, 4'b0, 4'b0};
     end
 endmodule
