@@ -36,6 +36,7 @@ module ball_surface_future // NOTE: surface is being approximaed as a plane inte
             y: future_surface_wrt_eye_xy.y + ball.center.y,
             z: dist_t'(ball.center.z - dist_t'(ball.radius >> 1))
         };
+        // valid = ((surface_wrt_eye_xy.x - ball.center.x)**2 + (surface_wrt_eye_xy.y - ball.center.y)**2 <= ball.radius**2);//(surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius) && ;
         valid = (surface_wrt_eye_xy.x <= ball.radius) && (surface_wrt_eye_xy.y <= ball.radius);
     end
 endmodule
