@@ -13,14 +13,14 @@ module update_ball_pos_and_scores
 
     cart_coord_t ball_v;
     assign ball_v = '{ 
-        x: ( (( ball.center.x + ball_v_wo_acc_walls.x - ball.radius <= TOP_LEFT.x ) && (ball_v_wo_acc_walls.x < dist_t'(0))) 
-            || (( ball.center.x + ball_v_wo_acc_walls.x + ball.radius >= -TOP_LEFT.x ) && (ball_v_wo_acc_walls.x > dist_t'(0))) ) 
+        x: ( (( ball.center.x - ball.radius <= TOP_LEFT.x ) && (ball_v_wo_acc_walls.x < dist_t'(0))) 
+            || (( ball.center.x + ball.radius >= -TOP_LEFT.x ) && (ball_v_wo_acc_walls.x > dist_t'(0))) ) 
             ? -ball_v_wo_acc_walls.x : ball_v_wo_acc_walls.x,
-        y: ( (( ball.center.y + ball_v_wo_acc_walls.y - ball.radius <= TOP_LEFT.y ) && (ball_v_wo_acc_walls.y < dist_t'(0))) 
-            || (( ball.center.y + ball_v_wo_acc_walls.y + ball.radius >= -TOP_LEFT.y ) && (ball_v_wo_acc_walls.y > dist_t'(0))) ) 
+        y: ( (( ball.center.y - ball.radius <= TOP_LEFT.y ) && (ball_v_wo_acc_walls.y < dist_t'(0))) 
+            || (( ball.center.y + ball.radius >= -TOP_LEFT.y ) && (ball_v_wo_acc_walls.y > dist_t'(0))) ) 
             ? -ball_v_wo_acc_walls.y : ball_v_wo_acc_walls.y,
-        z: ( (( ball.center.z + ball_v_wo_acc_walls.z - ball.radius <= TOP_LEFT.z ) && (ball_v_wo_acc_walls.z < dist_t'(0))) 
-            || (( ball.center.z + ball_v_wo_acc_walls.z + ball.radius >= -TOP_LEFT.z ) && (ball_v_wo_acc_walls.z > dist_t'(0))) ) 
+        z: ( (( ball.center.z - ball.radius <= TOP_LEFT.z ) && (ball_v_wo_acc_walls.z < dist_t'(0))) 
+            || (( ball.center.z + ball.radius >= -TOP_LEFT.z ) && (ball_v_wo_acc_walls.z > dist_t'(0))) ) 
             ? -ball_v_wo_acc_walls.z : ball_v_wo_acc_walls.z
     };
 
