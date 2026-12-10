@@ -74,6 +74,7 @@ module our_logic
         .PADDLE_COUNT(PADDLE_COUNT),
         .BALL_AT_RESTART(BALL_AT_RESTART),
         .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)                                                       ) ball_position_setter (
+        .clk(pix_clk),
         .reset,
         .frame_tick,
         .paddle_top_right_cart,
