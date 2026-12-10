@@ -52,16 +52,17 @@ module paddle_screen_vertices
                 end
                 if (count_clock_cycles == DIST_WIDTH * 2) begin
                     if (count_div_cycles == 7) begin // these changes take effect on the NEXT cycle
-                        count_div_cycles <= '0;
-                        switch_paddle <= ~switch_paddle;
+                        if (switch_paddle) begin
+                            halted <= 1'b1;
+                        end else begin
+                            count_div_cycles <= '0;
+                            switch_paddle <= ~switch_paddle;
+                        end
                     end else begin
                         count_div_cycles <= count_div_cycles + 1;
                     end
                     count_clock_cycles <= '0;
                     req_division <= 1'b1;
-                    if (switch_paddle && count_div_cycles == 7) begin // halted takes effect on the NEXT cycle
-                        halted <= 1'b1;
-                    end
                 end
             end else begin
                 count_clock_cycles <= count_clock_cycles + 1;
