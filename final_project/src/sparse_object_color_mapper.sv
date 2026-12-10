@@ -24,7 +24,7 @@ module sparse_object_color_mapper
         output      logic [COLOR_WIDTH-1:0] red, green, blue,
         output      logic                   paddle_surface_hit, ball_surface_hit
     );
-    logic ball_surface_hit;
+    //logic ball_surface_hit;
     dir_t ball_light_dir, ball_normal_dir;
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -38,7 +38,7 @@ module sparse_object_color_mapper
         .light_dir(ball_light_dir),
         .normal_dir(ball_normal_dir)
     );
-    logic paddle_surface_hit;
+    //logic paddle_surface_hit;
     dir_t paddle_light_dir, paddle_normal_dir;
     dist_t paddle_center_z;
     paddle_surface_brightness #(
