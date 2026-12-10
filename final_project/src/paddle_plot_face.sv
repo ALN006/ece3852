@@ -15,14 +15,7 @@ module paddle_plot_face
     localparam int LOOKAHEAD = DIVIDE_LATENCY + EXTRA_PIPELINE_STAGES;
 
     dist_t future_draw_y;
-    forward_index_2d #(
-        .INDEX_1D(dist_t),
-        .LOOKAHEAD(LOOKAHEAD),
-        .BOUND1(MAX_DRAW.x + dist_t'(1)), .BOUND2(MAX_DRAW.y + dist_t'(1))              ) future_draw_coords (
-        .x(draw.x), .y(draw.y),
-
-        .fwd_x(), .fwd_y(future_draw_y)
-    );
+    assign future_draw_y = (draw.x > 640 && draw.y < 480) ? draw.y + 1 : draw.y;
 
     logic signed [ 2 * DIST_WIDTH - 1 : 0 ] dividends   [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     logic signed [ 2 * DIST_WIDTH - 1 : 0 ] divisors    [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
