@@ -63,8 +63,8 @@ module sparse_object_color_mapper
     logic [COLOR_WIDTH-1:0] saturated_red, saturated_green, saturated_blue;
     always_comb begin
         case({ball_surface_hit, paddle_surface_hit, paddle_center_z > ball.center.z}) 
-            3'b000: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {12'h0A0,    16'hAAAA   };
-            3'b001: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {12'h0A0,    16'hAAAA   };
+            3'b000: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {12'h0A0, 16'hAAAA, 16'hAAAA  };
+            3'b001: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {12'h0A0, 16'hAAAA, 16'hAAAA  };
             3'b010: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {PADDLE_RED,  PADDLE_GREEN,   PADDLE_BLUE,    paddle_light_dir,   paddle_normal_dir   };
             3'b011: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {PADDLE_RED,  PADDLE_GREEN,   PADDLE_BLUE,    paddle_light_dir,   paddle_normal_dir   };
             3'b100: {saturated_red, saturated_green, saturated_blue, light_dir, normal_dir} = {BALL_RED,    BALL_GREEN,     BALL_BLUE,      ball_light_dir,     ball_normal_dir     };
