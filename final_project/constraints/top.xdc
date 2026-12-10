@@ -25,9 +25,9 @@ set_property -dict {PACKAGE_PIN E14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_
 set_property -dict {PACKAGE_PIN H18 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][0]}]
 set_property -dict {PACKAGE_PIN G18 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][1]}]
 set_property -dict {PACKAGE_PIN K14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][2]}]
-set_property -dict {PACKAGE_PIN J15 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][3]}]
-set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][4]}]
-set_property -dict {PACKAGE_PIN H17 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][5]}]
+set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][3]}]
+set_property -dict {PACKAGE_PIN H17 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][4]}]
+set_property -dict {PACKAGE_PIN K16 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][5]}]
 
 # On-board LEDs
 set_property -dict {PACKAGE_PIN C13 IOSTANDARD LVCMOS33} [get_ports {led[0]}]
