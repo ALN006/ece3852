@@ -52,12 +52,21 @@ package geometry_pkg;
         angle_t phi;    
     } polar_coord_t;
 
+    typedef struct packed {
+        angle_t theta;
+        angle_t phi;    
+    } dir_t;
+
     function automatic cart_coord_t polar_to_cart(polar_coord_t a);
         return '{
             x: cosp(.angle(a.theta), .distance(sinp( .angle(a.phi), .distance(a.radius)))),
             y: sinp(.angle(a.theta), .distance(sinp( .angle(a.phi), .distance(a.radius)))),
             z: cosp(.angle(a.phi), .distance(a.radius))
         };
+    endfunction
+
+    function automatic dot_t dot_dir( dir_t a, dir_t b);
+        return sin(a.phi) * dist_t'(dist_sq_t'(sin(b.phi) * cos(a.theta - b.theta)) >>> UNIT_SHIFT) + cos(a.phi) * cos(b.phi);
     endfunction
 
     // TODO: experiment and see if these are reasonable values

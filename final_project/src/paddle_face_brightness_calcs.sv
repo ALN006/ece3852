@@ -2,8 +2,7 @@
 /* verilator lint_off WIDTHEXPAND */
 module paddle_face_brightness_calcs
     import geometry_pkg::*;
-    #(  parameter   int             LOG_MAX_BRIGHTNESS_SQRT                 = UNIT_SHIFT, 
-        parameter   cart_coord_t    LIGHT_ORIGIN                            = '{ default: '1 },
+    #(  parameter   cart_coord_t    LIGHT_ORIGIN                            = '{ default: '1 },
         parameter   int             PADDLE_COUNT                            = 2, 
         parameter   int             SEARCH_LATENCY                          = 9                    )(
         input       logic           clk,
@@ -34,13 +33,9 @@ module paddle_face_brightness_calcs
                     paddle <= (face == 5) ? paddle + 1 : paddle;
                 end
                 face    <= (face < 5) ? face + 1 : '0;
-                brightnesses[paddle][face] <= -dot(
-                    polar_to_cart('{
-                            radius: 1 << LOG_MAX_BRIGHTNESS_SQRT,
-                            theta:  light_theta[paddle][face],
-                            phi:    light_phi[paddle][face]
-                        }), 
-                    polar_to_cart(paddle_normals[paddle][face])
+                brightnesses[paddle][face] <= -dot_dir(
+                    '{ theta: light_theta[paddle][face],            phi: light_phi[paddle][face]}, 
+                    '{ theta: paddle_normals[paddle][face].theta,   phi: paddle_normals[paddle][face].phi}
                 );
             end else begin 
                 search <= (search_timing_reg[ SEARCH_LATENCY - 1 ] == 1'b1) ? search + 1 : search;

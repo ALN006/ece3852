@@ -1,8 +1,7 @@
 // TODO: need to do some timing analysis on this module
 module ball_surface_brightness
     import geometry_pkg::*;
-    #(  parameter   int                     LOG_EYE_DISTANCE                        = 10,
-        parameter   int                     LOG_MAX_BRIGHTNESS_SQRT                 = UNIT_SHIFT, 
+    #(  parameter   int                     LOG_EYE_DISTANCE                        = 10, 
         parameter   cart_coord_2d_t         MAX_DRAW                                = '{ x: dist_t'(1024), y: dist_t'(1024) },
         parameter   cart_coord_t            LIGHT_ORIGIN                            = '{ default: '1 }                          )( 
         input       logic                   pix_clk,                                // TODO: make sure this slow clock is ok    
@@ -12,7 +11,7 @@ module ball_surface_brightness
         output      dot_t                   brightness
     );
     localparam  int     SEARCH_LATENCY                          = 9;
-    localparam  int     EXTRA_PIPELINE_STAGES                   = 2; // light/normal vec reg, brightness reg
+    localparam  int     EXTRA_PIPELINE_STAGES                   = 1; // light/normal vec reg, brightness reg
     localparam  int     LANE_SEL_VAR_WIDTH                      = (SEARCH_LATENCY > 1) ? $clog2(SEARCH_LATENCY) : 1; 
     localparam  int     LOOKAHEAD                               = 2*SEARCH_LATENCY + EXTRA_PIPELINE_STAGES;               
     cart_coord_t    future_surface;
@@ -28,15 +27,13 @@ module ball_surface_brightness
     );
 
     logic [ LANE_SEL_VAR_WIDTH - 1 : 0 ] lane, lane_rd;
-    always_ff @( posedge pix_clk ) lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0; // TODO: consider adding a reset for sim
-
-    cart_coord_t light_vec, normal_vec;
     always_ff @( posedge pix_clk ) begin : output_pipeline
+        lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0; 
         lane_rd <= lane;
-        light_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: light_theta[lane_rd], phi: light_phi[lane_rd]});
-        normal_vec <= polar_to_cart('{ radius: 1 << LOG_MAX_BRIGHTNESS_SQRT, theta: normal_theta[lane_rd], phi: normal_phi[lane_rd]});
-
-        brightness <= -dot(light_vec, normal_vec);
+        brightness <= -dot_dir(
+            '{theta: light_theta[lane_rd], phi: light_phi[lane_rd]}, 
+            '{theta: normal_theta[lane_rd], phi: normal_phi[lane_rd]}
+        );
     end
 
     cart_coord_t    destination     [ 0 : SEARCH_LATENCY - 1 ];  

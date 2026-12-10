@@ -1,7 +1,6 @@
 module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**LOG_EYE_DISTANCE + TOP_LEFT.z)
     import geometry_pkg::*;
     #(  parameter   int             LOG_EYE_DISTANCE        = 10,
-        parameter   int             LOG_MAX_BRIGHTNESS_SQRT = UNIT_SHIFT,
         parameter   cart_coord_2d_t MAX_DRAW                = '{ x: dist_t'(1024), y: dist_t'(1024) },
         parameter   cart_coord_t    LIGHT_ORIGIN            = '{ default: '1 },
         parameter   int             PADDLE_COUNT            = 2                                         )(
@@ -45,7 +44,6 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
 
     dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];
     paddle_face_brightness_calcs #(
-        .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
         .LIGHT_ORIGIN(LIGHT_ORIGIN),
         .PADDLE_COUNT(PADDLE_COUNT),
         .SEARCH_LATENCY()
