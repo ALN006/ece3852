@@ -92,6 +92,7 @@ module our_logic
         .ANGLE_BUTTON_INCR(ANGLE_BUTTON_INCR)                                                               ) paddle_position_setter (
         .reset,
         .frame_tick,
+        .clk(pix_clk),
         .buttons,
 
         .paddle_top_right
