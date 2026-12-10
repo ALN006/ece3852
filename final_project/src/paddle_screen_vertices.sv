@@ -6,7 +6,7 @@ module paddle_screen_vertices
         parameter   int             PADDLE_COUNT        = 2          )(
         input       logic           clk,
         input       polar_coord_t   vertices        [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
-        input       cart_coord_2d_t eye_xy,
+        input       cart_coord_t    eye,
         input       logic           frame_tick,
 
         output      cart_coord_2d_t screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ]
@@ -14,23 +14,19 @@ module paddle_screen_vertices
     cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
         for (int j = 0; j < 8; j++) begin 
-            vertices_wrt_eye[i][j] =  trunc_sub(vertices[i][j] , '{
-                x: eye_xy.x,
-                y: eye_xy.y,
-                z: TOP_LEFT.z - dist_t'(1 << LOG_EYE_DISTANCE)            
-            });
+            vertices_wrt_eye[i][j] =  trunc_sub(vertices[i][j] , eye);
         end
     end
 
-    int count_clock_cycles;
-    logic [2:0] count_div_cycles; // not really distances, just here to make logic sizes more symmetric
-    logic switch_paddle;
-    logic send_x;
-    logic req_division;
-    logic last_frame_tick;
-    dist_t vertices_wrt_eye_in;
-    dist_t vertices_wrt_eye_z;
-    logic halted;
+    int             count_clock_cycles;
+    logic [ 2 : 0 ] count_div_cycles; // not really distances, just here to make logic sizes more symmetric
+    logic           switch_paddle;
+    logic           send_x;
+    logic           req_division;
+    logic           last_frame_tick;
+    dist_t          vertices_wrt_eye_in;
+    dist_t          vertices_wrt_eye_z;
+    logic           halted;
 
     always_ff @(posedge clk) begin
         if (~last_frame_tick && frame_tick && halted) begin
@@ -79,7 +75,7 @@ module paddle_screen_vertices
         .INPUT_WIDTH(DIST_WIDTH*2)
     ) paddle_division_x (
         .dividend(vertices_wrt_eye_in * dist_t'(1 << LOG_EYE_DISTANCE)),
-        .divisor((DIST_WIDTH*2)'(vertices_wrt_eye_z)),
+        .divisor(dist_sq_t'(vertices_wrt_eye_z)),
         .clk,
         .req(req_division),
         .rst_n(1'b1), // TODO: consider passing a real signal
