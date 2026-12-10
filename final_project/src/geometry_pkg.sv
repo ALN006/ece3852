@@ -15,7 +15,7 @@ package geometry_pkg;
     localparam  cart_coord_t TOP_LEFT = '{
         x: dist_t'(-320),
         y: dist_t'(-240),
-        z: dist_t'(-240)
+        z: dist_t'(-320)
     };
 
     function automatic cart_coord_t trunc_add(cart_coord_t a, cart_coord_t b);
