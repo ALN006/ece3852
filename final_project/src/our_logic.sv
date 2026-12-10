@@ -38,7 +38,7 @@ module our_logic
         .BALL_RED(BALL_RED), .BALL_GREEN(BALL_GREEN), .BALL_BLUE(BALL_BLUE)                                 ) draw_logic (
         .pix_clk,
         .ball,
-        .vertices(paddle_vertices),
+        .paddle_vertices,
         .paddle_surface_center,
         .paddle_normals,
         .draw,

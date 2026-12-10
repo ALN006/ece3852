@@ -14,7 +14,7 @@ module occlusion_handling_color_mapper
         parameter   logic [ COLOR_WIDTH - 1 : 0 ]   BALL_BLUE               = '1                                          )( 
         input       logic                           pix_clk,    // probably all logic here should run on pix_clk
         input       cart_coord_2d_t                 draw,
-        input       polar_coord_t                   vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       polar_coord_t                   paddle_vertices         [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       polar_coord_t                   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       polar_coord_t                   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       sphere_t                        ball,
@@ -36,7 +36,7 @@ module occlusion_handling_color_mapper
     ) draw_objects (
         .pix_clk, //.reset,
         .draw,
-        .vertices,
+        .paddle_vertices,
         .paddle_surface_center,
         .paddle_normals,
         .ball,

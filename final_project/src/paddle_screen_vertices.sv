@@ -5,7 +5,7 @@ module paddle_screen_vertices
     #(  parameter   int             LOG_EYE_DISTANCE    = 10,
         parameter   int             PADDLE_COUNT        = 2          )(
         input       logic           clk,
-        input       polar_coord_t   vertices        [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       polar_coord_t   paddle_vertices        [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_t    eye,
         input       logic           frame_tick,
 
@@ -21,7 +21,7 @@ module paddle_screen_vertices
     dist_t          vertices_wrt_eye_z;
 
     cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
-    always_comb vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(vertices[switch_paddle][count_div_cycles]), eye);
+    always_comb vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(paddle_vertices[switch_paddle][count_div_cycles]), eye);
 
     always_ff @(posedge clk) begin
         if (~last_frame_tick && frame_tick) begin
