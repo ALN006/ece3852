@@ -11,12 +11,10 @@ module paddle_screen_vertices
 
         output      cart_coord_2d_t screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ]
     );
-    int             count_clock_cycles;
     logic [ 2 : 0 ] count_div_cycles; // not really distances, just here to make logic sizes more symmetric
     logic           switch_paddle;
     logic           send_x;
     logic           req_division;
-    logic           last_frame_tick;
     dist_t          vertices_wrt_eye_in;
     dist_t          vertices_wrt_eye_z;
 
@@ -24,8 +22,9 @@ module paddle_screen_vertices
     always_comb vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(paddle_vertices[switch_paddle][count_div_cycles]), eye);
 
     always_ff @(posedge clk) begin
-        if (~last_frame_tick && frame_tick) begin
-            {switch_paddle, req_division, send_x, count_div_cycles} <= '0;
+        if (frame_tick) begin
+            {switch_paddle, send_x, count_div_cycles} <= '0;
+            req_division <= '1;
         end else begin
             if (divider_done && ~divider_busy) begin
                 vertices_wrt_eye_z <= vertices_wrt_eye[switch_paddle][count_div_cycles].z;
@@ -39,23 +38,18 @@ module paddle_screen_vertices
                     screen_vertices[switch_paddle][count_div_cycles].y <= dist_t'(screen_vertices_out);
 
                     send_x <= 1'b1;
+                end else begin
+                    count_div_cycles <= count_div_cycles + 1;
                 end
-                if (count_clock_cycles == DIST_WIDTH * 2) begin
-                    if (count_div_cycles == 7) begin // these changes take effect on the NEXT cycle
-                        switch_paddle <= ~switch_paddle;
-                        count_div_cycles <= '0;
-                    end else begin
-                        count_div_cycles <= count_div_cycles + 1;
-                    end
-                    count_clock_cycles <= '0;
-                    req_division <= 1'b1;
+                if (count_div_cycles == 7) begin // these changes take effect on the NEXT cycle
+                    switch_paddle <= ~switch_paddle;
+                    count_div_cycles <= '0;
                 end
+                req_division <= 1'b1;
             end else begin
-                count_clock_cycles <= count_clock_cycles + 1;
                 req_division <= 1'b0;
             end
         end
-        last_frame_tick <= frame_tick;
     end
     
     logic divider_done;

@@ -46,7 +46,7 @@ module paddle_plot_face
 
 
     // assign done = ((individual_done == '1) && (busy == '0)); // check if every division is done
-    logic [DIST_WIDTH-1:0] quotients [0:PADDLE_COUNT-1][0:12-1];
+    logic signed [DIST_WIDTH-1:0] quotients [0:PADDLE_COUNT-1][0:12-1];
     
     dist_t shift_division;
     logic req_division;
@@ -83,6 +83,7 @@ module paddle_plot_face
                 end
             end
             first_cycle <= 1'b0;
+            count_cycles <= count_cycles + (count_cycles != DIST_WIDTH*2);
         end
     end
 
