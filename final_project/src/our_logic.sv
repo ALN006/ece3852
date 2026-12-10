@@ -47,7 +47,7 @@ module our_logic
         .red, .green, .blue 
     ); 
     polar_coord_t   paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
-    cart_coord_t    paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
+    polar_coord_t   paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
     cart_coord_t    paddle_center               [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_theta_dir    [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_phi_dir      [ 0 : PADDLE_COUNT - 1 ];

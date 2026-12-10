@@ -9,7 +9,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         input       cart_coord_2d_t draw,
         input       cart_coord_t    vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t eye_xy,
-        input       cart_coord_t    paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
+        input       polar_coord_t   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         input       polar_coord_t   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         output      logic           valid,
         output      dot_t           brightness,
@@ -23,7 +23,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
             for (int j = 0; j < 6; j++) begin
                 if (plot_face[i][j]) begin // the definition of plot_face should restrict it to ONLY have 1 entry be true per paddle
                     brightness <= brightnesses[i][j];
-                    paddle_center_z <= paddle_surface_center[i][j].z;
+                    paddle_center_z <= paddle_surface_center_cart[i][j].z;
                 end
             end
         end
@@ -42,7 +42,8 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         .plot_face
     );
 
-    dot_t brightnesses [0:PADDLE_COUNT-1][0:6-1];
+    dot_t           brightnesses                [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
+    cart_coord_t    paddle_surface_center_cart  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
     paddle_face_brightness_calcs #(
         .LIGHT_ORIGIN(LIGHT_ORIGIN),
         .PADDLE_COUNT(PADDLE_COUNT),
@@ -53,6 +54,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         .paddle_surface_center,
         .paddle_normals,
 
+        .paddle_surface_center_cart,
         .brightnesses
     );
 

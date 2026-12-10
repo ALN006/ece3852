@@ -3,7 +3,7 @@ module paddle_centers
     #(  parameter   int             PADDLE_COUNT                                                    = 2  )(
         input       polar_coord_t   paddle_top_right        [ 0 : PADDLE_COUNT - 1 ],
         output      cart_coord_t    paddle_center           [ 0 : PADDLE_COUNT - 1 ],
-        output      cart_coord_t    paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] // front, left, up, right, down, back
+        output      polar_coord_t   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] // front, left, up, right, down, back
     );
     dist_t          lr_face_radius      [ 0 : PADDLE_COUNT - 1 ];
     dist_t          ud_face_radius      [ 0 : PADDLE_COUNT - 1 ];
@@ -42,35 +42,35 @@ module paddle_centers
             phi:    paddle_top_right[i].phi      + PADDLE_HALF_PHI_OFFSET
         };
         paddle_center[i] = polar_to_cart(paddle_center_polar[i]);
-        paddle_surface_center[i][0] = polar_to_cart('{
-                radius: front_face_radius[i],
-                theta:  paddle_center_polar[i].theta,
-                phi:    paddle_center_polar[i].phi
-            });
-        paddle_surface_center[i][1] = polar_to_cart('{
-                radius: lr_face_radius[i],
-                theta:  paddle_center_polar[i].theta + PADDLE_HALF_THETA_OFFSET,
-                phi:    paddle_center_polar[i].phi
-            });
-        paddle_surface_center[i][2] = polar_to_cart('{
-                radius: ud_face_radius[i],
-                theta:  paddle_center_polar[i].theta,
-                phi:    paddle_center_polar[i].phi - PADDLE_HALF_PHI_OFFSET
-            });
-        paddle_surface_center[i][3] = polar_to_cart('{
-                radius: lr_face_radius[i],
-                theta:  paddle_center_polar[i].theta - PADDLE_HALF_THETA_OFFSET,
-                phi:    paddle_center_polar[i].phi
-            });
-        paddle_surface_center[i][4] = polar_to_cart('{
-                radius: ud_face_radius[i],
-                theta:  paddle_center_polar[i].theta,
-                phi:    paddle_center_polar[i].phi + PADDLE_HALF_PHI_OFFSET
-            });
-        paddle_surface_center[i][5] = polar_to_cart('{
-                radius: back_face_radius[i],
-                theta:  paddle_center_polar[i].theta,
-                phi:    paddle_center_polar[i].phi
-            });
+        paddle_surface_center[i][0] = '{
+            radius: front_face_radius[i],
+            theta:  paddle_center_polar[i].theta,
+            phi:    paddle_center_polar[i].phi
+        };
+        paddle_surface_center[i][1] = '{
+            radius: lr_face_radius[i],
+            theta:  paddle_center_polar[i].theta + PADDLE_HALF_THETA_OFFSET,
+            phi:    paddle_center_polar[i].phi
+        };
+        paddle_surface_center[i][2] = '{
+            radius: ud_face_radius[i],
+            theta:  paddle_center_polar[i].theta,
+            phi:    paddle_center_polar[i].phi - PADDLE_HALF_PHI_OFFSET
+        };
+        paddle_surface_center[i][3] = '{
+            radius: lr_face_radius[i],
+            theta:  paddle_center_polar[i].theta - PADDLE_HALF_THETA_OFFSET,
+            phi:    paddle_center_polar[i].phi
+        };
+        paddle_surface_center[i][4] = '{
+            radius: ud_face_radius[i],
+            theta:  paddle_center_polar[i].theta,
+            phi:    paddle_center_polar[i].phi + PADDLE_HALF_PHI_OFFSET
+        };
+        paddle_surface_center[i][5] = '{
+            radius: back_face_radius[i],
+            theta:  paddle_center_polar[i].theta,
+            phi:    paddle_center_polar[i].phi
+        };
     end
 endmodule

@@ -7,10 +7,11 @@ module paddle_face_brightness_calcs
         parameter   int             SEARCH_LATENCY                          = 9                    )(
         input       logic           clk,
         input       logic           frame_tick,
-        input       cart_coord_t    paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
-        input       polar_coord_t   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
+        input       polar_coord_t   paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
+        input       polar_coord_t   paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
         
-        output      dot_t           brightnesses            [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]
+        output      dot_t           brightnesses                [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
+        output      cart_coord_t    paddle_surface_center_cart  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]
     );
     localparam int TOTAL_PADDLE_FACES   = PADDLE_COUNT * 6;
     // localparam int TOTAL_SEARCH_LATENCY = TOTAL_PADDLE_FACES * SEARCH_LATENCY;
@@ -47,17 +48,18 @@ module paddle_face_brightness_calcs
                     end else begin 
                         paddle <= (face == 5) ? paddle + 1 : paddle;
                     end
-                    face    <= (face < 5) ? face + 1 : '0;
+                    face  <= (face < 5) ? face + 1 : '0;
+                    paddle_surface_center_cart[paddle][face] <= polar_to_cart(paddle_surface_center[paddle][face]);
                 end
             end
         end
     end
 
-    logic [ SEARCH_LATENCY - 1: 0 ] search_timing_reg; // TODO: check timing here
+    logic [ SEARCH_LATENCY : 0 ] search_timing_reg; // TODO: check timing here
     always_ff @(posedge clk) if ( frame_tick == 1'b1 ) begin 
-            search_timing_reg <= { 1'b1, (SEARCH_LATENCY - 1)'(0) };
+            search_timing_reg <= { 1'b1, (SEARCH_LATENCY)'(0) };
         end else begin
-            search_timing_reg <= { search_timing_reg[0], search_timing_reg[ SEARCH_LATENCY - 1 : 1 ] };
+            search_timing_reg <= { search_timing_reg[0], search_timing_reg[ SEARCH_LATENCY : 1 ] };
         end
 
     angle_t found_phi, found_theta;
@@ -68,8 +70,8 @@ module paddle_face_brightness_calcs
         .PHI_UPPER_BOUND(angle_t'(PI + (PI - 1)))          ) find_paddle_lighting (
         .clk,
         .origin(LIGHT_ORIGIN),
-        .destination(paddle_surface_center[paddle][face]), // front, left, up, right, down, back
-        .search_tick(search_timing_reg[ SEARCH_LATENCY - 1 ]),
+        .destination(paddle_surface_center_cart[paddle][face]), // front, left, up, right, down, back
+        .search_tick(search_timing_reg[ SEARCH_LATENCY ]),
 
         .theta(found_theta),
         .phi(found_phi)

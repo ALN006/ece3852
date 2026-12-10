@@ -15,11 +15,10 @@ module occlusion_handling_color_mapper
         input       logic                           pix_clk,    // probably all logic here should run on pix_clk
         input       cart_coord_2d_t                 draw,
         input       cart_coord_t                    vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
-        input       cart_coord_t                    paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
+        input       polar_coord_t                   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       polar_coord_t                   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       sphere_t                        ball,
         input       logic                           frame_tick,
-        // input       logic                           reset,
         output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue
     );
     logic is_object;
