@@ -22,8 +22,8 @@ module paddle_screen_vertices
     logic           halted;
 
     cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
-    assign vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(vertices[switch_paddle][count_div_cycles]), eye);
-    
+    always_comb vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(vertices[switch_paddle][count_div_cycles]), eye);
+
     always_ff @(posedge clk) begin
         if (~last_frame_tick && frame_tick && halted) begin
             {switch_paddle, req_division, send_x, count_div_cycles, halted} <= '0;
