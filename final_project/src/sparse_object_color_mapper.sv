@@ -58,14 +58,14 @@ module sparse_object_color_mapper
         .normal_dir(paddle_normal_dir),
         .paddle_center_z
     );
-    assign is_object = 1'b0 | paddle_surface_hit;
+    assign is_object = ball_surface_hit | paddle_surface_hit;
 
     dir_t light_dir, normal_dir;
     dot_t brightness;
     logic drawing_ball;
     logic [COLOR_WIDTH-1:0] saturated_red, saturated_green, saturated_blue;
     always_comb begin 
-        if ((1'b0 & paddle_surface_hit) == 1'b1) begin 
+        if (ball_surface_hit & paddle_surface_hit) == 1'b1) begin 
             if ((paddle_center_z > ball.center.z) == 1'b1) begin 
                 { light_dir, normal_dir } = {ball_light_dir,  ball_normal_dir};
                 drawing_ball = 1'b1;
@@ -74,7 +74,7 @@ module sparse_object_color_mapper
                 drawing_ball = 1'b0;
             end
         end else begin 
-            if (1'b0 == 1'b1) begin
+            if (ball_surface_hit == 1'b1) begin
                 { light_dir, normal_dir } = {ball_light_dir,  ball_normal_dir};
                 drawing_ball = 1'b1;
             end else begin 
