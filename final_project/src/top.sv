@@ -6,15 +6,19 @@ module top
         input       logic [ 6   - 1 : 0 ]   buttons [ 0 : PADDLE_COUNT  - 1 ], 
         output      logic                   hdmi_tmds_clk_n,
         output      logic                   hdmi_tmds_clk_p,
-        output      logic [2:0]             hdmi_tmds_data_n,
-        output      logic [2:0]             hdmi_tmds_data_p,
-        output      logic [ 7       : 0 ]  hex_seg_left,
-	    output      logic [ 3       : 0 ]  hex_grid_left,
-	    output      logic [ 7       : 0 ]  hex_seg_right,
-	    output      logic [ 3       : 0 ]  hex_grid_right
-        // TODO: check if HDMI outputs belong here
-        // TODO: consider adding LEDs 
+        output      logic [ 2       : 0 ]   hdmi_tmds_data_n,
+        output      logic [ 2       : 0 ]   hdmi_tmds_data_p,
+        output      logic [ 7       : 0 ]   hex_seg_left,
+	    output      logic [ 3       : 0 ]   hex_grid_left,
+	    output      logic [ 7       : 0 ]   hex_seg_right,
+	    output      logic [ 3       : 0 ]   hex_grid_right,
+        output      logic [ 15      : 0 ]   led
     ); 
+    always_comb for ( int paddle = 0; paddle < PADDLE_COUNT; paddle++ ) begin 
+            for ( int button = 0;  button < 5; button++ ) begin 
+                led[ paddle * 6 + button ] = buttons[paddle][button];
+            end
+        end 
     logic locked;
     logic clk_10Mhz, clk_25MHz, clk_125MHz;
     clk_wiz_0 clk_wiz (

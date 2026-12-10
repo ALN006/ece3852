@@ -17,9 +17,9 @@ set_property IOSTANDARD LVCMOS25 [get_ports reset]
 set_property -dict {PACKAGE_PIN F14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][0]}]
 set_property -dict {PACKAGE_PIN F15 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][1]}]
 set_property -dict {PACKAGE_PIN H13 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][2]}]
-set_property -dict {PACKAGE_PIN H14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][3]}]
-set_property -dict {PACKAGE_PIN J13 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][4]}]
-set_property -dict {PACKAGE_PIN J14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][5]}]
+set_property -dict {PACKAGE_PIN J13 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][3]}]
+set_property -dict {PACKAGE_PIN J14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][4]}]
+set_property -dict {PACKAGE_PIN E14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[0][5]}]
 
 # Paddle 1 : PMOD B
 set_property -dict {PACKAGE_PIN H18 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][0]}]
@@ -28,6 +28,24 @@ set_property -dict {PACKAGE_PIN K14 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_
 set_property -dict {PACKAGE_PIN J15 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][3]}]
 set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][4]}]
 set_property -dict {PACKAGE_PIN H17 IOSTANDARD LVCMOS33 PULLTYPE PULLDOWN} [get_ports {buttons[1][5]}]
+
+# On-board LEDs
+set_property -dict {PACKAGE_PIN C13 IOSTANDARD LVCMOS33} [get_ports {led[0]}]
+set_property -dict {PACKAGE_PIN C14 IOSTANDARD LVCMOS33} [get_ports {led[1]}]
+set_property -dict {PACKAGE_PIN D14 IOSTANDARD LVCMOS33} [get_ports {led[2]}]
+set_property -dict {PACKAGE_PIN D15 IOSTANDARD LVCMOS33} [get_ports {led[3]}]
+set_property -dict {PACKAGE_PIN D16 IOSTANDARD LVCMOS33} [get_ports {led[4]}]
+set_property -dict {PACKAGE_PIN F18 IOSTANDARD LVCMOS33} [get_ports {led[5]}]
+set_property -dict {PACKAGE_PIN E17 IOSTANDARD LVCMOS33} [get_ports {led[6]}]
+set_property -dict {PACKAGE_PIN D17 IOSTANDARD LVCMOS33} [get_ports {led[7]}]
+set_property -dict {PACKAGE_PIN C17 IOSTANDARD LVCMOS33} [get_ports {led[8]}]
+set_property -dict {PACKAGE_PIN B18 IOSTANDARD LVCMOS33} [get_ports {led[9]}]
+set_property -dict {PACKAGE_PIN A17 IOSTANDARD LVCMOS33} [get_ports {led[10]}]
+set_property -dict {PACKAGE_PIN B17 IOSTANDARD LVCMOS33} [get_ports {led[11]}]
+set_property -dict {PACKAGE_PIN C18 IOSTANDARD LVCMOS33} [get_ports {led[12]}]
+set_property -dict {PACKAGE_PIN D18 IOSTANDARD LVCMOS33} [get_ports {led[13]}]
+set_property -dict {PACKAGE_PIN E18 IOSTANDARD LVCMOS33} [get_ports {led[14]}]
+set_property -dict {PACKAGE_PIN G17 IOSTANDARD LVCMOS33} [get_ports {led[15]}]
 
 ## ---- On-board HDMI TX (TMDS_33) ------------------------------------------
 #HDMI Signals
