@@ -124,7 +124,7 @@ module paddle_plot_face
     always_comb begin
         for (int i = 0; i < PADDLE_COUNT; i++) begin // TODO: consider negative radius & claude's fix
             for (int j = 0; j < 6; j++) begin
-                if (paddle_normals.radius > 0) begin
+                if (paddle_normals[i][j].radius > 0) begin
                     consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
                 end else begin
                     consider_face[i][j] = ((3  * HALF_PI <= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi <= HALF_PI)) ? 1'b1 : 1'b0;
