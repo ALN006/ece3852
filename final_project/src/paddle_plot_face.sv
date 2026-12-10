@@ -32,22 +32,24 @@ module paddle_plot_face
     always_ff @(posedge clk) begin : calc_x_offsets_to_intersection_point_on_edge  
         for (int i = 0; i < PADDLE_COUNT; i++) begin // test 0-1, 1-2, 2-3, 3-0, 4-5, 5-6, 6-7, 7-4, 0-4, 1-5, 2-6, 3-7
             for (int j = 0; j < 8; j++) begin
-                // define vertex connections of inner rectangle
-                dividends[i][j] <= ((2*DIST_WIDTH)'(screen_vertices[i][(j+1)%4 + j/4].x) - (2*DIST_WIDTH)'(screen_vertices[i][j].x)) * ((2*DIST_WIDTH)'(future_draw_y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y));
-                divisors[i][j] <= (2*DIST_WIDTH)'(screen_vertices[i][(j+1)%4 + j/4].y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y);
-                
-                x1[i][j] <= screen_vertices[i][j].x;
-                y1[i][j] <= screen_vertices[i][j].y;
-                y2[i][j] <= screen_vertices[i][(j+1)%4 + j/4].y;
+                if (draw.x == 640) begin    
+                    // define vertex connections of inner rectangle
+                    dividends[i][j] <= ((2*DIST_WIDTH)'(screen_vertices[i][(j+1)%4 + j/4].x) - (2*DIST_WIDTH)'(screen_vertices[i][j].x)) * ((2*DIST_WIDTH)'(future_draw_y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y));
+                    divisors[i][j] <= (2*DIST_WIDTH)'(screen_vertices[i][(j+1)%4 + j/4].y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y);
+                    
+                    x1[i][j] <= screen_vertices[i][j].x;
+                    y1[i][j] <= screen_vertices[i][j].y;
+                    y2[i][j] <= screen_vertices[i][(j+1)%4 + j/4].y;
 
-                if (j < 4) begin
-                    // define connections between inner and outer rectangle vertices
-                    dividends[i][j+8] <= ((2*DIST_WIDTH)'(screen_vertices[i][j+4].x) - (2*DIST_WIDTH)'(screen_vertices[i][j].x)) * ((2*DIST_WIDTH)'(future_draw_y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y));
-                    divisors[i][j+8] <= (2*DIST_WIDTH)'(screen_vertices[i][j+4].y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y);
+                    if (j < 4) begin
+                        // define connections between inner and outer rectangle vertices
+                        dividends[i][j+8] <= ((2*DIST_WIDTH)'(screen_vertices[i][j+4].x) - (2*DIST_WIDTH)'(screen_vertices[i][j].x)) * ((2*DIST_WIDTH)'(future_draw_y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y));
+                        divisors[i][j+8] <= (2*DIST_WIDTH)'(screen_vertices[i][j+4].y) - (2*DIST_WIDTH)'(screen_vertices[i][j].y);
 
-                    x1[i][j+8] <= screen_vertices[i][j].x;
-                    y1[i][j+8] <= screen_vertices[i][j].y;
-                    y2[i][j+8] <= screen_vertices[i][j+4].y;
+                        x1[i][j+8] <= screen_vertices[i][j].x;
+                        y1[i][j+8] <= screen_vertices[i][j].y;
+                        y2[i][j+8] <= screen_vertices[i][j+4].y;
+                    end
                 end
             end
         end
@@ -164,4 +166,7 @@ module paddle_plot_face
         end
     end
 endmodule
+
+// do the LUT counts change???
+
 /* verilator lint_on PINCONNECTEMPTY */
