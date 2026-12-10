@@ -122,7 +122,7 @@ module paddle_plot_face
 
     logic consider_face [0:PADDLE_COUNT-1][0:6-1];
     always_comb begin
-        for (int i = 0; i < PADDLE_COUNT; i++) begin
+        for (int i = 0; i < PADDLE_COUNT; i++) begin // TODO: consider negative radius & claude's fix
             for (int j = 0; j < 6; j++) consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
             // lines_intercepted handle the pipelining, plot_face will thus be assessed within the scope of the pipeline
             if (consider_face[i][0] && (lines_intercepted[i][0] ^ lines_intercepted[i][1] ^ lines_intercepted[i][2] ^ lines_intercepted[i][3])) begin

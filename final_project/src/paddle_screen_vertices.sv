@@ -19,14 +19,13 @@ module paddle_screen_vertices
     logic           last_frame_tick;
     dist_t          vertices_wrt_eye_in;
     dist_t          vertices_wrt_eye_z;
-    logic           halted;
 
     cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     always_comb vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(vertices[switch_paddle][count_div_cycles]), eye);
 
     always_ff @(posedge clk) begin
-        if (~last_frame_tick && frame_tick && halted) begin
-            {switch_paddle, req_division, send_x, count_div_cycles, halted} <= '0;
+        if (~last_frame_tick && frame_tick) begin
+            {switch_paddle, req_division, send_x, count_div_cycles} <= '0;
         end else begin
             if (divider_done && ~divider_busy) begin
                 vertices_wrt_eye_z <= vertices_wrt_eye[switch_paddle][count_div_cycles].z;
@@ -43,12 +42,8 @@ module paddle_screen_vertices
                 end
                 if (count_clock_cycles == DIST_WIDTH * 2) begin
                     if (count_div_cycles == 7) begin // these changes take effect on the NEXT cycle
-                        if (switch_paddle) begin
-                            halted <= 1'b1;
-                        end else begin
-                            count_div_cycles <= '0;
-                            switch_paddle <= ~switch_paddle;
-                        end
+                        switch_paddle <= ~switch_paddle;
+                        count_div_cycles <= '0;
                     end else begin
                         count_div_cycles <= count_div_cycles + 1;
                     end
