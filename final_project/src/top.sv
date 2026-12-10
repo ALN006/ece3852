@@ -88,7 +88,9 @@ module top
         .red, .green, .blue,
         .scores
     );
-    assign led[15] = game_logic.draw_logic.is_object;
+    assign led[15] = game_logic.draw_logic.paddle_surface_hit;
+    assign led[14] = game_logic.draw_logic.ball_surface_hit;
+
     hex_driver left (
 		.clk, .reset,
 		.in         ({scores[0][15:12], scores[0][11:8], scores[0][7:4], scores[0][3:0]}),
