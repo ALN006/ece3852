@@ -123,11 +123,17 @@ module paddle_plot_face
     logic consider_face [0:PADDLE_COUNT-1][0:6-1];
     always_comb begin
         for (int i = 0; i < PADDLE_COUNT; i++) begin // TODO: consider negative radius & claude's fix
-            for (int j = 0; j < 6; j++) consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
+            for (int j = 0; j < 6; j++) begin
+                if (paddle_normals[i][j].radius > 0) begin
+                    consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
+                end else begin
+                    consider_face[i][j] = ((3  * HALF_PI <= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi <= HALF_PI)) ? 1'b1 : 1'b0;
+                end
+            end  
             // lines_intercepted handle the pipelining, plot_face will thus be assessed within the scope of the pipeline
             if (consider_face[i][0] && (lines_intercepted[i][0] ^ lines_intercepted[i][1] ^ lines_intercepted[i][2] ^ lines_intercepted[i][3])) begin
                 plot_face[i][0] = 1'b1;
-                plot_face[i][6-1:0] = '0;
+                plot_face[i][6-1:1] = '0;
             end else if (consider_face[i][1] && ( lines_intercepted[i][2] ^ lines_intercepted[i][6] ^ lines_intercepted[i][10] ^ lines_intercepted[i][11])) begin
                 plot_face[i][1] = 1'b1;
                 {plot_face[i][0], plot_face[i][6-1:2]} = '0;
