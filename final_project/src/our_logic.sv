@@ -22,7 +22,8 @@ module our_logic
         input       cart_coord_2d_t                 draw,
         input       logic [ 6           - 1 : 0 ]   buttons             [ 0 : PADDLE_COUNT  - 1 ],
         output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue,
-        output      logic [ 15 : 0 ]                scores              [ 0 : 1 ]
+        output      logic [ 15 : 0 ]                scores              [ 0 : 1 ],
+        output      logic                           paddle_surface_hit, ball_surface_hit
     );
     logic frame_tick;
     assign frame_tick = (draw.x == dist_t'(640)) && (draw.y == dist_t'(480));
@@ -44,7 +45,8 @@ module our_logic
         .frame_tick,
         // .reset,
 
-        .red, .green, .blue 
+        .red, .green, .blue,
+        .paddle_surface_hit, .ball_surface_hit
     ); 
     polar_coord_t   paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
     polar_coord_t   paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back

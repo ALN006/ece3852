@@ -21,7 +21,8 @@ module sparse_object_color_mapper
         input       polar_coord_t           paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       polar_coord_t           paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         output      logic                   is_object,
-        output      logic [COLOR_WIDTH-1:0] red, green, blue
+        output      logic [COLOR_WIDTH-1:0] red, green, blue,
+        output      logic                   paddle_surface_hit, ball_surface_hit
     );
     logic ball_surface_hit;
     dir_t ball_light_dir, ball_normal_dir;

@@ -19,7 +19,8 @@ module occlusion_handling_color_mapper
         input       polar_coord_t                   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       sphere_t                        ball,
         input       logic                           frame_tick,
-        output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue
+        output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue,
+        output      logic                           paddle_surface_hit, ball_surface_hit
     );
     logic is_object;
     logic [ COLOR_WIDTH   - 1 : 0 ] object_red, object_green, object_blue;
@@ -42,7 +43,8 @@ module occlusion_handling_color_mapper
         .frame_tick,
 
         .is_object, // I'm taking this to mean "there is an object displayed in this pixel"
-        .red(object_red), .green(object_green), .blue(object_blue)
+        .red(object_red), .green(object_green), .blue(object_blue),
+        .paddle_surface_hit, .ball_surface_hit
     );
     always_comb begin : draw_background_if_not_is_object
         { red, green, blue } = (is_object == 1'b1) 

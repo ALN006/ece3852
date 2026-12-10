@@ -68,6 +68,7 @@ module top
     );
     logic [3:0] red, green, blue;
     logic [15:0] scores [0:1];
+    logic paddle_surface_hit, ball_surface_hit;
     our_logic #(
         .COLOR_WIDTH(4),
         .LOG_EYE_DISTANCE(10),
@@ -86,10 +87,11 @@ module top
         .buttons, // TODO: set up the structure to pull these from MicroBlaze GPIOs akin to Lab 6
 
         .red, .green, .blue,
-        .scores
+        .scores,
+        .paddle_surface_hit, .ball_surface_hit
     );
-    assign led[15] = game_logic.draw_logic.paddle_surface_hit;
-    assign led[14] = game_logic.draw_logic.ball_surface_hit;
+    assign led[15] = paddle_surface_hit;
+    assign led[14] = ball_surface_hit;
 
     hex_driver left (
 		.clk, .reset,
