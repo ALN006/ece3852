@@ -16,8 +16,8 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         output      dot_t           brightness,
         output      dist_t          paddle_center_z // Z coord of center of paddle being drawn
     );
-    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper?
-    localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
+    // localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND    = angle_t'(0);// TODO? make this a localparam of color mapper?
+    // localparam  angle_t UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND    = PI;
     
     always_ff @(posedge clk) begin
         for (int i = 0; i < PADDLE_COUNT; i++) begin
@@ -48,11 +48,10 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
         .LIGHT_ORIGIN(LIGHT_ORIGIN),
         .PADDLE_COUNT(PADDLE_COUNT),
-        .UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_LOWER_BOUND),
-        .UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND(UNIT_VECTOR_SEARCH_ANGLE_UPPER_BOUND)
+        .SEARCH_LATENCY()
     )   paddle_face_brightnesses (
         .clk,
-        .req(frame_tick), 
+        .frame_tick, 
         .paddle_surface_center,
         .paddle_normals,
 
