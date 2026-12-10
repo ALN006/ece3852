@@ -31,33 +31,18 @@ module ball_surface_brightness
     always_ff @( posedge pix_clk ) begin : output_pipeline
         lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0; 
         lane_rd <= lane;
-        light_dir <= '{theta: light_theta[lane_rd], phi: light_phi[lane_rd]};
+        light_dir <= '{theta: light_theta, phi: light_phi};
         normal_dir <= '{theta: normal_theta[lane_rd], phi: normal_phi[lane_rd]};
     end
 
     cart_coord_t    destination     [ 0 : SEARCH_LATENCY - 1 ];  
     logic           restart         [ 0 : SEARCH_LATENCY - 1 ];
-    angle_t         light_theta     [ 0 : SEARCH_LATENCY - 1 ];
-    angle_t         light_phi       [ 0 : SEARCH_LATENCY - 1 ];
     angle_t         normal_theta    [ 0 : SEARCH_LATENCY - 1 ];
     angle_t         normal_phi      [ 0 : SEARCH_LATENCY - 1 ];
     generate
         for (genvar i = 0;  i < SEARCH_LATENCY; i++) begin : vector_search_lane
             assign restart[i] = (lane == i);
             always_ff @(posedge pix_clk) if (restart[i] == 1'b1) destination[i] <= future_surface;
-            dir_search_3d #(
-                .THETA_LOWER_BOUND(angle_t'(0)),
-                .THETA_UPPER_BOUND(PI + (PI - angle_t'(1))),
-                .PHI_LOWER_BOUND(angle_t'(0)),
-                .PHI_UPPER_BOUND(PI + (PI - angle_t'(1)))                          ) find_light_vector (
-                .clk(pix_clk),
-                .origin(LIGHT_ORIGIN),
-                .destination(destination[i]),
-                .search_tick(restart[i]),
-
-                .theta(light_theta[i]),
-                .phi(light_phi[i])
-            );
             dir_search_3d #(
                 .THETA_LOWER_BOUND(angle_t'(0)),
                 .THETA_UPPER_BOUND(PI + (PI - angle_t'(1))),
@@ -73,4 +58,19 @@ module ball_surface_brightness
             );
         end
     endgenerate
+
+    angle_t light_theta, light_phi;
+    dir_search_3d #(
+        .THETA_LOWER_BOUND(angle_t'(0)),
+        .THETA_UPPER_BOUND(PI + (PI - angle_t'(1))),
+        .PHI_LOWER_BOUND(angle_t'(0)),
+        .PHI_UPPER_BOUND(PI + (PI - angle_t'(1)))                          ) find_light_vector (
+        .clk(pix_clk),
+        .origin(LIGHT_ORIGIN),
+        .destination(ball.center),
+        .search_tick(restart[0]),
+
+        .theta(light_theta),
+        .phi(light_phi)
+    );
 endmodule
