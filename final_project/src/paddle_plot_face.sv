@@ -50,17 +50,22 @@ module paddle_plot_face
     
     dist_t shift_division;
     logic req_division;
+    logic first_cycle;
+    logic [5:0] count_cycles;
     logic signed [2*DIST_WIDTH-1:0] dividends_in [0:PADDLE_COUNT-1][0:2-1];
     logic signed [2*DIST_WIDTH-1:0] divisors_in [0:PADDLE_COUNT-1][0:2-1];
 
     always_ff @(posedge clk) begin
+        first_cycle <= (draw.x == 640);
         if (draw.x < 640) begin
-            {shift_division, req_division} <= '0;
+            {shift_division, req_division, count_cycles} <= '0;
         end else begin
             for (int i = 0; i < PADDLE_COUNT; i++) begin
-                for (int j = 0; j < PADDLE_COUNT; j++) begin
-                    if (individual_done[i][j] && ~busy[i][j]) begin // TODO: fix this logic w/ the updated
+                for (int j = 0; j < 2; j++) begin
+                    // if ((individual_done[i][j] && ~busy[i][j]) || first_cycle) begin // TODO: fix this logic w/ the updated
+                    if (count_cycles == DIST_WIDTH*2 && shift_division < 6) begin   
                         // counter support
+                        count_cycles <= '0;
                         shift_division <= shift_division + 1;
                         req_division <= 1'b1;
 
@@ -70,11 +75,14 @@ module paddle_plot_face
 
                         // setting up outputs
                         quotients[i][j*6 + int'(shift_division)] <= quotients_out[i][j][DIST_WIDTH-1:0];
+                    end else if (count_cycles == 0 && shift_division != 0) begin
+                        quotients[i][j*6 + int'(shift_division-1)] <= quotients_out[i][j][DIST_WIDTH-1:0];
                     end else begin
                         req_division <= 1'b0;
                     end
                 end
             end
+            first_cycle <= 1'b0;
         end
     end
 
@@ -95,8 +103,10 @@ module paddle_plot_face
                     .dividend(dividends_in[i][j]),
                     .divisor(divisors_in[i][j]),
 
-                    .busy(busy[i][j]),
-                    .done(individual_done[i][j]),
+                    // .busy(busy[i][j]),
+                    // .done(individual_done[i][j]),
+                    .busy(),
+                    .done(),
                     .div_by_zero(),
                     .quotient(quotients_out[i][j]),
                     .remainder()
@@ -125,9 +135,9 @@ module paddle_plot_face
         for (int i = 0; i < PADDLE_COUNT; i++) begin // TODO: consider negative radius & claude's fix
             for (int j = 0; j < 6; j++) begin
                 if (paddle_normals[i][j].radius > 0) begin
-                    consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
+                    consider_face[i][j] = ((3  * HALF_PI <= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
                 end else begin
-                    consider_face[i][j] = ((3  * HALF_PI <= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi <= HALF_PI)) ? 1'b1 : 1'b0;
+                    consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi <= HALF_PI)) ? 1'b1 : 1'b0;
                 end
             end  
             // lines_intercepted handle the pipelining, plot_face will thus be assessed within the scope of the pipeline
