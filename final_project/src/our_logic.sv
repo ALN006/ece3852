@@ -46,7 +46,7 @@ module our_logic
 
         .red, .green, .blue 
     ); 
-    cart_coord_t    paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
+    polar_coord_t   paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
     cart_coord_t    paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]; // radially front, left, up, right, down, back
     cart_coord_t    paddle_center               [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_theta_dir    [ 0 : PADDLE_COUNT - 1 ];
@@ -67,7 +67,7 @@ module our_logic
     );
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
             paddle_top_right_in_cart[i] = paddle_vertices[i][0];
-            paddle_inward_normals[i] = paddle_normals[i][0];
+            paddle_inward_normals[i] = polar_to_cart(paddle_normals[i][0]);
         end
     sphere_t ball;
     ball_motion #(
