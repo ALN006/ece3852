@@ -7,7 +7,7 @@ module paddle_plot_face
         input       logic                                       clk,
         input       cart_coord_2d_t                             screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t                             draw,
-        input       cart_coord_t                                paddle_normals  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], 
+        input       polar_coord_t                               paddle_normals  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], 
         output      logic [ PADDLE_COUNT - 1 : 0 ][ 6 - 1 : 0 ] plot_face
     );
     localparam int DIVIDE_LATENCY = DIST_WIDTH * 2;
@@ -132,31 +132,25 @@ module paddle_plot_face
     logic consider_face [0:PADDLE_COUNT-1][0:6-1];
     always_comb begin
         for (int i = 0; i < PADDLE_COUNT; i++) begin
-            for (int j = 0; j < 6; j++) consider_face[i][j] = (paddle_normals[i][j].z < 0) ? 1'b1 : 1'b0;
+            for (int j = 0; j < 6; j++) consider_face[i][j] = ((3  * HALF_PI >= paddle_normals[i][j].phi) && (paddle_normals[i][j].phi >= HALF_PI)) ? 1'b1 : 1'b0;
             // lines_intercepted handle the pipelining, plot_face will thus be assessed within the scope of the pipeline
-            if (consider_face[i][0] && ({1'b0, lines_intercepted[i][0]} + {1'b0, lines_intercepted[i][1]} + {1'b0, lines_intercepted[i][2]} + {1'b0, lines_intercepted[i][3]} == 2'd2)) begin
+            if (consider_face[i][0] && (lines_intercepted[i][0] ^ lines_intercepted[i][1] ^ lines_intercepted[i][2] ^ lines_intercepted[i][3])) begin
                 plot_face[i][0] = 1'b1;
-
                 plot_face[i][6-1:0] = '0;
-            end else if (consider_face[i][1] && ({1'b0, lines_intercepted[i][2]} + {1'b0, lines_intercepted[i][6]} + {1'b0, lines_intercepted[i][10]} + {1'b0, lines_intercepted[i][11]} == 2'd2)) begin
+            end else if (consider_face[i][1] && ( lines_intercepted[i][2] ^ lines_intercepted[i][6] ^ lines_intercepted[i][10] ^ lines_intercepted[i][11])) begin
                 plot_face[i][1] = 1'b1;
-
                 {plot_face[i][0], plot_face[i][6-1:2]} = '0;
-            end else if (consider_face[i][2] && ({1'b0, lines_intercepted[i][3]} + {1'b0, lines_intercepted[i][7]} + {1'b0, lines_intercepted[i][8]} + {1'b0, lines_intercepted[i][11]} == 2'd2)) begin
+            end else if (consider_face[i][2] && (lines_intercepted[i][3] ^ lines_intercepted[i][7] ^ lines_intercepted[i][8] ^ lines_intercepted[i][11])) begin
                 plot_face[i][2] = 1'b1;
-
                 {plot_face[i][1:0], plot_face[i][6-1:3]} = '0;
-            end else if (consider_face[i][3] && ({1'b0, lines_intercepted[i][0]} + {1'b0, lines_intercepted[i][4]} + {1'b0, lines_intercepted[i][8]} + {1'b0, lines_intercepted[i][9]} == 2'd2)) begin
+            end else if (consider_face[i][3] && (lines_intercepted[i][0] ^ lines_intercepted[i][4] ^ lines_intercepted[i][8] ^ lines_intercepted[i][9])) begin
                 plot_face[i][3] = 1'b1;
-
                 {plot_face[i][2:0], plot_face[i][6-1:4]} = '0;
-            end else if (consider_face[i][4] && ({1'b0, lines_intercepted[i][1]} + {1'b0, lines_intercepted[i][5]} + {1'b0, lines_intercepted[i][9]} + {1'b0, lines_intercepted[i][10]} == 2'd2)) begin
+            end else if (consider_face[i][4] && (lines_intercepted[i][1] ^ lines_intercepted[i][5] ^ lines_intercepted[i][9] ^ lines_intercepted[i][10])) begin
                 plot_face[i][4] = 1'b1;
-
                 {plot_face[i][3:0], plot_face[i][5]} = '0;
-            end else if (consider_face[i][5] && ({1'b0, lines_intercepted[i][4]} + {1'b0, lines_intercepted[i][5]} + {1'b0, lines_intercepted[i][6]} + {1'b0, lines_intercepted[i][7]} == 2'd2)) begin
+            end else if (consider_face[i][5] && (lines_intercepted[i][4] ^ lines_intercepted[i][5] ^ lines_intercepted[i][6] ^ lines_intercepted[i][7])) begin
                 plot_face[i][5] = 1'b1;
-
                 plot_face[i][4:0] = '0;
             end else begin
                 plot_face[i] = '0;

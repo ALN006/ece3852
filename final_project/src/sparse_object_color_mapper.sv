@@ -20,7 +20,7 @@ module sparse_object_color_mapper
         input       logic                   frame_tick,
         input       sphere_t                ball,
         input       cart_coord_t            paddle_center               [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t            paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
+        input       polar_coord_t           paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         output      logic                   is_object,
         output      logic [COLOR_WIDTH-1:0] red, green, blue
     );
