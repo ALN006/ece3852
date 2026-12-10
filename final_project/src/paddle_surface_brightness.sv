@@ -1,4 +1,4 @@
-module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**LOG_EYE_DISTANCE + TOP_LEFT.z)
+module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_LEFT.z
     import geometry_pkg::*;
     #(  parameter   int             LOG_EYE_DISTANCE        = 10,
         parameter   cart_coord_2d_t MAX_DRAW                = '{ x: dist_t'(1024), y: dist_t'(1024) },
