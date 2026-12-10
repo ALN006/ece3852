@@ -4,9 +4,9 @@ module paddle_motion
         parameter   polar_coord_t           PADDLE_AT_RESTART                               = '{ default: '1},
         parameter   dist_t                  RADIUS_BUTTON_INCR                              = 2,
         parameter   angle_t                 ANGLE_BUTTON_INCR                               = 2                 )(
+        input       logic                   clk,
         input       logic                   reset,
         input       logic                   frame_tick,
-        input       logic                   clk,
         input       logic [ 6  - 1 : 0 ]    buttons             [ 0 : PADDLE_COUNT  - 1 ],
         output      polar_coord_t           paddle_top_right    [ 0 : PADDLE_COUNT  - 1 ]
     );
