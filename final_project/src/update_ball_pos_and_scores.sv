@@ -32,8 +32,8 @@ module update_ball_pos_and_scores
         end else if (frame_tick) begin
             ball.center <= trunc_add(ball.center, ball_v);
             prev_ball_v <= ball_v;
-            scores[0] <= ( ball.center.x + ball_v_wo_acc_walls.x - ball.radius <= TOP_LEFT.x ) ? scores[0] + 1 : scores[0];
-            scores[1] <= ( ball.center.x + ball_v_wo_acc_walls.x + ball.radius >= -TOP_LEFT.x ) ? scores[1] + 1 : scores[1];
+            scores[0] <= ( ball.center.x - ball.radius <= TOP_LEFT.x ) ? scores[0] + 1 : scores[0];
+            scores[1] <= ( ball.center.x + ball.radius >= -TOP_LEFT.x ) ? scores[1] + 1 : scores[1];
         end
     end
 endmodule
