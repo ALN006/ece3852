@@ -12,7 +12,8 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         input       polar_coord_t   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         input       polar_coord_t   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         output      logic           valid,
-        output      dot_t           brightness,
+        output      dir_t           light_dir,
+        output      dir_t           normal_dir,
         output      dist_t          paddle_center_z // Z coord of center of paddle being drawn
     );
 
@@ -20,7 +21,8 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         for (int i = 0; i < PADDLE_COUNT; i++) begin
             for (int j = 0; j < 6; j++) begin
                 if (plot_face[i][j]) begin // the definition of plot_face should restrict it to ONLY have 1 entry be true per paddle
-                    brightness <= brightnesses[i][j];
+                    light_dir <= face_light_dir[i][j];
+                    normal_dir <= face_normal_dir[i][j];
                     paddle_center_z <= paddle_surface_center_cart[i][j].z;
                 end
             end
@@ -40,7 +42,8 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         .plot_face
     );
 
-    dot_t           brightnesses                [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
+    dir_t           face_light_dir              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
+    dir_t           face_normal_dir             [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
     cart_coord_t    paddle_surface_center_cart  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
     paddle_face_brightness_calcs #(
         .LIGHT_ORIGIN(LIGHT_ORIGIN),
@@ -53,7 +56,8 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         .paddle_normals,
 
         .paddle_surface_center_cart,
-        .brightnesses
+        .face_light_dir,
+        .face_normal_dir
     );
 
     // runs once per frame, fine to not pipeline

@@ -10,7 +10,8 @@ module paddle_face_brightness_calcs
         input       polar_coord_t   paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
         input       polar_coord_t   paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
         
-        output      dot_t           brightnesses                [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
+        output      dir_t           face_light_dir                   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
+        output      dir_t           face_normal_dir                  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         output      cart_coord_t    paddle_surface_center_cart  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ]
     );
     localparam int TOTAL_PADDLE_FACES   = PADDLE_COUNT * 6;
@@ -33,11 +34,9 @@ module paddle_face_brightness_calcs
                 end else begin 
                     paddle <= (face == 5) ? paddle + 1 : paddle;
                 end
-                face    <= (face < 5) ? face + 1 : '0;
-                brightnesses[paddle][face] <= -dot_dir(
-                    '{ theta: light_theta[paddle][face],            phi: light_phi[paddle][face]}, 
-                    '{ theta: paddle_normals[paddle][face].theta,   phi: paddle_normals[paddle][face].phi}
-                );
+                face  <= (face < 5) ? face + 1 : '0;
+                face_light_dir[paddle][face]     <= '{ theta: light_theta[paddle][face],            phi: light_phi[paddle][face]};
+                face_normal_dir[paddle][face]    <= '{ theta: paddle_normals[paddle][face].theta,   phi: paddle_normals[paddle][face].phi};
             end else begin 
                 search <= (search_timing_reg[ SEARCH_LATENCY - 1 ] == 1'b1) ? search + 1 : search;
                 if (search[1] ^ prev_search[1]) begin 

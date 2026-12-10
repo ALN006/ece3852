@@ -24,7 +24,7 @@ module sparse_object_color_mapper
         output      logic [COLOR_WIDTH-1:0] red, green, blue
     );
     logic ball_surface_hit;
-    dot_t ball_brightness;
+    dir_t ball_light_dir, ball_normal_dir;
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .MAX_DRAW(MAX_DRAW),
@@ -34,10 +34,11 @@ module sparse_object_color_mapper
         .ball,
 
         .valid(ball_surface_hit),
-        .brightness(ball_brightness)
+        .light_dir(ball_light_dir),
+        .normal_dir(ball_normal_dir)
     );
     logic paddle_surface_hit;
-    dot_t paddle_brightness;
+    dir_t paddle_light_dir, paddle_normal_dir;
     dist_t paddle_center_z;
     paddle_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -52,33 +53,36 @@ module sparse_object_color_mapper
         .paddle_normals,
 
         .valid(paddle_surface_hit),
-        .brightness(paddle_brightness),
+        .light_dir(paddle_light_dir),
+        .normal_dir(paddle_normal_dir),
         .paddle_center_z
     );
     assign is_object = ball_surface_hit;//| paddle_surface_hit;
 
+    dir_t light_dir, normal_dir;
     dot_t brightness;
     logic drawing_ball;
     logic [COLOR_WIDTH-1:0] saturated_red, saturated_green, saturated_blue;
     always_comb begin 
         if ((ball_surface_hit & 1'b0) == 1'b1) begin 
             if ((paddle_center_z > ball.center.z) == 1'b1) begin 
-                brightness = ball_brightness;
+                { light_dir, normal_dir } = {ball_light_dir,  ball_normal_dir};
                 drawing_ball = 1'b1;
             end else begin 
-                brightness = paddle_brightness;
+                { light_dir, normal_dir } = {paddle_light_dir,  paddle_normal_dir};
                 drawing_ball = 1'b0;
             end
         end else begin 
             if (ball_surface_hit == 1'b1) begin
-                brightness = ball_brightness; 
+                { light_dir, normal_dir } = {ball_light_dir,  ball_normal_dir};
                 drawing_ball = 1'b1;
             end else begin 
-                brightness = paddle_brightness;
+                { light_dir, normal_dir } = {paddle_light_dir,  paddle_normal_dir};
                 drawing_ball = 1'b0;
             end
         end
         {saturated_red, saturated_green, saturated_blue} = (drawing_ball == 1'b1) ? {BALL_RED, BALL_GREEN, BALL_BLUE} : {PADDLE_RED, PADDLE_GREEN, PADDLE_BLUE};
+        brightness = dot_dir( light_dir, normal_dir);
     end
 
     shading_calc #(

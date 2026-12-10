@@ -8,7 +8,8 @@ module ball_surface_brightness
         input       sphere_t                ball,  
         input       cart_coord_2d_t         draw, 
         output      logic                   valid,
-        output      dot_t                   brightness
+        output      dir_t                   light_dir,
+        output      dir_t                   normal_dir
     );
     localparam  int     SEARCH_LATENCY                          = 9;
     localparam  int     EXTRA_PIPELINE_STAGES                   = 1; // light/normal vec reg, brightness reg
@@ -30,10 +31,8 @@ module ball_surface_brightness
     always_ff @( posedge pix_clk ) begin : output_pipeline
         lane <= (lane < LANE_SEL_VAR_WIDTH'(SEARCH_LATENCY - 1)) ? lane + 1 : '0; 
         lane_rd <= lane;
-        brightness <= -dot_dir(
-            '{theta: light_theta[lane_rd], phi: light_phi[lane_rd]}, 
-            '{theta: normal_theta[lane_rd], phi: normal_phi[lane_rd]}
-        );
+        light_dir <= '{theta: light_theta[lane_rd], phi: light_phi[lane_rd]};
+        normal_dir <= '{theta: normal_theta[lane_rd], phi: normal_phi[lane_rd]};
     end
 
     cart_coord_t    destination     [ 0 : SEARCH_LATENCY - 1 ];  

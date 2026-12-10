@@ -15,9 +15,9 @@ module paddle_plot_face
 
     logic signed [ 2 * DIST_WIDTH - 1 : 0 ] dividends   [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     logic signed [ 2 * DIST_WIDTH - 1 : 0 ] divisors    [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
-    dist_t                              x1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
-    dist_t                              y1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
-    dist_t                              y2          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    dist_t                                  x1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    dist_t                                  y1          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
+    dist_t                                  y2          [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     always_ff @(posedge clk) begin : calc_x_offsets_to_intersection_point_on_edge  
         for (int i = 0; i < PADDLE_COUNT; i++) begin // test 0-1, 1-2, 2-3, 3-0, 4-5, 5-6, 6-7, 7-4, 0-4, 1-5, 2-6, 3-7
             for (int j = 0; j < 8; j++) begin
