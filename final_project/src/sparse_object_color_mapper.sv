@@ -82,7 +82,7 @@ module sparse_object_color_mapper
             end
         end
         {saturated_red, saturated_green, saturated_blue} = (drawing_ball == 1'b1) ? {BALL_RED, BALL_GREEN, BALL_BLUE} : {PADDLE_RED, PADDLE_GREEN, PADDLE_BLUE};
-        brightness = dot_dir( light_dir, normal_dir);
+        brightness = -dot_dir( light_dir, normal_dir);
     end
 
     shading_calc #(
