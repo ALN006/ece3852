@@ -45,7 +45,7 @@ module paddle_span_and_vertices
                 phi:    paddle_top_right[i].phi, 
                 theta:  paddle_top_right[i].theta + PADDLE_THETA_OFFSET
             };
-            span_in_theta_dir[i]  = trunc_sub(polar_to_cart(vertices[i][3]), vertices[i][0]);
-            span_in_phi_dir[i] = trunc_sub(polar_to_cart(vertices[i][1]), vertices[i][0]);
+            span_in_theta_dir[i]  = trunc_sub(polar_to_cart(vertices[i][3]), paddle_top_right_cart[i]);
+            span_in_phi_dir[i] = trunc_sub(polar_to_cart(vertices[i][1]), paddle_top_right_cart[i]);
         end
 endmodule

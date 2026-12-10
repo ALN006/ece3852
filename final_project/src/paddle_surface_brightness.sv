@@ -8,7 +8,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
         input       logic           frame_tick,
         input       cart_coord_2d_t draw,
         input       polar_coord_t   vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
-        input       cart_coord_2d_t eye_xy,
+        input       cart_coord_t    eye,
         input       polar_coord_t   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         input       polar_coord_t   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         output      logic           valid,
@@ -66,7 +66,7 @@ module paddle_surface_brightness // Assume: eye is at (eye_xy.x, eye_xy.y, -2**L
     )   paddle_screen_vertex_calcs (
         .clk,
         .vertices,
-        .eye_xy,
+        .eye,
         .frame_tick,
 
         .screen_vertices

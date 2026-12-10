@@ -47,7 +47,7 @@ module sparse_object_color_mapper
         .frame_tick,
         .draw,
         .vertices,
-        .eye_xy('{ x: ball.center.x, y: ball.center.y}),
+        .eye('{ x: ball.center.x, y: ball.center.y, z: TOP_LEFT.z - dist_t'(1 << LOG_EYE_DISTANCE)}),
         .paddle_surface_center,
         .paddle_normals,
 

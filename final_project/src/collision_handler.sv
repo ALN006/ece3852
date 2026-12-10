@@ -3,7 +3,7 @@
 module collision_handler
     import geometry_pkg::*;
     #(  parameter   int             PADDLE_COUNT                                                = 2 )(
-        input       cart_coord_t    paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t    paddle_top_right_cart        [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_inward_normals           [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
@@ -44,7 +44,7 @@ module collision_handler
         end
         for (int i = 0; i < PADDLE_COUNT; i++) begin 
             ball_distance_from_paddle_center[i] = udot( trunc_sub( ball.center, paddle_center[i] ), paddle_inward_normals[i] );
-            ball_offset_vector[i]               = trunc_sub(ball.center,        paddle_top_right_in_cart[i]);
+            ball_offset_vector[i]               = trunc_sub(ball.center,        paddle_top_right_cart[i]);
             in_theta_dir[i]                     = dot(paddle_span_in_theta_dir[i],   ball_offset_vector[i]);
             upper_bound_in_theta_dir[i]         = dot(paddle_span_in_theta_dir[i],   paddle_span_in_theta_dir[i]);
             in_phi_dir[i]                       = dot(paddle_span_in_phi_dir[i],     ball_offset_vector[i]);

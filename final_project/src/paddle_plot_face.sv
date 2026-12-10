@@ -10,12 +10,8 @@ module paddle_plot_face
         input       polar_coord_t                               paddle_normals  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], 
         output      logic [ PADDLE_COUNT - 1 : 0 ][ 6 - 1 : 0 ] plot_face
     );
-    localparam int DIVIDE_LATENCY = DIST_WIDTH * 2;
-    localparam int EXTRA_PIPELINE_STAGES = 1; // extra cycle to make sure the divider gets good values
-    localparam int LOOKAHEAD = DIVIDE_LATENCY + EXTRA_PIPELINE_STAGES;
-
     dist_t future_draw_y;
-    assign future_draw_y = (draw.x > 640 && draw.y < 480) ? draw.y + 1 : draw.y;
+    assign future_draw_y = ((draw.x > MAX_DRAW.x + 1) && (draw.y < MAX_DRAW.y + 1)) ? draw.y + 1 : draw.y;
 
     logic signed [ 2 * DIST_WIDTH - 1 : 0 ] dividends   [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];
     logic signed [ 2 * DIST_WIDTH - 1 : 0 ] divisors    [ 0 : PADDLE_COUNT - 1 ][ 0 : 12 - 1 ];

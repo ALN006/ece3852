@@ -11,13 +11,6 @@ module paddle_screen_vertices
 
         output      cart_coord_2d_t screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ]
     );
-    cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
-    always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
-        for (int j = 0; j < 8; j++) begin 
-            vertices_wrt_eye[i][j] =  trunc_sub(vertices[i][j] , eye);
-        end
-    end
-
     int             count_clock_cycles;
     logic [ 2 : 0 ] count_div_cycles; // not really distances, just here to make logic sizes more symmetric
     logic           switch_paddle;
@@ -28,10 +21,12 @@ module paddle_screen_vertices
     dist_t          vertices_wrt_eye_z;
     logic           halted;
 
+    cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
+    assign vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(vertices[switch_paddle][count_div_cycles]), eye);
+    
     always_ff @(posedge clk) begin
         if (~last_frame_tick && frame_tick && halted) begin
             {switch_paddle, req_division, send_x, count_div_cycles, halted} <= '0;
-            vertices_wrt_eye_in <= vertices_wrt_eye[0][0].x;
         end else begin
             if (divider_done && ~divider_busy) begin
                 vertices_wrt_eye_z <= vertices_wrt_eye[switch_paddle][count_div_cycles].z;
