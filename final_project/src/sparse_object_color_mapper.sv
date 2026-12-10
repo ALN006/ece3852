@@ -1,3 +1,4 @@
+/* verilator lint_off UNUSEDSIGNAL */
 module sparse_object_color_mapper 
     import geometry_pkg::*;
     #(  parameter   int                     COLOR_WIDTH                     = 4, 
@@ -13,20 +14,20 @@ module sparse_object_color_mapper
         parameter   logic [COLOR_WIDTH-1:0] BALL_GREEN                      = '1, 
         parameter   logic [COLOR_WIDTH-1:0] BALL_BLUE                       = '1                )(
         input       logic                   pix_clk,
-        input       logic                   reset,
+        // input       logic                   reset,
         input       cart_coord_2d_t         draw,
         input       cart_coord_t            vertices                    [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_t            paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       logic                   frame_tick,
         input       sphere_t                ball,
-        input       cart_coord_t            paddle_center               [ 0 : PADDLE_COUNT - 1 ],
+        // input       cart_coord_t            paddle_center               [ 0 : PADDLE_COUNT - 1 ],
         input       polar_coord_t           paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         output      logic                   is_object,
         output      logic [COLOR_WIDTH-1:0] red, green, blue
     );
     logic ball_surface_hit;
     dot_t ball_brightness;
-    cart_coord_2d_t draw_wrt_world;
+    // cart_coord_2d_t draw_wrt_world;
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .LOG_MAX_BRIGHTNESS_SQRT(LOG_MAX_BRIGHTNESS_SQRT),
@@ -59,7 +60,7 @@ module sparse_object_color_mapper
         .brightness(paddle_brightness),
         .paddle_center_z
     );
-    assign is_object = ball_surface_hit;// paddle_surface_hit;
+    assign is_object = ball_surface_hit;//| paddle_surface_hit;
 
     dot_t brightness;
     logic drawing_ball;
@@ -94,3 +95,4 @@ module sparse_object_color_mapper
         .shaded_red(red), .shaded_green(green), .shaded_blue(blue)
     );
 endmodule
+/* verilator lint_on UNUSEDSIGNAL */

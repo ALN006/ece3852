@@ -1,7 +1,7 @@
 module paddle_surface_normals // TODO: testing
     import geometry_pkg::*;
     #(  parameter   int             PADDLE_COUNT                                                = 2  )(
-        input       logic           clk, 
+        // input       logic           clk, 
         input       polar_coord_t   paddle_top_right    [ 0 : PADDLE_COUNT - 1 ],
         output      polar_coord_t   normals             [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ] // radially front, left, up, right, down, back
     );

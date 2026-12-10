@@ -19,7 +19,7 @@ module occlusion_handling_color_mapper
         input       polar_coord_t                   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       sphere_t                        ball,
         input       logic                           frame_tick,
-        input       logic                           reset,
+        // input       logic                           reset,
         output      logic [ COLOR_WIDTH - 1 : 0 ]   red, green, blue
     );
     logic is_object;
@@ -34,7 +34,7 @@ module occlusion_handling_color_mapper
         .PADDLE_RED(PADDLE_RED), .PADDLE_GREEN(PADDLE_GREEN), .PADDLE_BLUE(PADDLE_BLUE),
         .BALL_RED(BALL_RED), .BALL_GREEN(BALL_GREEN), .BALL_BLUE(BALL_BLUE)
     ) draw_objects (
-        .pix_clk, .reset,
+        .pix_clk, //.reset,
         .draw,
         .vertices,
         .paddle_surface_center,

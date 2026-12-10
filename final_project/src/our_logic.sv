@@ -42,7 +42,7 @@ module our_logic
         .paddle_normals,
         .draw,
         .frame_tick,
-        .reset,
+        // .reset,
 
         .red, .green, .blue 
     ); 
