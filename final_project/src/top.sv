@@ -15,7 +15,7 @@ module top
         output      logic [ 15      : 0 ]   led
     ); 
     always_comb for ( int paddle = 0; paddle < PADDLE_COUNT; paddle++ ) begin 
-            for ( int button = 0;  button < 5; button++ ) begin 
+            for ( int button = 0;  button < 6; button++ ) begin 
                 led[ paddle * 6 + button ] = buttons[paddle][button];
             end
         end 

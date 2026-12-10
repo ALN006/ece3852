@@ -49,7 +49,7 @@ module occlusion_handling_color_mapper
             ? { object_red, object_green, object_blue} 
             : { {4{&{draw.x[4:0]} | &{draw.y[4:0]}}}, 
                 4'b0, 
-                (&{draw.x[4:0]} | &{draw.y[4:0]}) ? 4'b0 : {4{&{draw.x[3:0]} | &{draw.y[3:0]}}}
+                {4{&{draw.x[3:0]} | &{draw.y[3:0]}}}
             };
     end
 endmodule
