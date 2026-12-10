@@ -15,17 +15,16 @@ module sparse_object_color_mapper
         parameter   logic [COLOR_WIDTH-1:0] BALL_BLUE                       = '1                )(
         input       logic                   pix_clk,
         input       logic                   frame_tick,
-        input       cart_coord_2d_t         draw,
-        input       cart_coord_t            vertices                    [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
-        input       polar_coord_t           paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       sphere_t                ball,
+        input       cart_coord_2d_t         draw,
+        input       polar_coord_t           vertices                    [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       polar_coord_t           paddle_surface_center       [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         input       polar_coord_t           paddle_normals              [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ],
         output      logic                   is_object,
         output      logic [COLOR_WIDTH-1:0] red, green, blue
     );
     logic ball_surface_hit;
     dot_t ball_brightness;
-    // cart_coord_2d_t draw_wrt_world;
     ball_surface_brightness #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
         .MAX_DRAW(MAX_DRAW),

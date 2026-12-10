@@ -4,7 +4,7 @@ module collision_handler
     import geometry_pkg::*;
     #(  parameter   int             PADDLE_COUNT                                                = 2 )(
         input       cart_coord_t    paddle_top_right_in_cart        [ 0 : PADDLE_COUNT - 1 ],
-        input       cart_coord_t    paddle_inward_normals     [ 0 : PADDLE_COUNT - 1 ],
+        input       cart_coord_t    paddle_inward_normals           [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_center                   [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_span_in_theta_dir        [ 0 : PADDLE_COUNT - 1 ],
         input       cart_coord_t    paddle_span_in_phi_dir          [ 0 : PADDLE_COUNT - 1 ],

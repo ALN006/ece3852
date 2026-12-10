@@ -51,13 +51,14 @@ module our_logic
     cart_coord_t    paddle_center               [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_theta_dir    [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_span_in_phi_dir      [ 0 : PADDLE_COUNT - 1 ];
-    cart_coord_t    paddle_vertices             [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
-    cart_coord_t    paddle_top_right_in_cart    [ 0 : PADDLE_COUNT - 1 ];
+    polar_coord_t   paddle_vertices             [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
+    cart_coord_t    paddle_top_right_cart       [ 0 : PADDLE_COUNT - 1 ];
     cart_coord_t    paddle_inward_normals       [ 0 : PADDLE_COUNT - 1 ];
     paddle_attributes #( // TODO: make this a submodule of the module paddle_attributes (to be created)
         .PADDLE_COUNT(PADDLE_COUNT)                                                                         ) normal_vector_gen (
         .paddle_top_right,
         
+        .paddle_top_right_cart,
         .normals(paddle_normals),
         .paddle_center,
         .span_in_theta_dir(paddle_span_in_theta_dir),
@@ -66,7 +67,6 @@ module our_logic
         .paddle_surface_center
     );
     always_comb for (int i = 0; i < PADDLE_COUNT; i++) begin
-            paddle_top_right_in_cart[i] = paddle_vertices[i][0];
             paddle_inward_normals[i] = polar_to_cart(paddle_normals[i][0]);
         end
     sphere_t ball;
@@ -76,7 +76,7 @@ module our_logic
         .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)                                                       ) ball_position_setter (
         .reset,
         .frame_tick,
-        .paddle_top_right_in_cart,
+        .paddle_top_right_cart,
         .paddle_inward_normals,
         .paddle_center,
         .paddle_span_in_theta_dir,

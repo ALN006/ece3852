@@ -5,7 +5,7 @@ module paddle_screen_vertices
     #(  parameter   int             LOG_EYE_DISTANCE    = 10,
         parameter   int             PADDLE_COUNT        = 2          )(
         input       logic           clk,
-        input       cart_coord_t    vertices        [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       polar_coord_t   vertices        [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t eye_xy,
         input       logic           frame_tick,
 
