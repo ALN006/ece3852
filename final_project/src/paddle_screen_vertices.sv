@@ -21,6 +21,15 @@ module paddle_screen_vertices
     cart_coord_t vertices_wrt_eye [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     always_comb vertices_wrt_eye[switch_paddle][count_div_cycles] = trunc_sub(polar_to_cart(paddle_vertices[switch_paddle][count_div_cycles]), eye);
 
+    // always_ff @(posedge clk) case({frame_tick, divider_done, divider_busy})
+    //         3'b000: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b0, switch_paddle, send_x, count_div_cycles };
+    //         3'b001: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b0, switch_paddle, send_x, count_div_cycles };
+    //         3'b010: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b1, }
+    //         3'b100: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b1, 1'b0, 1'b0, 3'b000 };
+    //         3'b101: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b1, 1'b0, 1'b0, 3'b000 };
+    //         3'b110: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b1, 1'b0, 1'b0, 3'b000 };
+    //         3'b111: { req_division, switch_paddle, send_x, count_div_cycles } = { 1'b1, 1'b0, 1'b0, 3'b000 };
+    //     endcase
     always_ff @(posedge clk) begin
         if (frame_tick) begin
             {switch_paddle, send_x, count_div_cycles} <= '0;
