@@ -2,7 +2,6 @@ module update_ball_pos_and_scores
     import geometry_pkg::*;
     #(  parameter   sphere_t            BALL_AT_RESTART         = '{ default: '1},
         parameter   cart_coord_t        BALL_RESTART_VELOCITY   = '{ default: '1} )(
-        input       logic               clk,
         input       logic               reset,
         input       logic               frame_tick,
         input       cart_coord_t        ball_v_wo_acc_walls,
@@ -24,12 +23,12 @@ module update_ball_pos_and_scores
             ? -ball_v_wo_acc_walls.z : ball_v_wo_acc_walls.z
     };
 
-    always_ff @( posedge clk ) begin 
+    always_ff @( posedge frame_tick or posedge reset) begin 
         if (reset == 1'b1) begin 
             ball         <= BALL_AT_RESTART;
             prev_ball_v  <= BALL_RESTART_VELOCITY;
             scores       <= '{ '0, '0 };
-        end else if (frame_tick) begin
+        end else begin
             ball.center <= trunc_add(ball.center, ball_v);
             prev_ball_v <= ball_v;
             scores[0] <= ( ball.center.x - ball.radius <= TOP_LEFT.x ) ? scores[0] + 1 : scores[0];

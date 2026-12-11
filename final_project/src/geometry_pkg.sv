@@ -70,11 +70,11 @@ package geometry_pkg;
     endfunction
 
     // TODO: experiment and see if these are reasonable values
-    localparam angle_t  PADDLE_THETA_OFFSET         = ANGLE_WIDTH'(10);
+    localparam angle_t  PADDLE_THETA_OFFSET         = ANGLE_WIDTH'(15);
     localparam angle_t  PADDLE_HALF_THETA_OFFSET    = ANGLE_WIDTH'(PADDLE_THETA_OFFSET >> 1);
-    localparam angle_t  PADDLE_PHI_OFFSET           = ANGLE_WIDTH'(10);
+    localparam angle_t  PADDLE_PHI_OFFSET           = ANGLE_WIDTH'(15);
     localparam angle_t  PADDLE_HALF_PHI_OFFSET      = ANGLE_WIDTH'(PADDLE_PHI_OFFSET >> 1);
-    localparam dist_t   PADDLE_RADIUS_OFFSET        = DIST_WIDTH'(6);
+    localparam dist_t   PADDLE_RADIUS_OFFSET        = DIST_WIDTH'(8);
     localparam dist_t   PADDLE_HALF_RADIUS_OFFSET   = DIST_WIDTH'(PADDLE_RADIUS_OFFSET >> 1);
 
     typedef struct packed {
