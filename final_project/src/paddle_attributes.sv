@@ -3,7 +3,7 @@ module paddle_attributes
     #(  parameter   int             PADDLE_COUNT                                                    = 2     )(
         input       polar_coord_t   paddle_top_right        [ 0 : PADDLE_COUNT - 1 ],
         output      cart_coord_t    paddle_top_right_cart   [ 0 : PADDLE_COUNT - 1 ],
-        output      polar_coord_t   normals                 [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
+        output      polar_coord_t   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
         output      polar_coord_t   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // radially front, left, up, right, down, back
         output      cart_coord_t    paddle_center           [ 0 : PADDLE_COUNT - 1 ],
         output      cart_coord_t    span_in_theta_dir       [ 0 : PADDLE_COUNT - 1 ],
@@ -14,7 +14,7 @@ module paddle_attributes
         .PADDLE_COUNT(PADDLE_COUNT)         ) normal_vector_gen (
         .paddle_top_right,
         
-        .normals
+        .paddle_normals
     );
     paddle_span_and_vertices #(
         .PADDLE_COUNT(PADDLE_COUNT)         ) paddle_center_and_span_vectors (
