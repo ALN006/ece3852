@@ -22,7 +22,7 @@ module paddle_screen_vertices
         case({frame_tick, divider_done, divider_busy})
             3'b000: {req_division, {vertex, find_x}, paddle} <= { 1'b0, {vertex, find_x},           paddle                              }; 
             3'b001: {req_division, {vertex, find_x}, paddle} <= { 1'b0, {vertex, find_x},           paddle                              }; 
-            3'b010: {req_division, {vertex, find_x}, paddle} <= { 1'b1, ({vertex, find_x} + 4'd1),  (vertex == 7) ? paddle + 1'd1 : paddle }; 
+            3'b010: {req_division, {vertex, find_x}, paddle} <= { 1'b1, ({vertex, find_x} + 4'd1),  ({vertex, find_x} == 4'hF) ? paddle + 1'd1 : paddle }; 
             3'b011: {req_division, {vertex, find_x}, paddle} <= { 1'b0, {vertex, find_x},           paddle                              }; // impossible 
             3'b100: {req_division, {vertex, find_x}, paddle} <= { 1'b1, 4'h0,                       ($clog2(PADDLE_COUNT))'(0)          }; 
             3'b101: {req_division, {vertex, find_x}, paddle} <= { 1'b1, 4'h0,                       ($clog2(PADDLE_COUNT))'(0)          }; 
@@ -46,7 +46,7 @@ module paddle_screen_vertices
         .divisor(dist_sq_t'(vertex_wrt_eye.z)),
         .clk,
         .req(req_division),
-        .rst_n(frame_tick), // TODO: consider passing a real signal
+        .rst_n(~frame_tick), // TODO: consider passing a real signal
         .is_signed(1'b1),
 
         .quotient(screen_vertices_out),

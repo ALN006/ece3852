@@ -7,7 +7,7 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
         input       logic           clk,
         input       logic           frame_tick,
         input       cart_coord_2d_t draw,
-        input       polar_coord_t   paddle_vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
+        input       polar_coord_t   paddle_vertices                [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ], 
         input       cart_coord_t    eye,
         input       polar_coord_t   paddle_surface_center   [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
         input       polar_coord_t   paddle_normals          [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], // front, left, up, right, down, back
@@ -48,8 +48,7 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
     cart_coord_t    paddle_surface_center_cart  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ];
     paddle_face_brightness_calcs #(
         .LIGHT_ORIGIN(LIGHT_ORIGIN),
-        .PADDLE_COUNT(PADDLE_COUNT),
-        .SEARCH_LATENCY()
+        .PADDLE_COUNT(PADDLE_COUNT)
     )   paddle_face_brightnesses (
         .clk,
         .frame_tick, 
@@ -63,7 +62,6 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
 
     // runs once per frame, fine to not pipeline
     // looking from the center, the vertices are (index 0 to 7): 
-    // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
     cart_coord_2d_t screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ];
     paddle_screen_vertices #(
         .LOG_EYE_DISTANCE(LOG_EYE_DISTANCE),
@@ -74,7 +72,7 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
         .eye,
         .frame_tick,
 
-        .screen_vertices
+        .screen_vertices     // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
     );
 
 endmodule
