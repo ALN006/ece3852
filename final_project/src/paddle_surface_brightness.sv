@@ -39,6 +39,7 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
         .screen_vertices,
         .draw,
         .paddle_normals,
+        .eye_xy('{eye.x, eye.y}),
 
         .plot_face
     );
