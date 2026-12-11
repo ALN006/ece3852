@@ -46,24 +46,20 @@ module paddle_plot_face
     end
 
 
-    // assign done = ((individual_done == '1) && (busy == '0)); // check if every division is done
     logic signed [DIST_WIDTH-1:0] quotients [0:PADDLE_COUNT-1][0:12-1];
     
     dist_t shift_division;
     logic req_division;
-    logic first_cycle;
-    logic [5:0] count_cycles;
+    int count_cycles;
     logic signed [2*DIST_WIDTH-1:0] dividends_in [0:PADDLE_COUNT-1][0:2-1];
     logic signed [2*DIST_WIDTH-1:0] divisors_in [0:PADDLE_COUNT-1][0:2-1];
 
     always_ff @(posedge clk) begin
-        first_cycle <= (draw.x == 640);
         if (draw.x < 640) begin
             {shift_division, req_division, count_cycles} <= '0;
         end else begin
             for (int i = 0; i < PADDLE_COUNT; i++) begin
                 for (int j = 0; j < 2; j++) begin
-                    // if ((individual_done[i][j] && ~busy[i][j]) || first_cycle) begin // TODO: fix this logic w/ the updated
                     if (count_cycles == DIST_WIDTH*2 && shift_division < 6) begin   
                         // counter support
                         count_cycles <= '0;
@@ -84,12 +80,10 @@ module paddle_plot_face
                     end
                 end
             end
-            first_cycle <= 1'b0;
+            count_cycles <= count_cycles + (count_cycles != DIST_WIDTH*2);
         end
     end
 
-    logic [PADDLE_COUNT-1:0][12-1:0] busy;
-    logic [PADDLE_COUNT-1:0][12-1:0] individual_done;
     
     logic signed [2*DIST_WIDTH-1:0] quotients_out [0:PADDLE_COUNT-1][0:2-1];
     generate
@@ -105,8 +99,6 @@ module paddle_plot_face
                     .dividend(dividends_in[i][j]),
                     .divisor(divisors_in[i][j]),
 
-                    // .busy(busy[i][j]),
-                    // .done(individual_done[i][j]),
                     .busy(),
                     .done(),
                     .div_by_zero(),

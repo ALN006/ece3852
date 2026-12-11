@@ -61,7 +61,7 @@ module our_logic
         .paddle_top_right,
         
         .paddle_top_right_cart,
-        .normals(paddle_normals),
+        .paddle_normals,
         .paddle_center,
         .span_in_theta_dir(paddle_span_in_theta_dir),
         .span_in_phi_dir(paddle_span_in_phi_dir),
