@@ -39,12 +39,15 @@ module paddle_screen_vertices
                 vertices_wrt_eye_z <= vertices_wrt_eye[switch_paddle][count_div_cycles].z;
                 if (send_x) begin
                     vertices_wrt_eye_in <= vertices_wrt_eye[switch_paddle][count_div_cycles].x;
-                    screen_vertices[switch_paddle][count_div_cycles].x <= dist_t'(screen_vertices_out);
-
+                    if (count_div_cycles > 0) begin
+                        screen_vertices[switch_paddle][count_div_cycles-1].y <= dist_t'(screen_vertices_out);
+                    end else begin
+                        screen_vertices[~switch_paddle][7].y <= dist_t'(screen_vertices_out);
+                    end
                     send_x <= 1'b0;
                 end else begin
                     vertices_wrt_eye_in <= vertices_wrt_eye[switch_paddle][count_div_cycles].y;
-                    screen_vertices[switch_paddle][count_div_cycles].y <= dist_t'(screen_vertices_out);
+                    screen_vertices[switch_paddle][count_div_cycles].x <= dist_t'(screen_vertices_out);
 
                     send_x <= 1'b1;
                 end
@@ -72,7 +75,7 @@ module paddle_screen_vertices
         .divisor(dist_sq_t'(vertices_wrt_eye_z)),
         .clk,
         .req(req_division),
-        .rst_n(1'b1), // TODO: consider passing a real signal
+        .rst_n(frame_tick), // TODO: consider passing a real signal
         .is_signed(1'b1),
 
         .quotient(screen_vertices_out),
