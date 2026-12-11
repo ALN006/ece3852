@@ -43,7 +43,6 @@ module our_logic
         .paddle_normals,
         .draw,
         .frame_tick,
-        // .reset,
 
         .red, .green, .blue,
         .paddle_surface_hit, .ball_surface_hit
@@ -76,7 +75,6 @@ module our_logic
         .PADDLE_COUNT(PADDLE_COUNT),
         .BALL_AT_RESTART(BALL_AT_RESTART),
         .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)                                                       ) ball_position_setter (
-        .clk(pix_clk),
         .reset,
         .frame_tick,
         .paddle_top_right_cart,
@@ -95,7 +93,6 @@ module our_logic
         .ANGLE_BUTTON_INCR(ANGLE_BUTTON_INCR)                                                               ) paddle_position_setter (
         .reset,
         .frame_tick,
-        .clk(pix_clk),
         .buttons,
 
         .paddle_top_right

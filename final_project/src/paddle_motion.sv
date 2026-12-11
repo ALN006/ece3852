@@ -9,13 +9,13 @@ module paddle_motion
         input       logic [ 6  - 1 : 0 ]    buttons             [ 0 : PADDLE_COUNT  - 1 ],
         output      polar_coord_t           paddle_top_right    [ 0 : PADDLE_COUNT  - 1 ]
     );
-    always_ff @( posedge frame_tick or pasedge reset ) begin 
+    always_ff @( posedge frame_tick or posedge reset ) begin 
         if ( reset == 1'b1 ) begin 
             for (int i = 0; i < PADDLE_COUNT; i++) paddle_top_right[i] <= PADDLE_AT_RESTART;    // TODO: CONSIDER: having paddles start at diferent places
         end else begin 
             for (int i = 0; i < PADDLE_COUNT; i++) begin
                 if ( buttons[i][0] == 1'b1 ) begin 
-                    paddle_top_right[i].radius <= (paddle_top_right[i].radius =< dist_t'(240)) ? paddle_top_right[i].radius + RADIUS_BUTTON_INCR : paddle_top_right[i].radius;
+                    paddle_top_right[i].radius <= (paddle_top_right[i].radius <= dist_t'(240)) ? paddle_top_right[i].radius + RADIUS_BUTTON_INCR : paddle_top_right[i].radius;
                 end else if ( buttons[i][1] == 1'b1 ) begin
                         paddle_top_right[i].radius <= (paddle_top_right[i].radius >= -dist_t'(240)) ? paddle_top_right[i].radius - RADIUS_BUTTON_INCR : paddle_top_right[i].radius;
                     end

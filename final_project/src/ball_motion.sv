@@ -3,7 +3,6 @@
     #(  parameter   int                 PADDLE_COUNT                                                                    = 2,
         parameter   sphere_t            BALL_AT_RESTART                                                                 = '{ default: '1},
         parameter   cart_coord_t        BALL_RESTART_VELOCITY                                                           = '{ default: '1}  )(
-        input       logic               clk,
         input       logic               reset,
         input       logic               frame_tick,
         input       cart_coord_t        paddle_inward_normals       [ 0 : PADDLE_COUNT - 1 ],
@@ -31,7 +30,6 @@
     update_ball_pos_and_scores #(
         .BALL_AT_RESTART(BALL_AT_RESTART),
         .BALL_RESTART_VELOCITY(BALL_RESTART_VELOCITY)       ) ball_wall_collision_handler (
-        .clk,
         .reset,
         .frame_tick,
         .ball_v_wo_acc_walls(ball_v_acc_paddles),
