@@ -29,10 +29,12 @@ module paddle_screen_vertices
             3'b110: {req_division, {vertex, find_x}, paddle} <= { 1'b1, 4'h0,                       ($clog2(PADDLE_COUNT))'(0)          }; 
             3'b111: {req_division, {vertex, find_x}, paddle} <= { 1'b1, 4'h0,                       ($clog2(PADDLE_COUNT))'(0)          }; // impossible
         endcase
-        if (find_x) begin 
-            screen_vertices[paddle][vertex].x <= (DIST_WIDTH)'(screen_vertices_out);
-        end else begin 
-            screen_vertices[paddle][vertex].y <= (DIST_WIDTH)'(screen_vertices_out);
+        if (divider_done) begin
+            if (find_x) begin 
+                screen_vertices[paddle][vertex].x <= (DIST_WIDTH)'(screen_vertices_out);
+            end else begin 
+                screen_vertices[paddle][vertex].y <= (DIST_WIDTH)'(screen_vertices_out);
+            end
         end
     end
 
