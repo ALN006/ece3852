@@ -5,6 +5,7 @@ module paddle_plot_face
     #(  parameter   int                                         PADDLE_COUNT    = 2,
         parameter   cart_coord_2d_t                             MAX_DRAW        = '{x: dist_t'(1024), y: dist_t'(1024)}  )(
         input       logic                                       clk,
+        input       logic                                       frame_tick,
         input       cart_coord_2d_t                             screen_vertices [ 0 : PADDLE_COUNT - 1 ][ 0 : 8 - 1 ],
         input       cart_coord_2d_t                             draw,
         input       polar_coord_t                               paddle_normals  [ 0 : PADDLE_COUNT - 1 ][ 0 : 6 - 1 ], 
@@ -79,11 +80,11 @@ module paddle_plot_face
                         quotients[i][j*6 + int'(shift_division-1)] <= quotients_out[i][j][DIST_WIDTH-1:0];
                     end else begin
                         req_division <= 1'b0;
+                        count_cycles <= count_cycles + 1;
                     end
                 end
             end
             first_cycle <= 1'b0;
-            count_cycles <= count_cycles + (count_cycles != DIST_WIDTH*2);
         end
     end
 
@@ -98,7 +99,7 @@ module paddle_plot_face
                     .INPUT_WIDTH(DIST_WIDTH*2)
                 )  paddle_division  (
                     .clk,
-                    .rst_n(1'b1), // TODO: consider passing a real signal
+                    .rst_n(frame_tick), // TODO: consider passing a real signal
                     .req(req_division),
                     .is_signed(1'b1),
                     .dividend(dividends_in[i][j]),
