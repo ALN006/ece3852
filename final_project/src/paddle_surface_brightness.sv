@@ -1,3 +1,4 @@
+/* verilator lint_off UNUSEDSIGNAL */
 module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_LEFT.z
     import geometry_pkg::*;
     #(  parameter   int             LOG_EYE_DISTANCE        = 10,
@@ -39,7 +40,7 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
         .screen_vertices,
         .draw,
         .paddle_normals,
-        .eye_xy('{eye.x, eye.y}),
+        .eye_xy('{ x: dist_t'(0), y: dist_t'(0)}),
 
         .plot_face
     );
@@ -70,7 +71,7 @@ module paddle_surface_brightness // Assume: eye.z is -2**LOG_EYE_DISTANCE + TOP_
     )   paddle_screen_vertex_calcs (
         .clk,
         .paddle_vertices,
-        .eye,
+        .eye('{ x: dist_t'(0), y: dist_t'(0), z: eye.z}),
         .frame_tick,
 
         .screen_vertices     // front top right, bottom right, bottom left, top left, then back top right, bottom right, bottom left, top left
