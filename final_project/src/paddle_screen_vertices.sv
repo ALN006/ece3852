@@ -38,12 +38,12 @@ module paddle_screen_vertices
                     screen_vertices[switch_paddle][count_div_cycles].y <= dist_t'(screen_vertices_out);
 
                     send_x <= 1'b1;
-                end else begin
-                    count_div_cycles <= count_div_cycles + 1;
                 end
                 if (count_div_cycles == 7) begin // these changes take effect on the NEXT cycle
                     switch_paddle <= ~switch_paddle;
                     count_div_cycles <= '0;
+                end else begin
+                    count_div_cycles <= count_div_cycles + 1;
                 end
                 req_division <= 1'b1;
             end else begin
