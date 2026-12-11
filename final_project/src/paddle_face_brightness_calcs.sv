@@ -39,7 +39,7 @@ module paddle_face_brightness_calcs
                 if (paddle_normals[paddle][face].radius > dist_t'(0)) begin
                     face_normal_dir[paddle][face]   <= '{ theta: paddle_normals[paddle][face].theta,   phi: paddle_normals[paddle][face].phi};
                 end else begin
-                    face_normal_dir[paddle][face]   <= '{ theta: paddle_normals[paddle][face].theta + PI,   phi: paddle_normals[paddle][face].phi + PI};
+                    face_normal_dir[paddle][face]   <= '{ theta: paddle_normals[paddle][face].theta + PI,   phi: PI - paddle_normals[paddle][face].phi};
                 end
             end else begin 
                 search <= (search_timing_reg[ SEARCH_LATENCY - 1 ] == 1'b1) ? search + 1 : search;
