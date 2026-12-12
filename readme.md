@@ -3,6 +3,12 @@ Welcome to the ECE 385 final project Repo of Aditya LN and Nick S. Here we have 
 
 The cool stuff is in /final_project, other tangential code and convetions are documented bellow.
 
+## final_project Operating Instructions
+Starting the program only requires loading the bitstream onto the FPGA. As soon as the FPGA receives the program, it will start the game. The game is then controlled by driving logical signals to the FPGA's PMOD pins. On paddle 0, your radius out/in, theta increase/decrease, and phi increase/decrease signals should go to pins F14/F15, H13/J13, and J14/E14, respectively. On paddle 1, your radius out/in, theta increase/decrease, and phi increase/decrease signals should go to pins H18/G18, K14/H16, and H17/K16, respectively.
+
+## AI Use Disclaimer
+While the project is mainly built on human-written code, there are places where AI had some impact. The files divider.sv and paddle_plot_face.sv are entirely generated using Claude, though paddle_plot_face's input/output interface was inspired by an earlier human-written attempt to implement its function. The rest of the code in the project is human written, with some debugging ideation also provided by Claude. However, actually implementing these fixes was directly written by us.
+
 ## The TCL library:
 the tcl library lives in /common at the moment, it is still in a nacent stage. This is a vibecoded library capable of automating all vivado usage pre lab6 of ece 385. It Has some potential to be quite useful, imagine never having to open the vivado GUI agian (unless its for actually useful things like looking at a block diagram).
 
