@@ -1,43 +1,99 @@
-# Overview:
-Welcome to the ECE 385 final project Repo of Aditya LN and Nick S. Here we have attempted to implement 3D polar pong on the spartan 7!
+# 3D Polar Pong on FPGA
 
-The cool stuff is in /final_project, other tangential code and convetions are documented bellow.
+A two-player 3D pong game written entirely in SystemVerilog for the Spartan-7 (Real Digital Urbana board). Paddles move in spherical coordinates, the ball bounces with frictionless physics, and every pixel is rendered on the fly, with **no frame buffer**, at 60 FPS over HDMI (640x480).
 
-## The TCL library:
-the tcl library lives in /common at the moment, it is still in a nacent stage. This is a vibecoded library capable of automating all vivado usage pre lab6 of ece 385. It Has some potential to be quite useful, imagine never having to open the vivado GUI agian (unless its for actually useful things like looking at a block diagram).
+Designed by Aditya LN and Nick S. for the ECE 385 final project (UIUC, Fall 2026).
 
-Contributions, feedback... All Welcome! 
+<!-- Add a screenshot or GIF of the game running here, e.g. ![gameplay](docs/gameplay.jpg) -->
 
-## Doc keys:
-1. < var > is a required variable 
-2. [ var ] is a variable that is not required 
+## Highlights
 
-## conventions:
-1. all .sv files are named either < top_module >.sv for design source files or test_< top_module >.sv
-2. messages authored by us from the build system start with " INFO:"
-3. clock is always "clk"
-4. all signals are active high unless their name ends in _n
-5. all signals are synchronous unless their name ends in _a
-6. all signals are free of random bounces unless their name ends in _b
-7. in module instantiation, we always specify inputs before outputs in chunks with clear empty line sepration
+- **Polar-coordinate paddles.** Each paddle is a frustum defined by one polar vertex `(r, theta, phi)` plus constant offsets. All other vertices, face centers and surface normals are derived from it.
+- **Integer-only math.** Angles are `ANGLE_WIDTH`-bit unsigned integers (a full turn is `2^ANGLE_WIDTH`), distances are signed fixed-point, and sin/cos come from a generated lookup table.
+- **Hybrid renderer.** The ball is ray traced and the paddles are rasterized. Occlusion is resolved per pixel by depth, and shading is proportional to the negation of dot product of the surface normal and the light direction.
+- **No frame buffer.** Pixel colors are computed from register state in step with the VGA raster order. This removes any RAM handshaking, but all pipeline latencies have to line up exactly with the pixel counter.
+- **Division- and sqrt-free ball rendering.** The eye is a power of 2 away, so projection onto the ball's half-radius plane is a bit shift. Unit normals come from pipelined binary searches (`dir_search_2d` / `dir_search_3d`) using a 2D determinant test.
+- **Resource-aware design.** Expensive paddle projections run in the blanking interval and are serialized through shared dividers, which brought the design within the Spartan-7's DSP budget.
 
-## debug help:
-1. this project uses GNU make, to debug errors one may in the appropriate place add echo $? to output the exit status of the last program run
-2. some zig files are used in the build system of this project, it may be helpful to know that in the event of an error handles with the "try" keyword
-   a stack trace is dumped into stderr.
-3. Inferred latches can be more easily caught by setting set_msg_config -id {Synth 8-87} -new_severity {ERROR} in Tcl Console
-4. The local directory to Vivado's batch file is located at C:/Xilinx/Vivado/2022.2/bin/vivado.bat
+## Controls
 
-## externel documentation:
-1. Urbana Board Documentation (XC7S50CSGA324-1): https://www.realdigital.org/doc/496fed57c6b275735fe24c85de5718c2
+Each player has 6 buttons, handled once per frame in `paddle_motion.sv`:
 
-## final project research material:
-1. working fpga 3d renderer: https://community.element14.com/challenges-projects/element14-presents/project-videos/w/documents/27700/3d-object-rendering-using-an-fpga----episode-558?CMP=SOM-YOUTUBE-PRG-E14PRESENTS-e14Presents-558
-2. kinda useless tangent: https://www.youtube.com/watch?v=VzGw7CiEiJY
-3. common bg cc cs vid: https://www.youtube.com/watch?v=TEAtmCYYKZA
-4. how to draw a sphere: https://www.youtube.com/watch?v=zuOjwGa1Ozo
+| Button | Action |
+|--------|--------|
+| 0 / 1  | +r / -r |
+| 2 / 3  | +theta / -theta |
+| 4 / 5  | +phi / -phi |
 
-## NOTE:
-1. differance between packed and unpacked (just for code organization, means nothing physical):
-1.1. packed   -> collection of bits                              -> no concatination, range access or bitwise ops
-1.2. unpacked -> collection of something more abstract than bits -> normal
+Scores are shown on the board's seven-segment displays, and the LEDs mirror button state.
+
+## Resource usage (XC7S50, Vivado 2022.2)
+
+| Resource | Used |
+|----------|------|
+| LUT | 17,981 |
+| DSP | 118 |
+| BRAM | 6 |
+| Flip-flop | 5,095 |
+| Total power | 435 mW (75 mW static, 360 mW dynamic) |
+
+**Timing note:** logic runs on the 25 MHz pixel clock. Vivado reports 20.91 MHz achievable. A few combinational paths that update once per frame fail timing at 25 MHz but are stable by the second clock edge after the update, so they do not affect the game.
+
+## Architecture
+
+```
+top
+├── clk_wiz_0            clocking (25 MHz pixel, 125 MHz TMDS)
+├── vga_controller       raster counters + sync
+├── hdmi_tx_0            VGA-to-HDMI (Real Digital IP)
+├── hex_driver (x2)      score display
+└── our_logic
+    ├── paddle_motion                    button input -> paddle polar vertex
+    ├── paddle_attributes                vertices, centers, normals, spans
+    ├── ball_motion
+    │   ├── collision_handler            ball-paddle reflection
+    │   └── update_ball_pos_and_scores   wall bounces, scoring
+    └── occlusion_handling_color_mapper
+        └── sparse_object_color_mapper
+            ├── ball_surface_brightness   ray-traced ball + normal search
+            ├── paddle_surface_brightness paddle rasterization + face shading
+            └── shading_calc
+```
+
+`geometry_pkg` (types, trig functions, vector math) is imported by nearly every module. Its sine table header is generated by a script (see Building).
+
+## Building
+
+**Requirements:** Vivado 2022.2, GNU make, Zig (used by parts of the build system).
+1. Build the bitstream with the project's make flow (see the Makefile in `/final_project`).
+2. Program the Urbana board and connect HDMI.
+
+**Target board:** Real Digital Urbana (XC7S50CSGA324-1). [Board documentation](https://www.realdigital.org/doc/496fed57c6b275735fe24c85de5718c2).
+
+## Repository layout
+
+- `/final_project`: game sources and build files.
+- `/common`: a small Tcl library that automates Vivado.
+
+## Code conventions
+
+1. Files are named `<top_module>.sv` for design sources and `test_<top_module>.sv` for testbenches.
+2. Build-system messages authored by us start with `INFO:`.
+3. A clock always ends in `clk`.
+4. Signals are active high unless the name ends in `_n`.
+6. Signals are free of random bounces unless the name ends in `_b`.
+7. In module instantiation, inputs come before outputs, separated by a blank line.
+
+In docs, `< var >` is a required variable and `[ var ]` is optional.
+
+## AI-assisted code disclosure
+
+`divider.sv` and `paddle_plot_face.sv` were generated with Claude. The `/common` Tcl library was also heavily AI-assisted. The rest of the design, including the geometry system, physics, and ball and paddle display logic, was written by the project authors.
+
+## References
+
+- [FPGA 3D object rendering (element14 Presents, episode 558)](https://community.element14.com/challenges-projects/element14-presents/project-videos/w/documents/27700/3d-object-rendering-using-an-fpga----episode-558?CMP=SOM-YOUTUBE-PRG-E14PRESENTS-e14Presents-558)
+- [How to draw a sphere](https://www.youtube.com/watch?v=zuOjwGa1Ozo)
+- [Rendering background video](https://www.youtube.com/watch?v=TEAtmCYYKZA)
+- Point-in-polygon even-odd test: GeeksforGeeks, "Point Inside Polygon"
+- Integer square root by bit manipulation: GeeksforGeeks
